@@ -56,7 +56,7 @@ Relecture manuscrite de Sébastien (décembre 2026), pages 5 à 26 de l'exemplai
 
 Tous les chapitres (introduction, I à XI) ont reçu le même traitement : notes explicatives en anglais et en tagalog, renvois de page vers les cartes et documents, encadrés *Open question*, *Community project* et *Go and see*. Le glossaire a été complété. Recherches de vérification : `research/revue_geo_prehistoire.md` (chapitres I–II) et `research/revue_generalisation.md` (autres chapitres).
 
-Reste à faire : le compagnon de tagalog (traductions mot à mot des sections modifiées) ; les photos de la liste `photos_a_prendre.md`.
+Le compagnon de tagalog (`history_tagalog_explanation.md`) a été mis à jour pour les faits modifiés (faille, lac, lagune et niveau de la mer, saisons, climat 2016–2025, Ayta et Dumagat). ✅
 
 ## 4. Ordre de travail
 
