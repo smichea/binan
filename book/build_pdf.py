@@ -260,9 +260,9 @@ FIGURES = [
          title="Three native fish of the lake",
          caption="The three native fish that made up most of the catch of Laguna de Bay in the early 1960s: "
                  "the ayungin (top), now a vulnerable species, the biyang puti, a goby (middle), and the "
-                 "kanduli, a catfish (bottom), photographed on the lakeshore at Cardona, Rizal.",
+                 "kanduli, a catfish (bottom), here on the lakeshore at Cardona, Rizal.",
          tagalog="Ang tatlong katutubong isda na bumubuo sa karamihan ng huli sa Lawa ng Laguna noong unang bahagi ng dekada 1960: ang ayungin (itaas), na nanganganib na ngayon, ang biyang puti (gitna), at ang kanduli (ibaba), na kinunan sa baybayin ng lawa sa Cardona, Rizal.",
-         credit="Ayungin: Research Division, Central Bicol State University of Agriculture, 2014, CC BY-SA 4.0. Biyang puti: drawing by G. H. Ford, in F. Day, The Fishes of India, 1878, public domain. Kanduli: Ramon F. Velasquez, 2013, CC BY-SA 3.0. All via Wikimedia Commons."),
+         credit="Ayungin: Research Division, Central Bicol State University of Agriculture, 2014, CC BY-SA 4.0. Biyang puti: Trevor Menezes, 2007, CC BY 3.0. Kanduli: Ramon F. Velasquez, 2013, CC BY-SA 3.0. All via Wikimedia Commons."),
     dict(chapter=1, after=6, kind="Map", id="highstand", src="maps/highstand.svg",
          title="Where was the water 6,000 years ago?",
          caption="In blue, the salt lagoon in front of Biñan about 6,000 years ago. The sea then stood only "
