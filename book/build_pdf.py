@@ -64,11 +64,17 @@ TITLES_TL = {
     'iss-lake': 'Ang Look ng Maynila at ang Laguna de Bay mula sa kalawakan',
     'tectonics': 'Ang Pilipinas sa pagitan ng dalawang plate',
     'taal-ash': 'Ang abo ng Taal patungong Laguna de Bay, 2020',
-    'makiling': 'Ang Bundok Makiling sa kabila ng lawa',
+    'plates-time': 'Ang mga kontinente sa loob ng isang bilyong taon',
+    'macolod': 'Ang Macolod Corridor',
+    'fish': 'Tatlong katutubong isda ng lawa',
+    'highstand': 'Nasaan ang tubig 6,000 taon na ang nakararaan?',
+    'ayta': 'Mga Ayta ng Bataan',
+    'sundaland': 'Ang Timog-Silangang Asya noong 120 metrong mas mababa ang dagat',
     'westbay': 'Apoy, fault at lawa sa paligid ng Biñan',
     'fault-plane': 'Ang West Valley Fault sa Carmona',
     'lagoon': 'Ang laguna ng tubig-alat, 6,000 taon na ang nakararaan',
     'climate': 'Ang klima ng Biñan',
+    'migrations-zoom': 'Ang mga unang tao sa mga pulo ng Timog-Silangang Asya',
     'migrations': 'Ang mga unang paglalakbay ng tao sa Timog-Silangang Asyang kapuluan',
     'rhino': 'Ang kinatay na rhinoceros ng Kalinga',
     'luzonensis': 'Homo luzonensis',
@@ -194,6 +200,16 @@ FIGURES = [
                  "lake to the sea.",
          tagalog="Ang Kamaynilaan sa pagitan ng Look ng Maynila (kaliwa) at ng Laguna de Bay (kanan), kuha mula sa International Space Station noong Mayo 6, 2016. Iniuugnay ng Ilog Pasig ang lawa sa dagat.",
          credit="Astronaut photograph ISS047-E-99713. NASA, ISS Crew Earth Observations Facility. Public domain."),
+    dict(chapter=1, after=2, kind="Map", id="plates-time", src="maps/plates_time.svg",
+         title="The continents through a billion years",
+         caption="How the continents moved over the last 1,000 million years, according to a "
+                 "computer reconstruction. Each globe is centred on the block of rock that is now "
+                 "South China (red dot), the nearest old continent to the future Philippines. The "
+                 "Philippine islands themselves are young: volcanoes and collisions of plates built "
+                 "them at the edge of Asia, mostly in the last 50 million years. The coasts of the "
+                 "oldest periods are only rough outlines.",
+         tagalog="Kung paano gumalaw ang mga kontinente sa nakalipas na 1,000 milyong taon, ayon sa isang rekonstruksiyon sa kompyuter. Nakasentro ang bawat globo sa bloke ng bato na ngayon ay Timog Tsina (pulang tuldok), ang pinakamalapit na lumang kontinente sa magiging Pilipinas. Bata pa ang mga pulo ng Pilipinas: binuo ang mga ito ng mga bulkan at ng mga banggaan ng mga plate sa gilid ng Asya, karamihan sa nakalipas na 50 milyong taon. Halos balangkas lamang ang mga baybayin ng pinakamatatandang panahon.",
+         credit="Reconstruction: GPlates Web Service, model of Merdith et al. (2021), CC BY 4.0."),
     dict(chapter=1, after=2, kind="Map", id="tectonics", src="maps/tectonics.svg",
          title="The Philippines between two plates",
          caption="The Philippines between the Philippine Sea Plate and the Sunda Plate: the "
@@ -202,6 +218,15 @@ FIGURES = [
          tagalog="Ang Pilipinas sa pagitan ng Philippine Sea Plate at ng Sunda Plate: ang mga trench ng subduction, ang mga aktibong fault at ilan sa mga aktibong bulkan. Ang makapal na dobleng guhit ang West Valley Fault, na tumatawid sa Biñan.",
          credit="Plate boundaries: P. Bird (2003), PB2002, via H. Ahlenius (ODC-By). Faults: GEM "
                 "Global Active Faults Database (Styron & Pagani 2020), CC BY-SA."),
+    dict(chapter=1, after=2, kind="Map", id="sundaland", src="maps/sundaland.svg",
+         title="South-East Asia when the sea was 120 metres lower",
+         caption="About 20,000 years ago, at the height of the last ice age, the sea stood about "
+                 "120 metres lower than today: the hatched shelves were dry land, joining Sumatra, "
+                 "Java and Borneo to the mainland in a land called Sundaland. Luzon stayed an "
+                 "island. The arrows show how two plates move today against the Sunda Plate, a few "
+                 "centimetres a year – about the speed at which fingernails grow, or a little faster.",
+         tagalog="Mga 20,000 taon na ang nakararaan, sa kasagsagan ng huling panahon ng yelo, mga 120 metrong mas mababa ang dagat kaysa ngayon: tuyong lupa ang mga bahaging may guhit, na nag-uugnay sa Sumatra, Java at Borneo sa kalupaan ng Asya sa isang lupaing tinatawag na Sundaland. Nanatiling pulo ang Luzon. Ipinakikita ng mga palaso kung paano gumagalaw ngayon ang dalawang plate laban sa Sunda Plate, ilang sentimetro bawat taon – halos kasimbilis ng paghaba ng kuko, o bahagyang mas mabilis.",
+         credit="Land: Natural Earth. Sea floor: ETOPO1, NOAA (public domain). Plate boundaries: P. Bird (2003), PB2002 (ODC-By)."),
     dict(chapter=1, after=3, kind="Photo", id="taal-ash", src="images/geography/iss-taal-ash-2020.jpg",
          title="Taal’s ash drifting toward Laguna de Bay, 2020",
          caption="Ash from Taal Volcano (top left) drifting over Batangas, Cavite and Laguna "
@@ -209,12 +234,6 @@ FIGURES = [
                  "22 January 2020.",
          tagalog="Ang abo ng Bulkang Taal (itaas, kaliwa) na tinatangay sa ibabaw ng Batangas, Cavite at Laguna patungo sa Laguna de Bay (itaas, kanan), mula sa International Space Station noong Enero 22, 2020.",
          credit="Expedition 61 crew. NASA, ISS Crew Earth Observations Facility. Public domain."),
-    dict(chapter=1, after=3, kind="Photo", id="makiling", src="images/geography/mount-makiling.jpg",
-         title="Mount Makiling across the lake",
-         caption="Mount Makiling, the extinct volcano of the legend of Maria Makiling, seen "
-                 "across Laguna de Bay with fish pens in the foreground.",
-         tagalog="Ang Bundok Makiling, ang patay na bulkan ng alamat ni Maria Makiling, na tanaw sa kabila ng Laguna de Bay, kasama ang mga baklad ng isda sa harapan.",
-         credit="Photo: Zian Colt, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=1, after=4, kind="Map", id="westbay", src="maps/westbay.svg",
          title="Fire, fault and lake around Biñan",
          caption="Biñan between the West Valley Fault and the lake: the approximate outline of "
@@ -230,19 +249,44 @@ FIGURES = [
                  "Barangay Mabuhay, Carmona, a few kilometres from Biñan.",
          tagalog="Ang dalisdis ng West Valley Fault, ang mahabang madamong libis sa kanan, sa Barangay Mabuhay, Carmona, ilang kilometro mula sa Biñan.",
          credit="Photo: Ervin Malicdem, 2017, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=1, after=3, kind="Map", id="macolod", src="maps/macolod.svg",
+         title="The Macolod Corridor",
+         caption="The Macolod Corridor, a belt of young volcanoes about 40 km wide that runs from Taal "
+                 "to Laguna de Bay, across the volcanic arc of Luzon. Biñan lies at its northern edge. "
+                 "The outline of the corridor is schematic.",
+         tagalog="Ang Macolod Corridor, isang sinturon ng mga batang bulkan na mga 40 kilometro ang lapad, mula Taal hanggang Lawa ng Laguna, na tumatawid sa arko ng mga bulkan ng Luzon. Nasa hilagang gilid nito ang Biñan. Pagtataya lamang ang balangkas ng corridor.",
+         credit="Map drawn for this book. Volcanoes: Wikidata; corridor after Förster et al. 1990; boundaries: PSA/OCHA."),
+    dict(chapter=1, after=5, kind="Photo", id="fish", src="images/geography/native-fish.jpg",
+         title="Three native fish of the lake",
+         caption="The three native fish that made up most of the catch of Laguna de Bay in the early 1960s: "
+                 "the ayungin (top), now a vulnerable species, the biyang puti, a goby (middle), and the "
+                 "kanduli, a catfish (bottom), here on the lakeshore at Cardona, Rizal.",
+         tagalog="Ang tatlong katutubong isda na bumubuo sa karamihan ng huli sa Lawa ng Laguna noong unang bahagi ng dekada 1960: ang ayungin (itaas), na nanganganib na ngayon, ang biyang puti (gitna), at ang kanduli (ibaba), na kinunan sa baybayin ng lawa sa Cardona, Rizal.",
+         credit="Ayungin: Research Division, Central Bicol State University of Agriculture, 2014, CC BY-SA 4.0. Biyang puti: Trevor Menezes, 2007, CC BY 3.0. Kanduli: Ramon F. Velasquez, 2013, CC BY-SA 3.0. All via Wikimedia Commons."),
+    dict(chapter=1, after=6, kind="Map", id="highstand", src="maps/highstand.svg",
+         title="Where was the water 6,000 years ago?",
+         caption="In blue, the salt lagoon in front of Biñan about 6,000 years ago. The sea then stood only "
+                 "one to three metres higher than today, so it covered the lake and, at most, the lowest "
+                 "strip of land along today’s shore; the hatched land may have been flooded at high tide. "
+                 "The Poblacion, at 12 metres, and all the land to the west stayed dry. The rivers have "
+                 "since built up part of this plain, so the old shore is only approximate.",
+         tagalog="Kulay asul ang maalat na laguna sa harap ng Biñan mga 6,000 taon na ang nakararaan. Isa hanggang tatlong metro lamang noon ang taas ng dagat kaysa ngayon, kaya tinakpan nito ang lawa at, sa pinakamarami, ang pinakamababang guhit ng lupa sa baybayin ngayon; maaaring binaha kapag mataas ang taog ang lupang may guhit-guhit. Nanatiling tuyo ang Poblacion, na 12 metro ang taas, at ang lahat ng lupa sa kanluran. Mula noon, binuo ng mga ilog ang bahagi ng kapatagang ito, kaya pagtataya lamang ang lumang baybayin.",
+         credit="Map drawn for this book. Heights: SRTM terrain tiles (Mapzen/AWS), smoothed; boundaries: PSA/OCHA."),
     dict(chapter=1, after=6, kind="Illustration", id="lagoon", src="images/illustrations/salt-lagoon-6000-years.jpg",
          title="The salt lagoon, 6,000 years ago",
-         caption="An impression of the shore of Biñan about 6,000 years ago, when the western part "
-                 "of the lake was an arm of the sea: mangroves, tidal flats and shellfish gatherers.",
-         tagalog="Guhit-paglalarawan ng baybayin ng Biñan mga 6,000 taon na ang nakararaan, noong bahagi pa ng dagat ang kanlurang bahagi ng lawa: mga bakawan, mga putikang inaabot ng taog, at mga nangunguha ng kabibe.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+         caption="An impression of the shore of the salt lagoon about 6,000 years ago, when the western part "
+                 "of the lake was an arm of the sea: mangroves, tidal flats and shellfish gatherers. The shore "
+                 "then lay along the low ground near today’s lakeshore, below the higher land where the "
+                 "Poblacion now stands.",
+         tagalog="Guhit-paglalarawan ng baybayin ng maalat na laguna mga 6,000 taon na ang nakararaan, noong bahagi pa ng dagat ang kanlurang bahagi ng lawa: mga bakawan, mga putikang inaabot ng taog, at mga nangunguha ng kabibe. Nasa mababang lupa malapit sa baybayin ngayon ang dalampasigan noon, sa ibaba ng mas mataas na lupang kinatatayuan ngayon ng Poblacion.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
     dict(chapter=1, after=7, kind="Chart", id="climate", src="maps/climate.svg",
          title="The climate of Biñan",
          caption="Left: the monsoon year – normal monthly rainfall at Sangley Point, the nearest "
                  "PAGASA station; the wet months are in blue, with darker bars. Right: mean yearly temperature for "
-                 "Biñan’s coordinates, 1981–2024, from NASA’s reconstruction, with its trend. The "
+                 "Biñan’s coordinates, 1981–2025, from NASA’s reconstruction, with its trend. The "
                  "model averages a wide area, so its values are lower than those measured on the "
                  "lakeshore; it is the trend that matters.",
-         tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2024, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
+         tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2025, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
          credit="PAGASA Climatological Normals; NASA POWER (MERRA-2)."),
     dict(chapter=2, after=1, kind="Map", id="migrations", src="maps/migrations.svg",
          title="Early human journeys to Island Southeast Asia",
@@ -252,6 +296,13 @@ FIGURES = [
          tagalog="Ang mahahabang paglalakbay ng mga sinaunang tao at ng ating sariling uri mula Aprika hanggang sa mga pulo ng Timog-Silangang Asya, kasama ang ilan sa pinakamatatandang lugar na napetsahan, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan. Pinasimple ang mga ruta.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources "
                 "cited in the text."),
+    dict(chapter=2, after=1, kind="Map", id="migrations-zoom", src="maps/migrations_zoom.svg",
+         title="The first people of Island Southeast Asia",
+         caption="Enlargement of the previous map: the oldest traces of humans in the islands. "
+                 "East of the Wallace Line, the islands were never joined to the continent: to reach "
+                 "Sulawesi, Flores or Luzon, humans had to cross the sea.",
+         tagalog="Pinalaking bahagi ng naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo. Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
+         credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources cited in the text."),
     dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg",
          title="The butchered rhinoceros of Kalinga",
          caption="Bones of the extinct Philippine rhinoceros found at Rizal, Kalinga, about 709,000 "
@@ -276,6 +327,12 @@ FIGURES = [
                  "Philippines were found.",
          tagalog="Ang Kuweba ng Tabon sa Palawan, kung saan natagpuan ang pinakamatatandang kilalang buto ng makabagong tao sa Pilipinas.",
          credit="Photo: Jimaggro, 2014, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=3, kind="Photo", id="ayta", src="images/prehistory/ayta-mariveles-2021.jpg",
+         title="Ayta of Bataan",
+         caption="Danilo Valerio, an Ayta of Biaan, Mariveles, in Bataan, with members of his community, 2021. "
+                 "The Ayta of Bataan carry more Denisovan ancestry than any other people in the world.",
+         tagalog="Si Danilo Valerio, isang Ayta ng Biaan, Mariveles, sa Bataan, kasama ang mga kasapi ng kaniyang pamayanan, 2021. Ang mga Ayta ng Bataan ang may pinakamaraming lahing Denisovan sa buong mundo.",
+         credit="Photo: Aytangbataan, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=2, after=5, kind="Illustration", id="ill-austronesians", src="images/illustrations/austronesian-arrival.jpg",
          title="Austronesian seafarers reach Luzon",
          caption="An impression of Austronesian seafarers landing in northern Luzon about 4,000 "
@@ -859,15 +916,16 @@ def split_label(label):
     return label.strip(), ""
 
 
-def footnote(label, url):
-    """A footnote naming the source; the link stays clickable in the e-book,
-    and the full address is printed in the list of sources."""
-    url = clean_url(url)
+def record_source(label, url):
+    """Add a source to the list printed, chapter by chapter, at the end of the book.
+    The sources are not footnoted: footnotes only explain words and names."""
     if CURRENT["record"]:
-        SOURCES.append((CURRENT["section"], label.strip(), url))
-    title, site = split_label(label)
-    text = html.escape(title) + (f", {html.escape(site)}" if site else "")
-    return f'<span class="fn"><a href="{html.escape(url)}">{text}</a></span>'
+        SOURCES.append((CURRENT["section"], label.strip(), clean_url(url)))
+
+
+def record_sources(text):
+    for label, url in citations(text):
+        record_source(label, url)
 
 
 # A citation in parentheses: "text ([Label](url))"  -> footnote after text.
@@ -876,11 +934,20 @@ CITATION = re.compile(r"\s*\(\[([^\]]+)\]\((https?://[^)\s]+)\)\)")
 INLINE_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
+# An explanatory note in the source: "word{{note: what the word means}}".
+NOTE = re.compile(r"\{\{note:\s*((?:\{\{page:[\w-]+\}\}|.)+?)\}\}", re.S)
+# A reference to the page of a figure: "{{page:murillo}}".
+PAGE_REF = re.compile(r"\{\{page:([\w-]+)\}\}")
+
+
 def links_to_footnotes(text):
-    text = CITATION.sub(lambda m: footnote(m.group(1), m.group(2)), text)
-    return INLINE_LINK.sub(
-        lambda m: m.group(1) + footnote(m.group(1), m.group(2)), text
-    )
+    """Source text -> layout: citations are removed (they are listed in the
+    Sources), notes become footnotes, page references point to figures."""
+    text = CITATION.sub("", text)
+    text = INLINE_LINK.sub(lambda m: m.group(1), text)
+    text = NOTE.sub(lambda m: '<span class="fn">' + inline_markdown(m.group(1).strip(), escape=False)
+                    + '</span>', text)
+    return PAGE_REF.sub(lambda m: f'<a class="pageref" href="#fig-{m.group(1)}"></a>', text)
 
 
 def sort_key(text):
@@ -889,9 +956,11 @@ def sort_key(text):
     return re.sub(r"^[^0-9A-Za-z]+", "", plain).casefold()
 
 
-def inline_markdown(text):
-    """Escape a label for HTML and turn *x* into italics."""
-    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", html.escape(text))
+def inline_markdown(text, escape=True):
+    """Escape a label for HTML and turn **x** into bold and *x* into italics."""
+    text = html.escape(text, quote=False) if escape else text
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", text)
 
 
 def sources_section():
@@ -964,6 +1033,18 @@ def part_page(text):
 FIGURE_NUMBERS = {}
 
 
+def is_portrait(fig):
+    """Only upright photos are set two by two: on an A5 page, two landscape
+    photos side by side would be too small to read."""
+    try:
+        from PIL import Image
+        with Image.open(LAYOUT / fig["src"]) as image:
+            width, height = image.size
+        return height > width * 1.05
+    except Exception:
+        return False
+
+
 def place_figures(chapter, paragraph, out):
     """Insert the figures that follow the n-th paragraph of a chapter."""
     here = [f for f in active_figures() if (f["chapter"], f["after"]) == (chapter, paragraph)]
@@ -971,7 +1052,7 @@ def place_figures(chapter, paragraph, out):
     for fig in here:
         FIGURE_NUMBERS[fig["kind"]] = FIGURE_NUMBERS.get(fig["kind"], 0) + 1
         html_fig = figure_html(fig, FIGURE_NUMBERS[fig["kind"]])
-        if fig["kind"] == "Photo" and not fig.get("small"):
+        if fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig):
             row.append(html_fig)
             if len(row) == 2:
                 out.append(f'<div class="fig-row">{"".join(row)}</div>')
@@ -1053,45 +1134,98 @@ def citations(text):
     return result
 
 
+# Boxes: (English marker, Tagalog marker, CSS class, English title, Tagalog title).
+# In the source, the English box is followed by its Tagalog twin. "{after=N}"
+# just after the marker places the box after the N-th paragraph of the chapter
+# (otherwise it stays where it is, at the end of the chapter).
+BOXES = [
+    ("**Did You Know?**", "**Alam Mo Ba?**", "didyouknow", "Did you know?", "Alam mo ba?"),
+    ("**Open Question**", "**Bukas na Tanong**", "openquestion", "Open question", "Bukas na tanong"),
+    ("**Community Project**", "**Proyekto ng Komunidad**", "community", "Community project",
+     "Proyekto ng komunidad"),
+    ("**Go and See**", "**Puntahan**", "goandsee", "Go and see", "Puntahan"),
+]
+AFTER = re.compile(r"^\{after=(\d+)\}\s*")
+
+
+def box_kind(block):
+    for box in BOXES:
+        if block.startswith(box[0]):
+            return box
+    return None
+
+
+def box_html(box, english, tagalog):
+    """One box, in the language of the edition. Its sources go to the list."""
+    record_sources(english)
+    text = tagalog if LANG["code"] == "tl" and tagalog else english
+    return "\n".join([f'::::: {{.box .{box[2]}}}',
+                      f'<p class="dyk-title">{T(box[3], box[4])}</p>',
+                      "", links_to_footnotes(text), ":::::"])
+
+
 def prepare_text(markdown, kind="chapter"):
     """Mark up the text of one edition (English or Tagalog) for the book layout.
 
     The source is bilingual: in each chapter the English sections come first,
     then the same sections in Tagalog. Only one language is kept. The sources
-    are cited in the English paragraphs; in the Tagalog edition, each paragraph
-    receives the footnotes of its English twin.
+    are cited in the English paragraphs and go to the list of sources.
 
     kind: "chapter" (the history: numbered chapters with figures), "front"
     (introduction) or "appendix" (back matter)."""
     blocks = [b.strip() for b in markdown.split("\n\n") if b.strip()]
     out = []
     want_tl = LANG["code"] == "tl"
-    chapter = paragraphs = 0
-    english_sources, tagalog_count = [], 0
+
+    # Boxes placed after a given paragraph: taken out of the flow first.
+    deferred, skip, heading = {}, set(), 0
+    for i, block in enumerate(blocks):
+        if block.startswith("## "):
+            heading += 1
+        box = box_kind(block)
+        if not box:
+            continue
+        english = block.removeprefix(box[0]).strip()
+        tagalog = ""
+        if i + 1 < len(blocks) and blocks[i + 1].startswith(box[1]):
+            tagalog = blocks[i + 1].removeprefix(box[1]).strip()
+            skip.add(i + 1)
+        place = AFTER.match(english)
+        english = AFTER.sub("", english)
+        tagalog = AFTER.sub("", tagalog)
+        if place:
+            deferred.setdefault((heading, int(place.group(1))), []).append((box, english, tagalog))
+            skip.add(i)
+        else:
+            blocks[i] = (box, english, tagalog)
+
+    chapter = paragraphs = heading = 0
     current_tl = False
 
     def next_text(i):
         for later in blocks[i + 1:]:
-            if not later.startswith("#"):
+            if isinstance(later, str) and not later.startswith("#"):
                 return later
         return ""
 
-    skip = set()
     for i, block in enumerate(blocks):
         if i in skip:
+            continue
+        if isinstance(block, tuple):
+            out.append(box_html(*block))
             continue
         if block.startswith("# "):
             if block[2:].startswith("Part "):
                 out.append(part_page(block[2:]))
             continue  # the H1 title of the book is on the cover
         if block.startswith("## "):
+            heading += 1
+            paragraphs = 0
             current_tl = False
-            english_sources, tagalog_count = [], 0
             english, tagalog = bilingual(block[3:])
             title = T(english, tagalog or english)
             if kind == "chapter":
                 chapter += 1
-                paragraphs = 0
                 CURRENT["section"] = f"{ROMAN[chapter - 1]}. {title}"
                 out.append(split_heading(block, "chapter"))
             else:
@@ -1102,19 +1236,6 @@ def prepare_text(markdown, kind="chapter"):
             current_tl = is_tagalog(next_text(i))
             if current_tl == want_tl:
                 out.append(f"### {block[4:].strip()} {{.section}}")
-            continue
-        if block.startswith("**Did You Know?**"):
-            english = block.removeprefix("**Did You Know?**").strip()
-            text = links_to_footnotes(english)
-            if i + 1 < len(blocks) and blocks[i + 1].startswith("**Alam Mo Ba?**"):
-                skip.add(i + 1)
-                if want_tl:
-                    tagalog = blocks[i + 1].removeprefix("**Alam Mo Ba?**").strip()
-                    text = links_to_footnotes(tagalog) + "".join(
-                        footnote(label, url) for label, url in citations(english))
-            out.append("\n".join(['::::: {.didyouknow}',
-                                  f'<p class="dyk-title">{T("Did you know?", "Alam mo ba?")}</p>',
-                                  "", text, ":::::"]))
             continue
         figure = FIGURE.match(block)
         if figure and figure.group(1) in IMAGES:
@@ -1136,18 +1257,15 @@ def prepare_text(markdown, kind="chapter"):
             continue
         current_tl = is_tagalog(block)
         if not current_tl:
-            english_sources.append(citations(block))
+            record_sources(block)
         if current_tl != want_tl:
             continue
-        if current_tl:
-            twin = english_sources[tagalog_count] if tagalog_count < len(english_sources) else []
-            tagalog_count += 1
-            out.append(links_to_footnotes(block) + "".join(footnote(l, u) for l, u in twin))
-        else:
-            out.append(links_to_footnotes(block))
+        out.append(links_to_footnotes(block))
+        paragraphs += 1
         if kind == "chapter":
-            paragraphs += 1
             place_figures(chapter, paragraphs, out)
+        for box, english, tagalog in deferred.get((heading, paragraphs), []):
+            out.append(box_html(box, english, tagalog))
     return "\n\n".join(out)
 
 
@@ -1486,8 +1604,55 @@ def title_page(doc):
 </section>"""
 
 
+# Chapter tabs: on the outer edge of every page of a chapter, a tab with the
+# chapter number, one step lower for each chapter (visible on the closed book).
+TAB_DIR = LAYOUT / "tabs"
+TAB_MARGIN_MM = (16, 174)  # width of the outer margin, height of the page area
+TAB_STEP_MM, TAB_HEIGHT_MM, TAB_WIDTH_MM = 14.5, 12, 8
+
+
+def chapter_tabs(count):
+    """Write the tab images and return the CSS that puts them in the margins."""
+    TAB_DIR.mkdir(exist_ok=True)
+    width, height = TAB_MARGIN_MM
+    css = []
+    for n in range(1, count + 1):
+        y = 4 + (n - 1) * TAB_STEP_MM
+        for side in ("left", "right"):
+            x = 2 if side == "left" else width - 2 - TAB_WIDTH_MM
+            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="{height}mm" '
+                   f'viewBox="0 0 {width} {height}">'
+                   f'<rect x="{x}" y="{y}" width="{TAB_WIDTH_MM}" height="{TAB_HEIGHT_MM}" rx="1.2" '
+                   f'fill="#7a2e22"/>'
+                   f'<text x="{x + TAB_WIDTH_MM / 2}" y="{y + TAB_HEIGHT_MM / 2 + 1.1}" font-size="3.2" '
+                   f'font-family="serif" font-weight="bold" text-anchor="middle" fill="#f6f0e4">'
+                   f'{ROMAN[n - 1]}</text></svg>')
+            (TAB_DIR / f"ch{n}-{side}.svg").write_text(svg, encoding="utf-8")
+        css.append(f"@page ch{n}:left {{ @left-middle {{ content: url(tabs/ch{n}-left.svg); "
+                   f"vertical-align: top; text-align: left; }} }}")
+        css.append(f"@page ch{n}:right {{ @right-middle {{ content: url(tabs/ch{n}-right.svg); "
+                   f"vertical-align: top; text-align: right; }} }}")
+        css.append(f"@page ch{n}:first {{ @top-left {{ content: none; }} @top-right {{ content: none; }} }}")
+    return "\n".join(css)
+
+
+def chapter_pages(body):
+    """Give each chapter its own named page, for its tab."""
+    parts = re.split(r'(?=<section class="part-page")|(?=<h1 [^>]*class="chapter")', body)
+    out, n = [], 0
+    for part in parts:
+        if re.match(r'<h1 [^>]*class="chapter"', part):
+            n += 1
+            part = f'<section class="chapter-pages" style="page: ch{n}">{part}</section>'
+        out.append(part)
+    return "".join(out), n
+
+
 def page_html(doc, front, body, back, body_class, printing=False):
     style = EDITION_CSS.get(LANG["code"], "") if body_class == "history" else ""
+    if body_class == "history":
+        body, count = chapter_pages(body)
+        style += "\n" + chapter_tabs(count)
     return f"""<!doctype html>
 <html lang="{LANG['code']}"><head><meta charset="utf-8">
 <title>{doc['title']}</title>

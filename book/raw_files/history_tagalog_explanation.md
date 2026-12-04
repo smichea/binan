@@ -147,7 +147,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Ginanap* = *-in-* + *ganap*: object focus, completed – "the drill was held".
 
 **Translation:**
-> There is also a fault beneath the city. The West Valley Fault, about 100 km long, passes through Biñan in the barangays of Malamig, San Francisco (Halang) and Biñan. It can cause an earthquake of magnitude 7.2 and moves roughly every 400 to 600 years; its last strong movement was in 1658. The region has been shaken many times since: according to the old catalogue of earthquakes, on 20 July 1880 an earthquake "of destructive violence" struck "the towns around Lake Bay, especially to its south and west". Today most earthquakes felt in Biñan are weak, but the city prepares for the "Big One": on 28 September 2016 it hosted the national earthquake drill.
+> There is also a fault beneath the city. The West Valley Fault, about 100 km long, passes through Biñan in the barangays of Malamig, San Francisco (Halang) and Biñan – the upland barangay near Silang that bears the city's name, not the old town centre. It can cause an earthquake of magnitude 7.2 and moves roughly every 400 to 600 years; its last strong movement was in 1658. The region has been shaken many times since: according to the old catalogue of earthquakes, on 20 July 1880 an earthquake "of destructive violence" struck "the towns around Lake Bay, especially to its south and west". Today most earthquakes felt in Biñan are weak, but the city prepares for the "Big One": on 28 September 2016 it hosted the national earthquake drill.
 
 ---
 
@@ -175,7 +175,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Pinalulubog* = causative *pa-* + *lubog* in the ongoing aspect with *-in-*: "is made to sink".
 
 **Translation:**
-> Laguna de Bay is the largest lake in the Philippines but very shallow. Twenty-one rivers flow into it, and it has only one outlet, the Pasig River. In the dry season, when the lake falls to sea level, the Pasig flows backward and seawater enters the lake; the salt makes the mud sink, and the water turns clear for a few months. For centuries the lake was Biñan's other road and its pantry: in the early 1960s, 95 per cent of the catch was three native fish – ayungin, biyang puti and kanduli – now replaced by tilapia and bangus raised in pens and cages. The Biñan River is one of the lake's monitored tributaries – and it often lacks oxygen because of the dirty water it carries.
+> Laguna de Bay is the largest lake in the Philippines and one of the largest in Southeast Asia, but very shallow. Twenty-one rivers flow into it, and it has only one outlet, the Pasig River. In some dry seasons, when the lake falls below Manila Bay, the Pasig flows backward and seawater enters the lake, reaching the West Bay in front of Biñan first. The salt makes the fine mud clump together and sink, so the water turns clear for a few months; but the first surge of salty, dirty water can also kill fish. In 1983 a gate was built at Napindan to keep the sea out, but the fishermen had it opened again. For centuries the lake was Biñan's other road and its pantry: in the early 1960s, 95 per cent of the catch was three native fish – ayungin, biyang puti and kanduli – now replaced by tilapia and bangus raised in pens and cages. The Biñan River is one of the lake's monitored tributaries – and it often lacks oxygen because of the dirty water it carries.
 
 ---
 
@@ -198,7 +198,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Iniangat ang lupa … ng paggalaw ng fault* – object focus: the land (*ang lupa*) was raised by (*ng*) the movement of the fault.
 
 **Translation:**
-> The shape of this shore has changed over time. In the ice ages, the sea rose and fell by more than a hundred metres; 20,000 years ago it was about 120 metres lower than today, but Luzon remained an island. When the ice melted, the sea came back and went beyond where it is now. A mud core drilled in the West Bay shows that about 6,600 to 4,700 years ago the lake was part of the sea, a salty lagoon connected to Manila Bay. It became brackish about 4,100 years ago and fresh about 3,000 years ago, when the sea retreated and the land between Muntinlupa and Parañaque was raised by the movement of the West Valley Fault itself.
+> The shape of this shore has changed over time. In the ice ages, the sea rose and fell by more than a hundred metres; 20,000 years ago it was about 120 metres lower than today, but Luzon remained an island. When the ice melted, the sea came back and went beyond where it is now. A mud core drilled in the middle of the West Bay shows that about 6,600 to 4,700 years ago the lake was part of the sea: a salty lagoon connected to Manila Bay, more than ten metres deep at the drilling site. Two numbers must not be confused: ten metres is a depth, from the water surface down to the bottom of that time; the sea surface itself was only one to three metres higher than today, so it reached at most the low ground near today's shore, and the old town centre stayed dry. The lagoon became brackish about 4,100 years ago and fresh about 3,000 years ago. This was not a new ice age: the weight of the new water slowly bent the ocean floors, and the West Valley Fault raised the land between Muntinlupa and Parañaque by at least six metres.
 
 ---
 
@@ -221,7 +221,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Naranasan* = *na-* + *danas* + *-an* (d → r): "was experienced".
 
 **Translation:**
-> Today Biñan's climate is tropical with two clear seasons: the dry season from November to April and the wet season from May to October, when the habagat brings about 90 per cent of the year's rain. At Sangley Point the normal yearly rainfall is about 2,080 mm. The most severe typhoon in living memory was Ondoy in September 2009, which raised the lake to about 14 metres on its gauge and submerged 192 lakeshore barangays for weeks. Lakeshore towns experienced it again in 2020 with Ulysses and in October 2024 with Kristine.
+> Today Biñan's climate is tropical with two clear seasons: the dry season from about December to May and the wet season from about June to November, when the habagat brings about 90 per cent of the year's rain. At Sangley Point the normal yearly rainfall is about 2,080 mm. The dry season is not completely dry: November and December still bring rain from the amihan and late typhoons; the really dry months are January to April. The most severe typhoon in living memory was Ondoy in September 2009, which raised the lake to about 14 metres on its gauge and submerged 192 lakeshore barangays for weeks. Lakeshore towns experienced it again in 2020 with Ulysses and in October 2024 with Kristine.
 
 ---
 
@@ -245,7 +245,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Nagpapatagal* = *nag-* + *pa* + *pa* + *tagal*: ongoing causative – "keeps making longer".
 
 **Translation:**
-> The climate is changing too. PAGASA measured a warming of about 0.65 °C across the Philippines from 1951 to 2010, and 2024 was the hottest year recorded in the country. NASA's climate reconstruction for Biñan's own location shows the same: the average temperature in 2015–2024 was about 0.4 °C higher than in 1981–1990, and 2024 was the warmest year of the series. PAGASA expects about 2 °C more warming by mid-century. The heat is already felt: on 15 April 2025 the heat index reached 50 °C at Los Baños. And the water is rising: around Manila Bay, the sea rose by about a metre relative to the land from 1964 to 2002, mainly because the ground is sinking as too much groundwater is pumped out – a threat that also makes the lakeshore floods last longer.
+> The climate is changing too. PAGASA measured a warming of about 0.65 °C across the Philippines from 1951 to 2010, and 2024 was the hottest year recorded in the country. NASA's climate reconstruction for Biñan's own location shows the same: the average temperature in 2016–2025 was about 0.4 °C higher than in 1981–1990, and 2024 was the warmest year of the series. PAGASA expects about 2 °C more warming by mid-century. The heat is already felt: on 15 April 2025 the heat index reached 50 °C at Los Baños. And the water is rising: around Manila Bay, the sea rose by about a metre relative to the land from 1964 to 2002, mainly because the ground is sinking as too much groundwater is pumped out – a threat that also makes the lakeshore floods last longer.
 
 ---
 
@@ -385,7 +385,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Pandarayuhan* = *pang-* + repeated *da* + *dayo* + *-han* (d → r): the noun for the whole process of migrating.
 
 **Translation:**
-> Our own species, *Homo sapiens*, left Africa later, perhaps 70,000 to 50,000 years ago, following the coasts of Asia. On Sulawesi, people painted a wild pig on a cave wall at least 45,500 years ago. In the Philippines, the oldest bone of a modern human is a shin bone from Tabon Cave in Palawan, about 47,000 years old; the famous skull fragment called "Tabon Man" is younger, about 16,500 years. The newcomers met older humans: the Ayta Magbukon of Bataan carry more Denisovan DNA than any other people. Genetics shows at least five waves of migration over the last 50,000 years, beginning with the ancestors of the Agta, Ayta and Dumagat. Their descendants, the Dumagat and Remontado, still live in the Sierra Madre east of the lake.
+> Our own species, *Homo sapiens*, left Africa later, perhaps 70,000 to 50,000 years ago, following the coasts of Asia. On Sulawesi, people painted a wild pig on a cave wall at least 45,500 years ago. In the Philippines, the oldest bone of a modern human is a shin bone from Tabon Cave in Palawan, about 47,000 years old; the famous skull fragment called "Tabon Man" is younger, about 16,500 years. The newcomers met older humans: the Ayta Magbukon, a small indigenous people of the Bataan peninsula, some 70 km from Biñan across Manila Bay, carry more DNA from the Denisovans – an archaic kind of human, cousins of the Neanderthals – than any other people. Genetics shows at least five waves of migration over the last 50,000 years, beginning with the ancestors of the Agta, Ayta and Dumagat. Agta, Ayta and Dumagat are the regional names of the oldest peoples of Luzon, whom the Spaniards called negritos. All Filipinos carry some of this ancestry, but among those who carry it most strongly are the Dumagat and Remontado of the Sierra Madre, east of the lake, in Tanay and in General Nakar and Infanta.
 
 ---
 
@@ -470,7 +470,7 @@ This companion follows the Tagalog edition of the book, *Kasaysayan ng Lungsod n
 - *Dapat iulat* – "must be reported": *dapat* (should, must) + the object-focus infinitive *iulat*.
 
 **Translation:**
-> And in Biñan? No ancient site has yet been found or excavated in Biñan, nor anywhere on the western shore of the lake. This does not mean that no one lived here: the old shore lies under metres of river silt and lake mud, part of it was under the sea six thousand years ago, and the city grew quickly over the fields before anyone looked. Any old pottery, stone tool or bone found while digging should be reported to the National Museum, as the National Cultural Heritage Act (Republic Act No. 10066) requires.
+> And in Biñan? No ancient site has yet been found or excavated in Biñan, nor anywhere on the western shore of the lake. This does not mean that no one lived here: the old shore lies under metres of river silt and lake mud, the lowest part, near today's shore, may have been under the sea six thousand years ago, and the city grew quickly over the fields before anyone looked. Any old pottery, stone tool or bone found while digging should be reported to the National Museum, as the National Cultural Heritage Act (Republic Act No. 10066) requires.
 
 ---
 
