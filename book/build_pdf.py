@@ -64,11 +64,13 @@ TITLES_TL = {
     'iss-lake': 'Ang Look ng Maynila at ang Laguna de Bay mula sa kalawakan',
     'tectonics': 'Ang Pilipinas sa pagitan ng dalawang plate',
     'taal-ash': 'Ang abo ng Taal patungong Laguna de Bay, 2020',
-    'makiling': 'Ang Bundok Makiling sa kabila ng lawa',
+    'plates-time': 'Ang mga kontinente sa loob ng isang bilyong taon',
+    'sundaland': 'Ang Timog-Silangang Asya noong 120 metrong mas mababa ang dagat',
     'westbay': 'Apoy, fault at lawa sa paligid ng Biñan',
     'fault-plane': 'Ang West Valley Fault sa Carmona',
     'lagoon': 'Ang laguna ng tubig-alat, 6,000 taon na ang nakararaan',
     'climate': 'Ang klima ng Biñan',
+    'migrations-zoom': 'Ang mga unang tao sa mga pulo ng Timog-Silangang Asya',
     'migrations': 'Ang mga unang paglalakbay ng tao sa Timog-Silangang Asyang kapuluan',
     'rhino': 'Ang kinatay na rhinoceros ng Kalinga',
     'luzonensis': 'Homo luzonensis',
@@ -194,6 +196,16 @@ FIGURES = [
                  "lake to the sea.",
          tagalog="Ang Kamaynilaan sa pagitan ng Look ng Maynila (kaliwa) at ng Laguna de Bay (kanan), kuha mula sa International Space Station noong Mayo 6, 2016. Iniuugnay ng Ilog Pasig ang lawa sa dagat.",
          credit="Astronaut photograph ISS047-E-99713. NASA, ISS Crew Earth Observations Facility. Public domain."),
+    dict(chapter=1, after=2, kind="Map", id="plates-time", src="maps/plates_time.svg",
+         title="The continents through a billion years",
+         caption="How the continents moved over the last 1,000 million years, according to a "
+                 "computer reconstruction. Each globe is centred on the block of rock that is now "
+                 "South China (red dot), the nearest old continent to the future Philippines. The "
+                 "Philippine islands themselves are young: volcanoes and collisions of plates built "
+                 "them at the edge of Asia, mostly in the last 50 million years. The coasts of the "
+                 "oldest periods are only rough outlines.",
+         tagalog="Kung paano gumalaw ang mga kontinente sa nakalipas na 1,000 milyong taon, ayon sa isang rekonstruksiyon sa kompyuter. Nakasentro ang bawat globo sa bloke ng bato na ngayon ay Timog Tsina (pulang tuldok), ang pinakamalapit na lumang kontinente sa magiging Pilipinas. Bata pa ang mga pulo ng Pilipinas: binuo ang mga ito ng mga bulkan at ng mga banggaan ng mga plate sa gilid ng Asya, karamihan sa nakalipas na 50 milyong taon. Halos balangkas lamang ang mga baybayin ng pinakamatatandang panahon.",
+         credit="Reconstruction: GPlates Web Service, model of Merdith et al. (2021), CC BY 4.0."),
     dict(chapter=1, after=2, kind="Map", id="tectonics", src="maps/tectonics.svg",
          title="The Philippines between two plates",
          caption="The Philippines between the Philippine Sea Plate and the Sunda Plate: the "
@@ -202,6 +214,15 @@ FIGURES = [
          tagalog="Ang Pilipinas sa pagitan ng Philippine Sea Plate at ng Sunda Plate: ang mga trench ng subduction, ang mga aktibong fault at ilan sa mga aktibong bulkan. Ang makapal na dobleng guhit ang West Valley Fault, na tumatawid sa Biñan.",
          credit="Plate boundaries: P. Bird (2003), PB2002, via H. Ahlenius (ODC-By). Faults: GEM "
                 "Global Active Faults Database (Styron & Pagani 2020), CC BY-SA."),
+    dict(chapter=1, after=2, kind="Map", id="sundaland", src="maps/sundaland.svg",
+         title="South-East Asia when the sea was 120 metres lower",
+         caption="About 20,000 years ago, at the height of the last ice age, the sea stood about "
+                 "120 metres lower than today: the hatched shelves were dry land, joining Sumatra, "
+                 "Java and Borneo to the mainland in a land called Sundaland. Luzon stayed an "
+                 "island. The arrows show how two plates move today against the Sunda Plate, a few "
+                 "centimetres a year – about the speed at which fingernails grow, or a little faster.",
+         tagalog="Mga 20,000 taon na ang nakararaan, sa kasagsagan ng huling panahon ng yelo, mga 120 metrong mas mababa ang dagat kaysa ngayon: tuyong lupa ang mga bahaging may guhit, na nag-uugnay sa Sumatra, Java at Borneo sa kalupaan ng Asya sa isang lupaing tinatawag na Sundaland. Nanatiling pulo ang Luzon. Ipinakikita ng mga palaso kung paano gumagalaw ngayon ang dalawang plate laban sa Sunda Plate, ilang sentimetro bawat taon – halos kasimbilis ng paghaba ng kuko, o bahagyang mas mabilis.",
+         credit="Land: Natural Earth. Sea floor: ETOPO1, NOAA (public domain). Plate boundaries: P. Bird (2003), PB2002 (ODC-By)."),
     dict(chapter=1, after=3, kind="Photo", id="taal-ash", src="images/geography/iss-taal-ash-2020.jpg",
          title="Taal’s ash drifting toward Laguna de Bay, 2020",
          caption="Ash from Taal Volcano (top left) drifting over Batangas, Cavite and Laguna "
@@ -209,12 +230,6 @@ FIGURES = [
                  "22 January 2020.",
          tagalog="Ang abo ng Bulkang Taal (itaas, kaliwa) na tinatangay sa ibabaw ng Batangas, Cavite at Laguna patungo sa Laguna de Bay (itaas, kanan), mula sa International Space Station noong Enero 22, 2020.",
          credit="Expedition 61 crew. NASA, ISS Crew Earth Observations Facility. Public domain."),
-    dict(chapter=1, after=3, kind="Photo", id="makiling", src="images/geography/mount-makiling.jpg",
-         title="Mount Makiling across the lake",
-         caption="Mount Makiling, the extinct volcano of the legend of Maria Makiling, seen "
-                 "across Laguna de Bay with fish pens in the foreground.",
-         tagalog="Ang Bundok Makiling, ang patay na bulkan ng alamat ni Maria Makiling, na tanaw sa kabila ng Laguna de Bay, kasama ang mga baklad ng isda sa harapan.",
-         credit="Photo: Zian Colt, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=1, after=4, kind="Map", id="westbay", src="maps/westbay.svg",
          title="Fire, fault and lake around Biñan",
          caption="Biñan between the West Valley Fault and the lake: the approximate outline of "
@@ -239,10 +254,10 @@ FIGURES = [
          title="The climate of Biñan",
          caption="Left: the monsoon year – normal monthly rainfall at Sangley Point, the nearest "
                  "PAGASA station; the wet months are in blue, with darker bars. Right: mean yearly temperature for "
-                 "Biñan’s coordinates, 1981–2024, from NASA’s reconstruction, with its trend. The "
+                 "Biñan’s coordinates, 1981–2025, from NASA’s reconstruction, with its trend. The "
                  "model averages a wide area, so its values are lower than those measured on the "
                  "lakeshore; it is the trend that matters.",
-         tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2024, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
+         tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2025, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
          credit="PAGASA Climatological Normals; NASA POWER (MERRA-2)."),
     dict(chapter=2, after=1, kind="Map", id="migrations", src="maps/migrations.svg",
          title="Early human journeys to Island Southeast Asia",
@@ -252,6 +267,13 @@ FIGURES = [
          tagalog="Ang mahahabang paglalakbay ng mga sinaunang tao at ng ating sariling uri mula Aprika hanggang sa mga pulo ng Timog-Silangang Asya, kasama ang ilan sa pinakamatatandang lugar na napetsahan, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan. Pinasimple ang mga ruta.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources "
                 "cited in the text."),
+    dict(chapter=2, after=1, kind="Map", id="migrations-zoom", src="maps/migrations_zoom.svg",
+         title="The first people of Island Southeast Asia",
+         caption="Enlargement of the previous map: the oldest traces of humans in the islands. "
+                 "East of the Wallace Line, the islands were never joined to the continent: to reach "
+                 "Sulawesi, Flores or Luzon, humans had to cross the sea.",
+         tagalog="Pinalaking bahagi ng naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo. Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
+         credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources cited in the text."),
     dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg",
          title="The butchered rhinoceros of Kalinga",
          caption="Bones of the extinct Philippine rhinoceros found at Rizal, Kalinga, about 709,000 "
