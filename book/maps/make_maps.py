@@ -1354,6 +1354,107 @@ def map_sundaland():
     m.save("sundaland")
 
 
+def map_macolod(munis):
+    """The Macolod Corridor: the belt of young volcanoes from Taal to Laguna de Bay."""
+    m = Map(120.72, 13.76, 121.62, 14.52)
+    for name, info in munis.items():
+        m.shape(info["geom"], LAND, stroke=RULE, width=0.15)
+    m.shape(munis["Biñan"]["geom"], ACCENT, stroke=PAPER, width=0.3)
+    # The corridor, about 40 km wide, running north-east from Taal to the lake (schematic).
+    kx = math.cos(math.radians(14.1))
+    a, b = (120.86, 13.78), (121.44, 14.50)
+    dx, dy = (b[0] - a[0]) * kx, b[1] - a[1]
+    n = math.hypot(dx, dy)
+    ox, oy = -dy / n * 20 / 111 / kx, dx / n * 20 / 111
+    band = Polygon([(a[0] + ox, a[1] + oy), (b[0] + ox, b[1] + oy), (b[0] - ox, b[1] - oy), (a[0] - ox, a[1] - oy)])
+    band = band.intersection(box(m.west, m.south, m.east, m.north))
+    m.raw(hatch_pattern("h-mac", GOLD, spacing=1.4, width=0.25))
+    m.shape(band, "url(#h-mac)", stroke="#8a6a26", width=0.5, extra='stroke-dasharray="2,1.2"')
+    cx, cy = m.xy(121.27, 14.40)
+    rx, ry = m.km(11), m.km(6)
+    m.raw(f'<ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" transform="rotate(-35 {cx:.2f} {cy:.2f})" '
+          f'fill="none" stroke="{INK}" stroke-width="0.6" stroke-dasharray="1.2,0.8"/>')
+    m.text(121.40, 14.47, "Laguna caldera", size=2.6, italic=True, anchor="start")
+    volcano_icon(m, 120.998, 14.010, "Taal Volcano", anchor="start", dx=2.6, dy=2.4)
+    volcano_icon(m, 121.050, 13.917, "Mt Maculot (Macolod)", anchor="start", dx=2.6, dy=1.0)
+    volcano_icon(m, 121.200, 14.130, "Mt Makiling", anchor="end", dx=-2.6, dy=0.6)
+    volcano_icon(m, 121.236, 13.966, "Mt Malepunyo", anchor="start", dx=2.6, dy=1.0)
+    volcano_icon(m, 121.423, 14.062, "Mt San Cristobal", anchor="middle", dx=0, dy=-2.8)
+    volcano_icon(m, 121.493, 14.068, "Mt Banahaw", anchor="middle", dx=0, dy=4.6)
+    for lon, lat in [(121.33, 14.13), (121.35, 14.10), (121.31, 14.11), (121.36, 14.12)]:
+        m.circle(lon, lat, 0.7, fill=WATER, stroke=WATER_INK, width=0.25)
+    m.text(121.33, 14.17, "maar lakes\nof San Pablo", size=2.5, italic=True, color=WATER_INK)
+    poblacion = centre(barangays()["Poblacion"])
+    m.dot(*poblacion, r=0.9, fill=PAPER, stroke=INK)
+    m.text(*poblacion, "BIÑAN", size=3.4, weight=700, color=ACCENT, anchor="end", dx=-2, dy=-1.2, spacing=0.3)
+    for key, anchor, dx, dy in [("Calamba", "end", -1.6, 2.4), ("Tagaytay", "end", -1.6, 1.0),
+                                ("San Pablo", "end", -1.6, 1.0), ("Lipa", "start", 1.4, 1.0),
+                                ("Tanauan", "end", -1.6, 1.0)]:
+        lon, lat = TOWN_CENTRES[key]
+        m.dot(lon, lat, r=0.55)
+        m.text(lon, lat, key, size=2.6, anchor=anchor, dx=dx, dy=dy)
+    m.text(121.12, 14.45, "Laguna de Bay", size=3.6, italic=True, color=WATER_INK, halo=False)
+    m.text(120.98, 13.96, "Taal\nLake", size=2.8, italic=True, color=WATER_INK, halo=False)
+    m.text(121.44, 13.86, "M A C O L O D\nC O R R I D O R", size=2.9, weight=600, color="#8a6a26", spacing=0.3)
+    lx, ly = 3, m.height - 15
+    m.raw(f'<g font-family="{FONT}" font-size="2.4" fill="{INK}">'
+          f'<rect x="{lx}" y="{ly}" width="47" height="13" fill="{PAPER}" stroke="{RULE}" stroke-width="0.3"/>'
+          f'<rect x="{lx + 2}" y="{ly + 2}" width="5" height="3" fill="url(#h-mac)" stroke="#8a6a26" stroke-width="0.3"/>'
+          f'<text x="{lx + 9}" y="{ly + 4.4}">Macolod Corridor (schematic)</text>'
+          f'<path d="M{lx + 2.3},{ly + 10} L{lx + 3.8},{ly + 7.2} L{lx + 4.2},{ly + 7.8} L{lx + 4.8},{ly + 7.8} '
+          f'L{lx + 5.2},{ly + 7.2} L{lx + 6.7},{ly + 10} Z" fill="{MUTED}" stroke="{INK}" stroke-width="0.25"/>'
+          f'<text x="{lx + 9}" y="{ly + 9.6}">Volcano</text></g>')
+    m.scale_bar(10, x=m.width - 30)
+    m.north_arrow(x=m.width - 8, y=8)
+    m.save("macolod")
+
+
+def map_highstand(bgys, munis):
+    """The salt lagoon about 6,000 years ago, in front of Biñan: today's lake plus
+    the land that lies less than 3 m above the sea (the sea then stood 1-3 m higher)."""
+    m = Map(121.02, 14.29, 121.15, 14.41)
+    land = unary_union([i["geom"].buffer(0.0004) for i in munis.values()]).buffer(-0.0004).intersection(box(m.west - 0.05, m.south - 0.05,
+                                                                              m.east + 0.05, m.north + 0.05))
+    levels = json.load(open(DATA / "lowlands_binan.json"))["levels"]
+    low3 = geo_shape(levels["3"]).buffer(0).intersection(land)
+    low5 = geo_shape(levels["5"]).buffer(0).intersection(land).difference(low3)
+    LAGOON = "#6fa6c6"
+    m.raw(f'<rect x="0" y="0" width="{m.width}" height="{m.height}" fill="{LAGOON}"/>')
+    m.shape(land.difference(low3), LAND, stroke="none")
+    m.raw(hatch_pattern("h-low5", "#2f6f93", spacing=1.1, width=0.35))
+    m.shape(low5, "#cfe2ec", stroke="none")
+    m.shape(low5, "url(#h-low5)", stroke="none")
+    m.shape(land.boundary.buffer(0.00001) if False else land, "none", stroke=INK, width=0.35, extra='stroke-dasharray="1.2,0.8"')
+    m.shape(munis["Biñan"]["geom"], "none", stroke=ACCENT, width=0.7)
+    poblacion = centre(bgys["Poblacion"])
+    m.dot(*poblacion, r=1.0, fill=PAPER, stroke=INK)
+    m.text(*poblacion, "Poblacion (12 m):\ndry land", size=2.7, weight=600, anchor="end", dx=-2, dy=0.4)
+    m.text(121.115, 14.385, "THE SALT LAGOON\nabout 6,000 years ago", size=3.3, weight=600, color=PAPER,
+           halo=False, spacing=0.2)
+    m.text(121.12, 14.365, "(today Laguna de Bay)", size=2.6, italic=True, color=PAPER, halo=False)
+    m.arrow((121.085, 14.400), (121.062, 14.409), color=PAPER, width=0.8, shorten=0)
+    m.text(121.088, 14.398, "toward Manila Bay", size=2.6, italic=True, color=PAPER, halo=False, anchor="start")
+    for name, lon, lat in [("San Pedro", 121.045, 14.355), ("Santa Rosa", 121.105, 14.302)]:
+        m.text(lon, lat, name, size=2.6, italic=True, color=MUTED)
+    lx, ly = 3, m.height - 25
+    m.raw(f'<g font-family="{FONT}" font-size="2.4" fill="{INK}">'
+          f'<rect x="{lx}" y="{ly}" width="58" height="23" fill="{PAPER}" stroke="{RULE}" stroke-width="0.3"/>'
+          f'<rect x="{lx + 2}" y="{ly + 2}" width="5" height="3" fill="{LAGOON}"/>'
+          f'<text x="{lx + 9}" y="{ly + 4.4}">Under salt water, 6,000 years ago</text>'
+          f'<rect x="{lx + 2}" y="{ly + 6.5}" width="5" height="3" fill="url(#h-low5)" stroke="#2f6f93" stroke-width="0.2"/>'
+          f'<text x="{lx + 9}" y="{ly + 8.9}">Perhaps flooded at high tide</text>'
+          f'<rect x="{lx + 2}" y="{ly + 11}" width="5" height="3" fill="{LAND}" stroke="{RULE}" stroke-width="0.2"/>'
+          f'<text x="{lx + 9}" y="{ly + 13.4}">Dry land</text>'
+          f'<line x1="{lx + 2}" y1="{ly + 16.5}" x2="{lx + 7}" y2="{ly + 16.5}" stroke="{INK}" stroke-width="0.35" '
+          f'stroke-dasharray="1.2,0.8"/>'
+          f'<text x="{lx + 9}" y="{ly + 17.3}">Shore of the lake today</text>'
+          f'<line x1="{lx + 2}" y1="{ly + 20.3}" x2="{lx + 7}" y2="{ly + 20.3}" stroke="{ACCENT}" stroke-width="0.7"/>'
+          f'<text x="{lx + 9}" y="{ly + 21.1}">City of Biñan today</text></g>')
+    m.scale_bar(1, x=m.width - 24)
+    m.north_arrow(x=m.width - 8, y=8)
+    m.save("highstand")
+
+
 if __name__ == "__main__":
     munis = municipalities()
     bgys = barangays()
@@ -1363,6 +1464,8 @@ if __name__ == "__main__":
     map_barangays(bgys, munis)
     map_tectonics()
     map_westbay(munis)
+    map_macolod(munis)
+    map_highstand(bgys, munis)
     chart_climate()
     chart_plates_time()
     map_sundaland()

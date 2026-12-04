@@ -65,6 +65,10 @@ TITLES_TL = {
     'tectonics': 'Ang Pilipinas sa pagitan ng dalawang plate',
     'taal-ash': 'Ang abo ng Taal patungong Laguna de Bay, 2020',
     'plates-time': 'Ang mga kontinente sa loob ng isang bilyong taon',
+    'macolod': 'Ang Macolod Corridor',
+    'fish': 'Tatlong katutubong isda ng lawa',
+    'highstand': 'Nasaan ang tubig 6,000 taon na ang nakararaan?',
+    'ayta': 'Mga Ayta ng Bataan',
     'sundaland': 'Ang Timog-Silangang Asya noong 120 metrong mas mababa ang dagat',
     'westbay': 'Apoy, fault at lawa sa paligid ng Biñan',
     'fault-plane': 'Ang West Valley Fault sa Carmona',
@@ -245,11 +249,36 @@ FIGURES = [
                  "Barangay Mabuhay, Carmona, a few kilometres from Biñan.",
          tagalog="Ang dalisdis ng West Valley Fault, ang mahabang madamong libis sa kanan, sa Barangay Mabuhay, Carmona, ilang kilometro mula sa Biñan.",
          credit="Photo: Ervin Malicdem, 2017, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=1, after=3, kind="Map", id="macolod", src="maps/macolod.svg",
+         title="The Macolod Corridor",
+         caption="The Macolod Corridor, a belt of young volcanoes about 40 km wide that runs from Taal "
+                 "to Laguna de Bay, across the volcanic arc of Luzon. Biñan lies at its northern edge. "
+                 "The outline of the corridor is schematic.",
+         tagalog="Ang Macolod Corridor, isang sinturon ng mga batang bulkan na mga 40 kilometro ang lapad, mula Taal hanggang Lawa ng Laguna, na tumatawid sa arko ng mga bulkan ng Luzon. Nasa hilagang gilid nito ang Biñan. Pagtataya lamang ang balangkas ng corridor.",
+         credit="Map drawn for this book. Volcanoes: Wikidata; corridor after Förster et al. 1990; boundaries: PSA/OCHA."),
+    dict(chapter=1, after=5, kind="Photo", id="fish", src="images/geography/native-fish.jpg",
+         title="Three native fish of the lake",
+         caption="The three native fish that made up most of the catch of Laguna de Bay in the early 1960s: "
+                 "the ayungin (top), now a vulnerable species, the biyang puti, a goby (middle), and the "
+                 "kanduli, a catfish (bottom), photographed on the lakeshore at Cardona, Rizal.",
+         tagalog="Ang tatlong katutubong isda na bumubuo sa karamihan ng huli sa Lawa ng Laguna noong unang bahagi ng dekada 1960: ang ayungin (itaas), na nanganganib na ngayon, ang biyang puti (gitna), at ang kanduli (ibaba), na kinunan sa baybayin ng lawa sa Cardona, Rizal.",
+         credit="Ayungin: Shrumster, 2012, CC BY-SA 3.0. Biyang puti: G. H. Ford, in F. Day, The Fishes of India, 1878, public domain. Kanduli: Ramon F. Velasquez, 2013, CC BY-SA 3.0. All via Wikimedia Commons."),
+    dict(chapter=1, after=6, kind="Map", id="highstand", src="maps/highstand.svg",
+         title="Where was the water 6,000 years ago?",
+         caption="In blue, the salt lagoon in front of Biñan about 6,000 years ago. The sea then stood only "
+                 "one to three metres higher than today, so it covered the lake and, at most, the lowest "
+                 "strip of land along today’s shore; the hatched land may have been flooded at high tide. "
+                 "The Poblacion, at 12 metres, and all the land to the west stayed dry. The rivers have "
+                 "since built up part of this plain, so the old shore is only approximate.",
+         tagalog="Kulay asul ang maalat na laguna sa harap ng Biñan mga 6,000 taon na ang nakararaan. Isa hanggang tatlong metro lamang noon ang taas ng dagat kaysa ngayon, kaya tinakpan nito ang lawa at, sa pinakamarami, ang pinakamababang guhit ng lupa sa baybayin ngayon; maaaring binaha kapag mataas ang taog ang lupang may guhit-guhit. Nanatiling tuyo ang Poblacion, na 12 metro ang taas, at ang lahat ng lupa sa kanluran. Mula noon, binuo ng mga ilog ang bahagi ng kapatagang ito, kaya pagtataya lamang ang lumang baybayin.",
+         credit="Map drawn for this book. Heights: SRTM terrain tiles (Mapzen/AWS), smoothed; boundaries: PSA/OCHA."),
     dict(chapter=1, after=6, kind="Illustration", id="lagoon", src="images/illustrations/salt-lagoon-6000-years.jpg",
          title="The salt lagoon, 6,000 years ago",
-         caption="An impression of the shore of Biñan about 6,000 years ago, when the western part "
-                 "of the lake was an arm of the sea: mangroves, tidal flats and shellfish gatherers.",
-         tagalog="Guhit-paglalarawan ng baybayin ng Biñan mga 6,000 taon na ang nakararaan, noong bahagi pa ng dagat ang kanlurang bahagi ng lawa: mga bakawan, mga putikang inaabot ng taog, at mga nangunguha ng kabibe.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+         caption="An impression of the shore of the salt lagoon about 6,000 years ago, when the western part "
+                 "of the lake was an arm of the sea: mangroves, tidal flats and shellfish gatherers. The shore "
+                 "then lay along the low ground near today’s lakeshore, below the higher land where the "
+                 "Poblacion now stands.",
+         tagalog="Guhit-paglalarawan ng baybayin ng maalat na laguna mga 6,000 taon na ang nakararaan, noong bahagi pa ng dagat ang kanlurang bahagi ng lawa: mga bakawan, mga putikang inaabot ng taog, at mga nangunguha ng kabibe. Nasa mababang lupa malapit sa baybayin ngayon ang dalampasigan noon, sa ibaba ng mas mataas na lupang kinatatayuan ngayon ng Poblacion.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
     dict(chapter=1, after=7, kind="Chart", id="climate", src="maps/climate.svg",
          title="The climate of Biñan",
          caption="Left: the monsoon year – normal monthly rainfall at Sangley Point, the nearest "
@@ -298,6 +327,12 @@ FIGURES = [
                  "Philippines were found.",
          tagalog="Ang Kuweba ng Tabon sa Palawan, kung saan natagpuan ang pinakamatatandang kilalang buto ng makabagong tao sa Pilipinas.",
          credit="Photo: Jimaggro, 2014, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=3, kind="Photo", id="ayta", src="images/prehistory/ayta-mariveles-2021.jpg",
+         title="Ayta of Bataan",
+         caption="Danilo Valerio, an Ayta of Biaan, Mariveles, in Bataan, with members of his community, 2021. "
+                 "The Ayta of Bataan carry more Denisovan ancestry than any other people in the world.",
+         tagalog="Si Danilo Valerio, isang Ayta ng Biaan, Mariveles, sa Bataan, kasama ang mga kasapi ng kaniyang pamayanan, 2021. Ang mga Ayta ng Bataan ang may pinakamaraming lahing Denisovan sa buong mundo.",
+         credit="Photo: Aytangbataan, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=2, after=5, kind="Illustration", id="ill-austronesians", src="images/illustrations/austronesian-arrival.jpg",
          title="Austronesian seafarers reach Luzon",
          caption="An impression of Austronesian seafarers landing in northern Luzon about 4,000 "
@@ -900,7 +935,7 @@ INLINE_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
 # An explanatory note in the source: "word{{note: what the word means}}".
-NOTE = re.compile(r"\{\{note:\s*(.+?)\}\}", re.S)
+NOTE = re.compile(r"\{\{note:\s*((?:\{\{page:[\w-]+\}\}|.)+?)\}\}", re.S)
 # A reference to the page of a figure: "{{page:murillo}}".
 PAGE_REF = re.compile(r"\{\{page:([\w-]+)\}\}")
 

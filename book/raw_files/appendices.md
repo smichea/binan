@@ -134,6 +134,7 @@ Mula sa talahanayan ng National Statistics Office, *Population Enumerated in Var
 | Word | English | Tagalog |
 |:-----|:--------|:--------|
 | *alcalde* | Mayor. Under Spain, the *alcalde mayor* governed a province. | Alkalde. Noong panahon ng Espanya, ang *alcalde mayor* ang namamahala sa isang lalawigan. |
+| *amihan* | The northeast monsoon, cool and drier, from about November to February. | Ang hanging mula sa hilagang-silangan, malamig at mas tuyo, mula bandang Nobyembre hanggang Pebrero. |
 | *anito* | The spirits of the ancestors, and the images that represented them. | Ang mga espiritu ng mga ninuno, at ang mga larawang kumakatawan sa kanila. |
 | *bahay-na-bato* | “Stone house”: a house with a ground floor of stone and an upper storey of wood. | Bahay na bato ang silong at kahoy ang itaas na palapag. |
 | *baklad* | A fish pen: an enclosure of bamboo poles and nets in the lake. | Kulungan ng isda na yari sa kawayan at lambat sa lawa. |
@@ -147,17 +148,25 @@ Mula sa talahanayan ng National Statistics Office, *Population Enumerated in Var
 | *casco* | A large roofed barge that carried goods on the lake and the Pasig River. | Malaking bangkang pangkargang may bubong na naglalayag sa lawa at sa Ilog Pasig. |
 | *catalonan* | A priestess or priest who led the rituals for the *anito*. | Ang namumuno sa mga ritwal para sa mga *anito*. |
 | *datu* | The chief of a barangay. | Ang pinuno ng isang barangay. |
+| Dominicans | A Catholic religious order; its friars owned the Hacienda de Biñan from the 1640s to 1898. | Isang ordeng Katoliko; ang mga prayle nito ang may-ari ng Asyenda ng Biñan mula dekada 1640 hanggang 1898. |
+| economic zone (ecozone) | An area where companies pay lower taxes, to attract factories. | Lugar kung saan mas mababa ang buwis ng mga kompanya, upang makaakit ng mga pabrika. |
 | *encomienda* | A grant of the tribute of a population to a Spaniard, in the first decades of Spanish rule. | Pagkakaloob sa isang Espanyol ng buwis ng isang pamayanan, sa mga unang dekada ng pananakop. |
 | fault | A break in the Earth’s crust along which the ground moves and earthquakes start. | Bitak sa balat ng lupa na kinagagalawan ng lupa at pinagmumulan ng lindol. |
-| *habagat* | The southwest monsoon, which brings the rains from May to October. | Ang hanging mula sa timog-kanluran na nagdadala ng ulan mula Mayo hanggang Oktubre. |
+| friar | A member of a religious order of priests and brothers, such as the Dominicans or the Augustinians. | Kasapi ng isang orden ng mga pari at relihiyoso, gaya ng mga Dominiko o Agustino. |
+| garrison | Soldiers stationed in a town to hold it; also the place where they stay. | Mga sundalong nakahimpil sa isang bayan upang hawakan ito; gayundin ang kanilang himpilan. |
+| *habagat* | The southwest monsoon, which brings the rains from about June to November. | Ang hanging mula sa timog-kanluran na nagdadala ng ulan mula bandang Hunyo hanggang Nobyembre. |
 | *hacienda*, *asyenda* | A great landed estate. | Malawak na lupaing pag-aari ng iisang may-ari. |
+| hectare | A square of land 100 metres by 100 metres (10,000 square metres). | Lupang 100 metro por 100 metro (10,000 metro kuwadrado). |
 | *inquilino*, *inkilino* | A tenant who rented land from a friar estate. | Ang umuupa ng lupa sa isang asyenda ng mga prayle. |
 | *kakanin* | Rice cakes and sweets made from rice. | Mga pagkaing gawa sa bigas o malagkit. |
 | *kalesa* | A two-wheeled horse-drawn carriage. | Karitelang may dalawang gulong na hinihila ng kabayo. |
 | *kasamá* | A sharecropper, who farmed the land of a tenant or owner for a share of the harvest. | Ang nagsasaka sa lupa ng iba kapalit ng bahagi ng ani. |
 | *latik* | Coconut curd fried from coconut milk; also the name of the coconut-shell dance, *maglalatik*. | Ang namuong gata ng niyog; gayundin ang sayaw na *maglalatik*. |
 | Makapili | A pro-Japanese Filipino militia formed in December 1944. | Isang milisyang Pilipinong maka-Hapon na itinatag noong Disyembre 1944. |
+| *mestizo* | A person of mixed descent; in Biñan, most were *mestizos de sangley*, of Chinese fathers and Filipino mothers. | Taong may halong lahi; sa Biñan, karamihan ay *mestizo de sangley*, anak ng amang Tsino at inang Pilipina. |
+| Moro | The Spanish name for the Muslims of the Philippines. | Ang tawag ng mga Espanyol sa mga Muslim ng Pilipinas. |
 | *pinipig* | Young glutinous rice, toasted and pounded flat. | Batang malagkit na sinangag at binayo hanggang pumipi. |
+| plebiscite | A vote in which the people answer yes or no to a single question. | Botohan kung saan sumasagot ng oo o hindi ang mga mamamayan sa iisang tanong. |
 | *poblacion* | The town centre, around the church and the plaza. | Ang kabayanan, sa paligid ng simbahan at plaza. |
 | *pospas* | Biñan’s yellow porridge of glutinous rice with chicken. | Ang dilaw na lugaw na malagkit ng Biñan na may manok. |
 | *presidente municipal* | The elected head of a town under American rule. | Ang inihahalal na pinuno ng bayan noong panahon ng Amerikano. |
@@ -165,5 +174,7 @@ Mula sa talahanayan ng National Statistics Office, *Population Enumerated in Var
 | *puto* | A steamed rice cake; *Puto Biñan* is the city’s famous version. | Pinasingawang kakanin na gawa sa bigas; tanyag ang *Puto Biñan*. |
 | *Santacruzan* | The May procession that closes the Flores de Mayo and the Puto Latik Festival. | Ang prusisyon tuwing Mayo na nagtatapos sa Flores de Mayo at sa Puto Latik Festival. |
 | *sari-sari* store | A small neighbourhood shop selling a little of everything. | Maliit na tindahan sa kapitbahayan na nagbebenta ng kaunti sa lahat ng bagay. |
+| subdivision | A housing estate built on former farmland, divided into lots. | Pabahay na itinayo sa dating sakahan at hinati sa mga lote. |
 | TODA | Tricycle Operators and Drivers’ Association: the tricycle drivers of one zone. | Samahan ng mga operator at tsuper ng traysikel sa isang sona. |
+| tribute | The yearly tax that every family paid to the Spanish Crown. | Ang taunang buwis na ibinabayad ng bawat pamilya sa Korona ng Espanya. |
 | tuff | A rock made of compacted volcanic ash. | Batong nabuo mula sa siksik na abo ng bulkan. |
