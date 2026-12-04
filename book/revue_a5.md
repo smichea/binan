@@ -36,7 +36,7 @@ Relecture manuscrite de Sébastien (décembre 2026), pages 5 à 26 de l'exemplai
 | 16, §5 | L'entrée d'eau de mer ouvre des questions : salinité au fil du temps, effets sur la faune | Encadré *Open question*. || ✅ |
 | 16, §5 | « Add pictures of clear water turned clear » | À préciser : photos du lac quand l'eau devient claire ? (question posée à l'auteur) || ❓ question posée à l'auteur |
 | 16, §5 | Note pour « pantry » | Note. || ✅ |
-| 17 | Illustrer les 3 poissons indigènes (ayungin, biyang puti, kanduli) dans le blanc | Planche des trois poissons. || 🟡 photo du biyang puti en attente (Commons limite les téléchargements) |
+| 17 | Illustrer les 3 poissons indigènes (ayungin, biyang puti, kanduli) dans le blanc | Planche des trois poissons. || ✅ |
 | 17 | Projets communautaires : nettoyer la rivière de Biñan ; faire revivre les poissons indigènes | Deux encadrés *Community project*. || ✅ |
 | 17, §6 | Les habitants loin du lac ne savent peut-être même pas qu'il y a un lac : proposer des promenades et visites | Encadré *Go and see* (bord du lac à De La Paz, etc.). || ✅ |
 | 17–18, §6 | La lagune « de plus de 10 m de profondeur » : Biñan était-il sous l'eau ? Si oui, impossible d'y placer des préhistoriques. « Ça ne peut pas être Biñan, ce devait être plus à l'ouest » | Reformuler : les 10 m sont la profondeur de la lagune **sous** le niveau actuel du lac, pas une hauteur d'eau au-dessus de Biñan. La mer n'était qu'un peu plus haute qu'aujourd'hui : seule une bande basse près du rivage actuel était sous l'eau. Carte de la lagune refaite d'après l'altitude réelle. || ✅ |
@@ -56,7 +56,7 @@ Relecture manuscrite de Sébastien (décembre 2026), pages 5 à 26 de l'exemplai
 
 Tous les chapitres (introduction, I à XI) ont reçu le même traitement : notes explicatives en anglais et en tagalog, renvois de page vers les cartes et documents, encadrés *Open question*, *Community project* et *Go and see*. Le glossaire a été complété. Recherches de vérification : `research/revue_geo_prehistoire.md` (chapitres I–II) et `research/revue_generalisation.md` (autres chapitres).
 
-Reste à faire : la photo du biyang puti ; le compagnon de tagalog (traductions mot à mot des sections modifiées) ; les photos de la liste `photos_a_prendre.md`.
+Reste à faire : le compagnon de tagalog (traductions mot à mot des sections modifiées) ; les photos de la liste `photos_a_prendre.md`.
 
 ## 4. Ordre de travail
 
