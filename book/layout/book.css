@@ -23,24 +23,24 @@
 /* ---------- Pages ---------- */
 
 @page {
-  size: 6in 9in;
-  margin: 20mm 17mm 22mm 19mm;
+  size: 148mm 210mm;   /* A5 */
+  margin: 17mm 16mm 19mm 18mm;
   @footnote { border-top: 0.5pt solid var(--rule); padding-top: 2mm; margin-top: 4mm; }
 }
 @page :left {
-  margin-left: 17mm; margin-right: 19mm;
-  @top-left { content: counter(page); font: 9pt "EB Garamond"; color: var(--muted); }
-  @top-right { content: string(book-title); font: italic 9pt "EB Garamond"; color: var(--muted); }
+  margin-left: 16mm; margin-right: 18mm;
+  @top-left { content: counter(page); font: 8.5pt "EB Garamond"; color: var(--muted); }
+  @top-right { content: string(chapter); font: italic 8.5pt "EB Garamond"; color: var(--accent); }
 }
 @page :right {
-  @top-left { content: string(chapter); font: italic 9pt "EB Garamond"; color: var(--muted); }
-  @top-right { content: counter(page); font: 9pt "EB Garamond"; color: var(--muted); }
+  @top-left { content: string(section); font: italic 8.5pt "EB Garamond"; color: var(--muted); }
+  @top-right { content: counter(page); font: 8.5pt "EB Garamond"; color: var(--muted); }
 }
 @page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } }
 @page front { @top-left { content: none; } @top-right { content: none; } }
 @page chapter-start:first { @top-left { content: none; } @top-right { content: none; } }
 
-html { font-family: "EB Garamond", serif; font-size: 10.5pt; line-height: 1.42; color: var(--ink);
+html { font-family: "EB Garamond", serif; font-size: 10pt; line-height: 1.42; color: var(--ink);
        hyphens: auto; font-variant-ligatures: common-ligatures; }
 body.history { string-set: book-title "History of Biñan City"; }
 body.companion { string-set: book-title "Reading the Tagalog Text"; }
@@ -52,10 +52,10 @@ strong { font-weight: 600; }
 
 /* ---------- Cover ---------- */
 
-.cover { page: cover; height: 9in; background: var(--accent); color: var(--paper-tint);
+.cover { page: cover; height: 210mm; background: var(--accent); color: var(--paper-tint);
          display: flex; break-after: page; }
 .cover-frame { margin: 12mm; border: 1pt solid var(--gold); outline: 0.4pt solid var(--gold); outline-offset: -2.2mm;
-               width: calc(6in - 24mm); height: calc(9in - 24mm); box-sizing: border-box;
+               width: calc(148mm - 24mm); height: calc(210mm - 24mm); box-sizing: border-box;
                padding: 22mm 12mm 0; text-align: center; }
 .cover-kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.18em; font-size: 10pt; color: var(--gold); }
 .cover-rule { width: 22mm; border-top: 0.6pt solid var(--gold); margin: 6mm auto 12mm; }
@@ -87,17 +87,17 @@ figcaption { font-size: 8.8pt; font-style: italic; color: var(--muted); margin-t
 figcaption p { text-indent: 0; text-align: left; }
 
 figure.map { margin: 7mm 0 6mm; }
-figure.map img { width: auto; max-width: 100%; max-height: 150mm; margin: 0 auto; }
+figure.map img { width: auto; max-width: 100%; max-height: 140mm; margin: 0 auto; }
 figure.map figcaption { font-style: normal; color: var(--ink); font-size: 8.8pt; }
 .map-no { font-variant: small-caps; color: var(--accent); font-weight: 600; letter-spacing: 0.04em; }
 figcaption .tl { color: var(--muted); font-style: italic; }
 figure.archive figcaption { font-style: normal; color: var(--ink); }
-figure.archive img { border: 0.4pt solid var(--rule); max-height: 125mm; width: auto; max-width: 100%; margin: 0 auto; }
+figure.archive img { border: 0.4pt solid var(--rule); max-height: 115mm; width: auto; max-width: 100%; margin: 0 auto; }
 .fig-row { display: flex; gap: 4mm; align-items: flex-start; margin: 6mm 0; break-inside: avoid; }
 .fig-row figure { flex: 1 1 0; margin: 0; }
 .fig-row figure.archive img { max-height: 60mm; width: 100%; height: auto; object-fit: cover; }
 .fig-row figcaption { font-size: 7.8pt; }
-figure.archive img { max-height: 95mm; }
+figure.archive img { max-height: 100mm; }
 figure.small img { max-height: 70mm; }
 figure.portrait img { max-height: 52mm; }
 figcaption .credit { display: block; font-size: 7.4pt; color: var(--muted); margin-top: 0.8mm; }
@@ -129,7 +129,8 @@ li.toc-front, li.toc-backmatter { margin-top: 2.5mm; }
 /* ---------- Chapters ---------- */
 
 main { counter-reset: chapter; }
-h1.chapter { page: chapter-start; break-before: page; counter-increment: chapter; string-set: chapter content(text);
+h1.chapter { break-before: page; counter-increment: chapter;
+             string-set: chapter counter(chapter, upper-roman) ". " content(text), section "";
              font-family: "Cormorant Garamond"; font-weight: 600; font-size: 21pt; line-height: 1.1;
              color: var(--accent); text-align: center; margin: 14mm 0 2mm; }
 h1.chapter::before { content: "Chapter " counter(chapter, upper-roman); display: block; font-family: "EB Garamond";
@@ -163,7 +164,7 @@ h1.part::after { content: attr(data-tl); display: block; font-style: italic; fon
                  color: var(--muted); margin-top: 5mm; }
 
 /* Numbered sections inside a chapter, in both languages */
-.history h2.section { font-family: "Cormorant Garamond"; font-weight: 600; font-size: 13pt; line-height: 1.15;
+.history h2.section { string-set: section content(text); font-family: "Cormorant Garamond"; font-weight: 600; font-size: 13pt; line-height: 1.15;
                       color: var(--accent); margin: 5mm 0 1.5mm; text-align: left; break-after: avoid;
                       hyphens: manual; }
 .history .tagalog h2.section { color: var(--gold); font-size: 12.5pt; }
@@ -220,7 +221,7 @@ h1.part::after { content: attr(data-tl); display: block; font-style: italic; fon
 
 /* ---------- Back cover ---------- */
 
-.back-cover { page: cover; break-before: page; height: 9in; background: var(--accent); color: var(--paper-tint);
+.back-cover { page: cover; break-before: page; height: 210mm; background: var(--accent); color: var(--paper-tint);
               display: flex; }
 .back-frame { padding: 12mm 12mm 0; text-align: left; }
 .back-frame .cover-rule { margin: 4mm auto 7mm; }
@@ -277,3 +278,21 @@ ul.index li { break-inside: avoid; padding-left: 3mm; text-indent: -3mm; margin-
                 color: var(--gold); margin-top: 5mm; }
 .tp-author { text-align: center; font-variant: small-caps; letter-spacing: 0.14em; font-size: 11pt;
              color: var(--ink); margin-top: 12mm; }
+
+/* ---------- Boxes: Did you know?, Open question, Community project, Go and see ---------- */
+
+.box { margin: 5mm 0; padding: 3.5mm 4.5mm; break-inside: avoid; font-size: 9.6pt; line-height: 1.38; }
+.box p { text-indent: 0; }
+.box .dyk-title::before { font-style: normal; font-weight: 700; margin-right: 1.6mm; }
+.openquestion { border: 0.6pt solid var(--accent); border-left: 3pt solid var(--accent); background: #fff; }
+.openquestion .dyk-title::before { content: "?"; }
+.community { background: var(--paper-tint); border: 0.8pt dashed var(--gold); }
+.community .dyk-title { color: #5b4a1e; }
+.community .dyk-title::before { content: "✦"; color: var(--gold); }
+.goandsee { background: #eef1ea; border-top: 1.5pt solid #4f6a2e; border-bottom: 0.6pt solid #4f6a2e; }
+.goandsee .dyk-title { color: #3d5422; }
+.goandsee .dyk-title::before { content: "➜"; }
+
+/* ---------- References to the page of a figure ---------- */
+
+a.pageref::after { content: target-counter(attr(href url), page); }

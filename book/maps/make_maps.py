@@ -242,9 +242,21 @@ def hatch_pattern(pid, color, spacing=1.6, angle=45, width=0.3):
 # The maps
 # --------------------------------------------------------------------------
 
+def volcano_icon(m, lon, lat, label, anchor="start", dx=2.2, dy=1.0, size=2.2):
+    """A small mountain with a crater, for the volcanoes seen from Biñan."""
+    x, y = m.xy(lon, lat)
+    w, h, c = size, size * 1.15, size * 0.32
+    m.raw(f'<path d="M{x - w:.2f},{y + h / 2:.2f} L{x - c:.2f},{y - h / 2:.2f} '
+          f'L{x - c / 3:.2f},{y - h / 2 + c * 0.6:.2f} L{x + c / 3:.2f},{y - h / 2 + c * 0.6:.2f} '
+          f'L{x + c:.2f},{y - h / 2:.2f} L{x + w:.2f},{y + h / 2:.2f} Z" fill="{MUTED}" '
+          f'stroke="{INK}" stroke-width="0.25" stroke-linejoin="round"/>')
+    m.text(lon, lat, label, size=2.7, anchor=anchor, dx=dx, dy=dy, italic=True)
+
+
 def map_location(munis, luzon_shape):
-    """Biñan on the western shore of Laguna de Bay, south of Manila."""
-    m = Map(120.86, 14.08, 121.56, 14.70)
+    """Biñan on the western shore of Laguna de Bay, between Manila, the lake
+    towns and the volcanoes of Taal, Makiling, Banahaw and San Cristobal."""
+    m = Map(120.76, 13.70, 121.62, 14.70)
     for name, info in munis.items():
         fill = LAND_ALT if info["province"] == "403400000" else LAND
         m.shape(info["geom"], fill, stroke=RULE, width=0.18)
@@ -252,31 +264,50 @@ def map_location(munis, luzon_shape):
     m.shape(laguna, "none", stroke=MUTED, width=0.45, extra='stroke-dasharray="1.6,0.8"')
     m.shape(munis["Biñan"]["geom"], ACCENT, stroke=PAPER, width=0.3)
 
-    m.text(121.165, 14.455, "Laguna de Bay", size=4.4, italic=True, color=WATER_INK, halo=False, spacing=0.15)
-    m.text(120.905, 14.555, "Manila\nBay", size=3.4, italic=True, color=WATER_INK, halo=False)
+    m.text(121.20, 14.42, "Laguna de Bay", size=4.4, italic=True, color=WATER_INK, halo=False, spacing=0.15)
+    m.text(120.88, 14.56, "Manila\nBay", size=3.4, italic=True, color=WATER_INK, halo=False)
+    m.text(120.985, 13.935, "Taal\nLake", size=3.0, italic=True, color=WATER_INK, halo=False)
+    m.text(120.86, 13.80, "Balayan\nBay", size=2.8, italic=True, color=WATER_INK, halo=False)
+    m.text(121.08, 13.71, "Batangas Bay", size=2.8, italic=True, color=WATER_INK, halo=False)
 
     places = [  # name, label, anchor, dx, dy
         ("Manila", "Manila", "middle", -2.0, 4.4),
         ("Muntinlupa", "Muntinlupa", "start", 1.8, 1.0),
         ("San Pedro", "San Pedro", "end", -1.8, -0.6),
-        ("Carmona", "Carmona", "end", -1.8, 2.2),
+        ("Carmona", "Carmona", "end", -1.8, -0.4),
+        ("Gen. Mariano Alvarez", "Gen. Mariano Alvarez", "end", -1.8, 2.6),
+        ("Silang", "Silang", "end", -1.8, 1.0),
+        ("Tagaytay", "Tagaytay", "end", -1.8, 1.0),
         ("Santa Rosa", "Santa Rosa", "start", 1.8, 1.0),
         ("Cabuyao", "Cabuyao (old Tabuco)", "start", 1.8, 1.0),
         ("Calamba", "Calamba", "start", 1.8, 1.0),
-        ("Los Baños", "Los Baños", "start", 1.8, 1.0),
+        ("Los Baños", "Los Baños", "end", -1.8, -1.0),
+        ("Bay", "Bay", "start", 1.6, -0.4),
         ("Santa Cruz", "Santa Cruz", "start", 1.8, 1.0),
+        ("Nagcarlan", "Nagcarlan", "end", -1.6, -1.4),
+        ("Liliw", "Liliw", "start", 1.6, 2.0),
+        ("San Pablo", "San Pablo", "end", -1.8, 1.0),
+        ("Tanauan", "Tanauan", "start", 1.8, 1.0),
+        ("Lipa", "Lipa", "start", 1.8, 1.0),
+        ("Batangas City", "Batangas City", "start", 1.8, 1.0),
     ]
     for key, label, anchor, dx, dy in places:
         lon, lat = centre(munis[key]["geom"])
         m.dot(lon, lat, r=0.65)
-        m.text(lon, lat, label, size=3.0, anchor=anchor, dx=dx, dy=dy,
+        m.text(lon, lat, label, size=2.9, anchor=anchor, dx=dx, dy=dy,
                weight=600 if key == "Manila" else 400)
     poblacion = centre(barangays()["Poblacion"])
     m.dot(*poblacion, r=0.9, fill=PAPER, stroke=INK)
     m.text(*poblacion, "BIÑAN", size=3.9, weight=700, color=ACCENT, anchor="start",
            dx=2.2, dy=-1.2, spacing=0.3)
-    m.text(121.43, 14.17, "L A G U N A", size=3.2, color=MUTED, spacing=0.6)
-    m.text(120.93, 14.24, "C A V I T E", size=3.2, color=MUTED, spacing=0.6)
+    # The volcanoes on the horizon of Biñan.
+    volcano_icon(m, 120.998, 14.002, "Taal Volcano", anchor="start", dx=2.4, dy=2.6)
+    volcano_icon(m, 121.199, 14.134, "Mt Makiling (1,090 m)", anchor="middle", dx=0, dy=4.6)
+    volcano_icon(m, 121.488, 14.068, "Mt Banahaw\n(2,170 m)", anchor="middle", dx=0, dy=4.6)
+    volcano_icon(m, 121.425, 14.063, "Mt San Cristobal", anchor="end", dx=-1.0, dy=-3.0)
+    m.text(121.52, 14.24, "L A G U N A", size=3.2, color=MUTED, spacing=0.6)
+    m.text(120.87, 14.42, "C A V I T E", size=3.2, color=MUTED, spacing=0.6)
+    m.text(121.27, 13.80, "B A T A N G A S", size=3.2, color=MUTED, spacing=0.6)
     m.text(121.20, 14.60, "R I Z A L", size=3.2, color=MUTED, spacing=0.6)
     m.text(121.04, 14.66, "METRO MANILA", size=2.8, color=MUTED, spacing=0.4)
 
@@ -286,7 +317,7 @@ def map_location(munis, luzon_shape):
     kx = math.cos(math.radians(15.5))
     s = inset_w / ((le - lw) * kx)
     inset_h = (ln - ls) * s
-    ox, oy = m.width - inset_w - pad, pad
+    ox, oy = m.width - inset_w - pad, m.height - inset_h - pad
 
     def ixy(lon, lat):
         return ox + (lon - lw) * kx * s, oy + (ln - lat) * s
@@ -307,8 +338,8 @@ def map_location(munis, luzon_shape):
           f'fill="none" stroke="{ACCENT}" stroke-width="0.6"/>'
           f'<text x="{ox + 2}" y="{oy + 4}" font-family="{FONT}" font-size="2.8" '
           f'fill="{MUTED}" font-style="italic">Luzon</text>')
-    m.scale_bar(10, x=m.width - 30)
-    m.north_arrow(x=6, y=m.height - 16)
+    m.scale_bar(10, x=4)
+    m.north_arrow(x=6, y=m.height - 22)
     m.save("location")
 
 

@@ -859,15 +859,16 @@ def split_label(label):
     return label.strip(), ""
 
 
-def footnote(label, url):
-    """A footnote naming the source; the link stays clickable in the e-book,
-    and the full address is printed in the list of sources."""
-    url = clean_url(url)
+def record_source(label, url):
+    """Add a source to the list printed, chapter by chapter, at the end of the book.
+    The sources are not footnoted: footnotes only explain words and names."""
     if CURRENT["record"]:
-        SOURCES.append((CURRENT["section"], label.strip(), url))
-    title, site = split_label(label)
-    text = html.escape(title) + (f", {html.escape(site)}" if site else "")
-    return f'<span class="fn"><a href="{html.escape(url)}">{text}</a></span>'
+        SOURCES.append((CURRENT["section"], label.strip(), clean_url(url)))
+
+
+def record_sources(text):
+    for label, url in citations(text):
+        record_source(label, url)
 
 
 # A citation in parentheses: "text ([Label](url))"  -> footnote after text.
@@ -876,11 +877,20 @@ CITATION = re.compile(r"\s*\(\[([^\]]+)\]\((https?://[^)\s]+)\)\)")
 INLINE_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
+# An explanatory note in the source: "word{{note: what the word means}}".
+NOTE = re.compile(r"\{\{note:\s*(.+?)\}\}", re.S)
+# A reference to the page of a figure: "{{page:murillo}}".
+PAGE_REF = re.compile(r"\{\{page:([\w-]+)\}\}")
+
+
 def links_to_footnotes(text):
-    text = CITATION.sub(lambda m: footnote(m.group(1), m.group(2)), text)
-    return INLINE_LINK.sub(
-        lambda m: m.group(1) + footnote(m.group(1), m.group(2)), text
-    )
+    """Source text -> layout: citations are removed (they are listed in the
+    Sources), notes become footnotes, page references point to figures."""
+    text = CITATION.sub("", text)
+    text = INLINE_LINK.sub(lambda m: m.group(1), text)
+    text = NOTE.sub(lambda m: '<span class="fn">' + inline_markdown(m.group(1).strip(), escape=False)
+                    + '</span>', text)
+    return PAGE_REF.sub(lambda m: f'<a class="pageref" href="#fig-{m.group(1)}"></a>', text)
 
 
 def sort_key(text):
@@ -889,9 +899,11 @@ def sort_key(text):
     return re.sub(r"^[^0-9A-Za-z]+", "", plain).casefold()
 
 
-def inline_markdown(text):
-    """Escape a label for HTML and turn *x* into italics."""
-    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", html.escape(text))
+def inline_markdown(text, escape=True):
+    """Escape a label for HTML and turn **x** into bold and *x* into italics."""
+    text = html.escape(text, quote=False) if escape else text
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", text)
 
 
 def sources_section():
@@ -964,6 +976,18 @@ def part_page(text):
 FIGURE_NUMBERS = {}
 
 
+def is_portrait(fig):
+    """Only upright photos are set two by two: on an A5 page, two landscape
+    photos side by side would be too small to read."""
+    try:
+        from PIL import Image
+        with Image.open(LAYOUT / fig["src"]) as image:
+            width, height = image.size
+        return height > width * 1.05
+    except Exception:
+        return False
+
+
 def place_figures(chapter, paragraph, out):
     """Insert the figures that follow the n-th paragraph of a chapter."""
     here = [f for f in active_figures() if (f["chapter"], f["after"]) == (chapter, paragraph)]
@@ -971,7 +995,7 @@ def place_figures(chapter, paragraph, out):
     for fig in here:
         FIGURE_NUMBERS[fig["kind"]] = FIGURE_NUMBERS.get(fig["kind"], 0) + 1
         html_fig = figure_html(fig, FIGURE_NUMBERS[fig["kind"]])
-        if fig["kind"] == "Photo" and not fig.get("small"):
+        if fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig):
             row.append(html_fig)
             if len(row) == 2:
                 out.append(f'<div class="fig-row">{"".join(row)}</div>')
@@ -1053,45 +1077,98 @@ def citations(text):
     return result
 
 
+# Boxes: (English marker, Tagalog marker, CSS class, English title, Tagalog title).
+# In the source, the English box is followed by its Tagalog twin. "{after=N}"
+# just after the marker places the box after the N-th paragraph of the chapter
+# (otherwise it stays where it is, at the end of the chapter).
+BOXES = [
+    ("**Did You Know?**", "**Alam Mo Ba?**", "didyouknow", "Did you know?", "Alam mo ba?"),
+    ("**Open Question**", "**Bukas na Tanong**", "openquestion", "Open question", "Bukas na tanong"),
+    ("**Community Project**", "**Proyekto ng Komunidad**", "community", "Community project",
+     "Proyekto ng komunidad"),
+    ("**Go and See**", "**Puntahan**", "goandsee", "Go and see", "Puntahan"),
+]
+AFTER = re.compile(r"^\{after=(\d+)\}\s*")
+
+
+def box_kind(block):
+    for box in BOXES:
+        if block.startswith(box[0]):
+            return box
+    return None
+
+
+def box_html(box, english, tagalog):
+    """One box, in the language of the edition. Its sources go to the list."""
+    record_sources(english)
+    text = tagalog if LANG["code"] == "tl" and tagalog else english
+    return "\n".join([f'::::: {{.box .{box[2]}}}',
+                      f'<p class="dyk-title">{T(box[3], box[4])}</p>',
+                      "", links_to_footnotes(text), ":::::"])
+
+
 def prepare_text(markdown, kind="chapter"):
     """Mark up the text of one edition (English or Tagalog) for the book layout.
 
     The source is bilingual: in each chapter the English sections come first,
     then the same sections in Tagalog. Only one language is kept. The sources
-    are cited in the English paragraphs; in the Tagalog edition, each paragraph
-    receives the footnotes of its English twin.
+    are cited in the English paragraphs and go to the list of sources.
 
     kind: "chapter" (the history: numbered chapters with figures), "front"
     (introduction) or "appendix" (back matter)."""
     blocks = [b.strip() for b in markdown.split("\n\n") if b.strip()]
     out = []
     want_tl = LANG["code"] == "tl"
-    chapter = paragraphs = 0
-    english_sources, tagalog_count = [], 0
+
+    # Boxes placed after a given paragraph: taken out of the flow first.
+    deferred, skip, heading = {}, set(), 0
+    for i, block in enumerate(blocks):
+        if block.startswith("## "):
+            heading += 1
+        box = box_kind(block)
+        if not box:
+            continue
+        english = block.removeprefix(box[0]).strip()
+        tagalog = ""
+        if i + 1 < len(blocks) and blocks[i + 1].startswith(box[1]):
+            tagalog = blocks[i + 1].removeprefix(box[1]).strip()
+            skip.add(i + 1)
+        place = AFTER.match(english)
+        english = AFTER.sub("", english)
+        tagalog = AFTER.sub("", tagalog)
+        if place:
+            deferred.setdefault((heading, int(place.group(1))), []).append((box, english, tagalog))
+            skip.add(i)
+        else:
+            blocks[i] = (box, english, tagalog)
+
+    chapter = paragraphs = heading = 0
     current_tl = False
 
     def next_text(i):
         for later in blocks[i + 1:]:
-            if not later.startswith("#"):
+            if isinstance(later, str) and not later.startswith("#"):
                 return later
         return ""
 
-    skip = set()
     for i, block in enumerate(blocks):
         if i in skip:
+            continue
+        if isinstance(block, tuple):
+            out.append(box_html(*block))
             continue
         if block.startswith("# "):
             if block[2:].startswith("Part "):
                 out.append(part_page(block[2:]))
             continue  # the H1 title of the book is on the cover
         if block.startswith("## "):
+            heading += 1
+            paragraphs = 0
             current_tl = False
-            english_sources, tagalog_count = [], 0
             english, tagalog = bilingual(block[3:])
             title = T(english, tagalog or english)
             if kind == "chapter":
                 chapter += 1
-                paragraphs = 0
                 CURRENT["section"] = f"{ROMAN[chapter - 1]}. {title}"
                 out.append(split_heading(block, "chapter"))
             else:
@@ -1102,19 +1179,6 @@ def prepare_text(markdown, kind="chapter"):
             current_tl = is_tagalog(next_text(i))
             if current_tl == want_tl:
                 out.append(f"### {block[4:].strip()} {{.section}}")
-            continue
-        if block.startswith("**Did You Know?**"):
-            english = block.removeprefix("**Did You Know?**").strip()
-            text = links_to_footnotes(english)
-            if i + 1 < len(blocks) and blocks[i + 1].startswith("**Alam Mo Ba?**"):
-                skip.add(i + 1)
-                if want_tl:
-                    tagalog = blocks[i + 1].removeprefix("**Alam Mo Ba?**").strip()
-                    text = links_to_footnotes(tagalog) + "".join(
-                        footnote(label, url) for label, url in citations(english))
-            out.append("\n".join(['::::: {.didyouknow}',
-                                  f'<p class="dyk-title">{T("Did you know?", "Alam mo ba?")}</p>',
-                                  "", text, ":::::"]))
             continue
         figure = FIGURE.match(block)
         if figure and figure.group(1) in IMAGES:
@@ -1136,18 +1200,15 @@ def prepare_text(markdown, kind="chapter"):
             continue
         current_tl = is_tagalog(block)
         if not current_tl:
-            english_sources.append(citations(block))
+            record_sources(block)
         if current_tl != want_tl:
             continue
-        if current_tl:
-            twin = english_sources[tagalog_count] if tagalog_count < len(english_sources) else []
-            tagalog_count += 1
-            out.append(links_to_footnotes(block) + "".join(footnote(l, u) for l, u in twin))
-        else:
-            out.append(links_to_footnotes(block))
+        out.append(links_to_footnotes(block))
+        paragraphs += 1
         if kind == "chapter":
-            paragraphs += 1
             place_figures(chapter, paragraphs, out)
+        for box, english, tagalog in deferred.get((heading, paragraphs), []):
+            out.append(box_html(box, english, tagalog))
     return "\n\n".join(out)
 
 
@@ -1486,8 +1547,55 @@ def title_page(doc):
 </section>"""
 
 
+# Chapter tabs: on the outer edge of every page of a chapter, a tab with the
+# chapter number, one step lower for each chapter (visible on the closed book).
+TAB_DIR = LAYOUT / "tabs"
+TAB_MARGIN_MM = (16, 174)  # width of the outer margin, height of the page area
+TAB_STEP_MM, TAB_HEIGHT_MM, TAB_WIDTH_MM = 14.5, 12, 8
+
+
+def chapter_tabs(count):
+    """Write the tab images and return the CSS that puts them in the margins."""
+    TAB_DIR.mkdir(exist_ok=True)
+    width, height = TAB_MARGIN_MM
+    css = []
+    for n in range(1, count + 1):
+        y = 4 + (n - 1) * TAB_STEP_MM
+        for side in ("left", "right"):
+            x = 2 if side == "left" else width - 2 - TAB_WIDTH_MM
+            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="{height}mm" '
+                   f'viewBox="0 0 {width} {height}">'
+                   f'<rect x="{x}" y="{y}" width="{TAB_WIDTH_MM}" height="{TAB_HEIGHT_MM}" rx="1.2" '
+                   f'fill="#7a2e22"/>'
+                   f'<text x="{x + TAB_WIDTH_MM / 2}" y="{y + TAB_HEIGHT_MM / 2 + 1.1}" font-size="3.2" '
+                   f'font-family="serif" font-weight="bold" text-anchor="middle" fill="#f6f0e4">'
+                   f'{ROMAN[n - 1]}</text></svg>')
+            (TAB_DIR / f"ch{n}-{side}.svg").write_text(svg, encoding="utf-8")
+        css.append(f"@page ch{n}:left {{ @left-middle {{ content: url(tabs/ch{n}-left.svg); "
+                   f"vertical-align: top; text-align: left; }} }}")
+        css.append(f"@page ch{n}:right {{ @right-middle {{ content: url(tabs/ch{n}-right.svg); "
+                   f"vertical-align: top; text-align: right; }} }}")
+        css.append(f"@page ch{n}:first {{ @top-left {{ content: none; }} @top-right {{ content: none; }} }}")
+    return "\n".join(css)
+
+
+def chapter_pages(body):
+    """Give each chapter its own named page, for its tab."""
+    parts = re.split(r'(?=<section class="part-page")|(?=<h1 [^>]*class="chapter")', body)
+    out, n = [], 0
+    for part in parts:
+        if re.match(r'<h1 [^>]*class="chapter"', part):
+            n += 1
+            part = f'<section class="chapter-pages" style="page: ch{n}">{part}</section>'
+        out.append(part)
+    return "".join(out), n
+
+
 def page_html(doc, front, body, back, body_class, printing=False):
     style = EDITION_CSS.get(LANG["code"], "") if body_class == "history" else ""
+    if body_class == "history":
+        body, count = chapter_pages(body)
+        style += "\n" + chapter_tabs(count)
     return f"""<!doctype html>
 <html lang="{LANG['code']}"><head><meta charset="utf-8">
 <title>{doc['title']}</title>
