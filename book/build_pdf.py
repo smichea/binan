@@ -77,6 +77,7 @@ TITLES_TL = {
     'migrations-zoom': 'Ang mga unang tao sa mga pulo ng Timog-Silangang Asya',
     'migrations': 'Ang mga paglalakbay ng mga sinaunang tao sa Timog-Silangang Asyang kapuluan',
     'callao': 'Ang Kuweba ng Callao',
+    'potet': 'Si Jean-Paul G. Potet',
     'petroglyphs-detail': 'Mga inukit na pigura sa Angono',
     'red-slipped': 'Mga palayok na may pulang pahid mula sa Nagsabaran',
     'taiwan-jade': 'Isang hikaw na jade mula Taiwan',
@@ -464,6 +465,11 @@ FIGURES = [
          caption="An impression of a feast for the anito, the ancestor spirits, led by a catalonan, "
                  "after the descriptions of 1572 and 1589. Clothing is simplified.",
          tagalog="Guhit-paglalarawan ng isang pagdiriwang para sa mga anito, ang mga espiritu ng mga ninuno, na pinamumunuan ng isang katalonan, batay sa mga paglalarawan ng 1572 at 1589. Pinasimple ang mga kasuotan.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+    dict(chapter=3, after=6, kind="Photo", id="potet", src="images/culture/jp-potet.jpg", css="h30",
+         rights="pending", title="Jean-Paul G. Potet",
+         caption="Jean-Paul G. Potet, French scholar of Tagalog.",
+         tagalog="Si Jean-Paul G. Potet, iskolar na Pranses ng Tagalog.",
+         credit="Photo courtesy of J.-P. G. Potet."),
     dict(chapter=3, after=6, kind="Photo", id="doctrina", src="images/archives/doctrina-christiana-1593.jpg",
          title="Baybayin in the Doctrina Christiana, 1593",
          caption="A page of the Doctrina Christiana printed in Manila in 1593, the first book of the "

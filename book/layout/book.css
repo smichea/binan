@@ -106,6 +106,8 @@ figure.archive img { max-height: 100mm; }
 figure.small img { max-height: 70mm; }
 figure.portrait img { max-height: 52mm; }
 /* Fixed image heights, to fit several figures on one page. */
+figure.h30 img { max-height: 30mm; }
+figure.h35 img { max-height: 35mm; }
 figure.h40 img { max-height: 40mm; }
 figure.h45 img { max-height: 45mm; }
 figure.h60 img { max-height: 60mm; }
