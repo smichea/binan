@@ -97,9 +97,26 @@ figure.archive img { border: 0.4pt solid var(--rule); max-height: 115mm; width: 
 .fig-row figure { flex: 1 1 0; margin: 0; }
 .fig-row figure.archive img { max-height: 60mm; width: 100%; height: auto; object-fit: cover; }
 .fig-row figcaption { font-size: 7.8pt; }
+.fig-row figure.wide { flex: 2.2 1 0; }
+.fig-row figure.h35 img { max-height: 35mm; width: auto; margin: 0 auto; }
+.fig-row figure.wide img { object-fit: contain; }
+.fig-row figure.map img { max-height: 60mm; width: auto; }
+.fig-row figure.h48 img { max-height: 48mm; width: auto; margin: 0 auto; }
 figure.archive img { max-height: 100mm; }
 figure.small img { max-height: 70mm; }
 figure.portrait img { max-height: 52mm; }
+/* Fixed image heights, to fit several figures on one page. */
+figure.h40 img { max-height: 40mm; }
+figure.h45 img { max-height: 45mm; }
+figure.h60 img { max-height: 60mm; }
+figure.h80 img { max-height: 80mm; }
+figure.h55 img { max-height: 55mm; }
+figure.h65 img { max-height: 65mm; }
+figure.h90 img { max-height: 90mm; }
+/* Two maps meant to share a page. */
+figure.map.pair { margin: 3mm 0 4mm; }
+figure.map.pair img { max-height: 62mm; }
+figure.map.pair figcaption { margin-top: 1.2mm; }
 figcaption .credit { display: block; font-size: 7.4pt; color: var(--muted); margin-top: 0.8mm; }
 .rights-pending { display: block; font-size: 7.4pt; color: #b3261e; font-style: italic; }
 .toc-kind { color: var(--accent); font-variant: small-caps; }

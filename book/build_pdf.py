@@ -75,7 +75,16 @@ TITLES_TL = {
     'lagoon': 'Ang laguna ng tubig-alat, 6,000 taon na ang nakararaan',
     'climate': 'Ang klima ng Biñan',
     'migrations-zoom': 'Ang mga unang tao sa mga pulo ng Timog-Silangang Asya',
-    'migrations': 'Ang mga unang paglalakbay ng tao sa Timog-Silangang Asyang kapuluan',
+    'migrations': 'Ang mga paglalakbay ng mga sinaunang tao sa Timog-Silangang Asyang kapuluan',
+    'callao': 'Ang Kuweba ng Callao',
+    'petroglyphs-detail': 'Mga inukit na pigura sa Angono',
+    'red-slipped': 'Mga palayok na may pulang pahid mula sa Nagsabaran',
+    'taiwan-jade': 'Isang hikaw na jade mula Taiwan',
+    'austronesian': 'Ang paglaganap ng mga wikang Austronesyo',
+    'tabon-plan': 'Plano ng Kuweba ng Tabon',
+    'early-sapiens': 'Isang sinaunang Homo sapiens',
+    'rhino-life': 'Ang rhinoceros ng Pilipinas, ayon sa isang paglalarawan',
+    'migrations-sapiens': 'Ang paglalakbay ng Homo sapiens sa Timog-Silangang Asyang kapuluan',
     'rhino': 'Ang kinatay na rhinoceros ng Kalinga',
     'luzonensis': 'Homo luzonensis',
     'ill-luzonensis': 'Homo luzonensis, isang guhit-paglalarawan',
@@ -289,33 +298,51 @@ FIGURES = [
          tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2025, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
          credit="PAGASA Climatological Normals; NASA POWER (MERRA-2)."),
     dict(chapter=2, after=1, kind="Map", id="migrations", src="maps/migrations.svg",
-         title="Early human journeys to Island Southeast Asia",
-         caption="The long journeys of early humans and of our own species from Africa to "
-                 "Island Southeast Asia, with some of the oldest dated sites, and the later "
-                 "voyages of Austronesian seafarers from Taiwan. Routes are simplified.",
-         tagalog="Ang mahahabang paglalakbay ng mga sinaunang tao at ng ating sariling uri mula Aprika hanggang sa mga pulo ng Timog-Silangang Asya, kasama ang ilan sa pinakamatatandang lugar na napetsahan, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan. Pinasimple ang mga ruta.",
+         title="The journeys of early humans to Island Southeast Asia",
+         caption="Early humans (Homo erectus and others) left Africa more than 1.8 million years ago "
+                 "and reached Java, then crossed the sea to Flores, Sulawesi and Luzon. Routes are simplified.",
+         tagalog="Umalis sa Aprika ang mga sinaunang tao (Homo erectus at iba pa) mahigit 1.8 milyong taon na ang nakararaan at nakarating sa Java, saka tumawid ng dagat patungong Flores, Sulawesi at Luzon. Pinasimple ang mga ruta.",
+         css="pair"),
+    dict(chapter=2, after=1, kind="Map", id="migrations-sapiens", src="maps/migrations_sapiens.svg",
+         title="The journey of Homo sapiens to Island Southeast Asia", css="pair",
+         caption="Our own species, Homo sapiens, left Africa much later and reached the islands "
+                 "and Australia between about 65,000 and 47,000 years ago. Routes are simplified.",
+         tagalog="Mas huling umalis sa Aprika ang ating sariling uri, ang Homo sapiens, at narating nito ang mga pulo at ang Australia sa pagitan ng mga 65,000 at 47,000 taon na ang nakararaan. Pinasimple ang mga ruta.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources "
                 "cited in the text."),
     dict(chapter=2, after=1, kind="Map", id="migrations-zoom", src="maps/migrations_zoom.svg",
          title="The first people of Island Southeast Asia",
-         caption="Enlargement of the previous map: the oldest traces of humans in the islands. "
+         caption="Enlargement of the two previous maps: the oldest traces of humans in the islands, "
+                 "and the later voyages of Austronesian seafarers from Taiwan (dotted). "
                  "East of the Wallace Line, the islands were never joined to the continent: to reach "
                  "Sulawesi, Flores or Luzon, humans had to cross the sea.",
-         tagalog="Pinalaking bahagi ng naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo. Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
+         tagalog="Pinalaking bahagi ng dalawang naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan (may tuldok). Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources cited in the text."),
-    dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg",
+    dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg", css="h60",
          title="The butchered rhinoceros of Kalinga",
          caption="Bones of the extinct Philippine rhinoceros found at Rizal, Kalinga, about 709,000 "
                  "years old: the cut marks left by stone tools are the oldest trace of humans in "
                  "the Philippines.",
          tagalog="Mga buto ng naglahong rhinoceros ng Pilipinas na natagpuan sa Rizal, Kalinga, mga 709,000 taon na ang tanda: ang mga gasgas na iniwan ng mga kasangkapang bato ang pinakamatandang bakas ng tao sa Pilipinas.",
          credit="Photo: Darwgon0801, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=2, after=2, kind="Photo", id="luzonensis", src="images/prehistory/homo-luzonensis.jpg",
+    dict(chapter=2, after=2, kind="Illustration", id="rhino-life", src="images/prehistory/nesorhinus-reconstruction.jpg",
+         css="h45", title="The Philippine rhinoceros, as it may have looked",
+         caption="The Philippine rhinoceros (Nesorhinus philippinensis), with a human figure for scale. "
+                 "Its ancestors crossed the sea to Luzon, probably from Taiwan, and it became smaller "
+                 "than the rhinoceroses of the mainland.",
+         tagalog="Ang rhinoceros ng Pilipinas (Nesorhinus philippinensis), katabi ng anyo ng tao bilang panukat. Tumawid ng dagat patungong Luzon ang mga ninuno nito, malamang mula sa Taiwan, at lumiit ito kaysa sa mga rhinoceros sa kalupaan ng Asya.",
+         credit="Reconstruction: Elmorgan17, CC BY-SA 4.0, via Wikimedia Commons (background removed)."),
+    dict(chapter=2, after=2, kind="Photo", id="luzonensis", src="images/prehistory/homo-luzonensis.jpg", css="h80",
          title="Homo luzonensis",
          caption="Teeth and foot bones of Homo luzonensis from Callao Cave, Cagayan: a human "
                  "species found only on Luzon.",
          tagalog="Mga ngipin at buto ng paa ng Homo luzonensis mula sa Kuweba ng Callao, Cagayan: isang uri ng tao na sa Luzon lamang natagpuan.",
          credit="Diagram: Homo schollensis, CC BY-SA 4.0, via Wikimedia Commons (after Détroit et al. 2019)."),
+    dict(chapter=2, after=2, kind="Map", id="callao", src="maps/callao.svg", css="h40",
+         title="Callao Cave",
+         caption="Callao Cave, where Homo luzonensis was found, and Rizal, Kalinga, site of the butchered rhinoceros.",
+         tagalog="Ang Kuweba ng Callao, kung saan natagpuan ang Homo luzonensis, at ang Rizal, Kalinga, kung saan natagpuan ang kinatay na rhinoceros.",
+         credit="Boundaries: PSA / OCHA via philippines-json-maps (MIT)."),
     dict(chapter=2, after=2, kind="Illustration", id="ill-luzonensis", src="images/illustrations/homo-luzonensis.jpg",
          title="Homo luzonensis, an impression",
          caption="An impression of Homo luzonensis at a cave mouth in Cagayan. Only teeth and a "
@@ -327,17 +354,46 @@ FIGURES = [
                  "Philippines were found.",
          tagalog="Ang Kuweba ng Tabon sa Palawan, kung saan natagpuan ang pinakamatatandang kilalang buto ng makabagong tao sa Pilipinas.",
          credit="Photo: Jimaggro, 2014, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=3, kind="Map", id="tabon-plan", src="maps/tabon_plan.svg", side=True, css="h48",
+         title="Plan of Tabon Cave",
+         caption="Plan of Tabon Cave. The “Tabon Man” skull lay near the back, along the left wall.",
+         tagalog="Plano ng Kuweba ng Tabon. Nasa bandang likod, sa tabi ng kaliwang dingding, ang bungo ng “Taong Tabon”.",
+         credit="After R. B. Fox, The Tabon Caves, 1970."),
+    dict(chapter=2, after=3, kind="Photo", id="early-sapiens", src="images/prehistory/early-homo-sapiens.jpg", side=True, css="h48",
+         title="An early Homo sapiens",
+         caption="An early modern human from Romania, about 40,000 years old: a museum reconstruction. "
+                 "No face of the people of Tabon survives.",
+         tagalog="Isang sinaunang makabagong tao mula Romania, mga 40,000 taon na ang tanda: rekonstruksiyon sa isang museo. Walang natirang mukha ng mga tao ng Tabon.",
+         credit="Kennis &amp; Kennis; photo D. Hitzemann / Neanderthal Museum, CC BY-SA 4.0."),
     dict(chapter=2, after=3, kind="Photo", id="ayta", src="images/prehistory/ayta-mariveles-2021.jpg",
          title="Ayta of Bataan",
          caption="Danilo Valerio, an Ayta of Biaan, Mariveles, in Bataan, with members of his community, 2021. "
                  "The Ayta of Bataan carry more Denisovan ancestry than any other people in the world.",
          tagalog="Si Danilo Valerio, isang Ayta ng Biaan, Mariveles, sa Bataan, kasama ang mga kasapi ng kaniyang pamayanan, 2021. Ang mga Ayta ng Bataan ang may pinakamaraming lahing Denisovan sa buong mundo.",
          credit="Photo: Aytangbataan, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=5, kind="Map", id="austronesian", src="maps/austronesian.svg",
+         title="The spread of the Austronesian languages",
+         caption="The spread of the Austronesian peoples and languages from Taiwan, with the approximate "
+                 "date of arrival in each region, in years before today. Routes are simplified.",
+         tagalog="Ang paglaganap ng mga Austronesyong tao at wika mula Taiwan, kasama ang tinatayang petsa ng pagdating sa bawat rehiyon, sa bilang ng taon bago ngayon. Pinasimple ang mga ruta.",
+         credit="Land: Natural Earth (public domain), via world-atlas. Dates after Bellwood and later studies."),
     dict(chapter=2, after=5, kind="Illustration", id="ill-austronesians", src="images/illustrations/austronesian-arrival.jpg",
          title="Austronesian seafarers reach Luzon",
          caption="An impression of Austronesian seafarers landing in northern Luzon about 4,000 "
                  "years ago, with their outrigger canoes, red-slipped pots, plants and animals.",
          tagalog="Guhit-paglalarawan ng mga Austronesyong manlalayag na dumaraong sa hilagang Luzon mga 4,000 taon na ang nakararaan, kasama ang kanilang mga bangkang may katig, mga palayok na may pulang pahid, mga halaman at mga hayop.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+    dict(chapter=2, after=5, kind="Photo", id="red-slipped", src="images/prehistory/red-slipped-pottery.jpg",
+         side=True, css="wide h35",
+         title="Red-slipped pottery from Nagsabaran",
+         caption="Red-slipped pottery from Nagsabaran, Cagayan, like that of eastern Taiwan.",
+         tagalog="Mga palayok na may pulang pahid mula sa Nagsabaran, Cagayan, kahawig ng sa silangang Taiwan.",
+         credit="Photo H.-C. Hung, from Hung et al. 2022, Antiquity 96, CC BY 4.0 (cropped)."),
+    dict(chapter=2, after=5, kind="Photo", id="taiwan-jade", src="images/prehistory/taiwan-jade.jpg",
+         side=True, css="h35",
+         title="A Taiwanese jade earring",
+         caption="A jade earring from Peinan, eastern Taiwan. Jade from Taiwan reached Luzon.",
+         tagalog="Isang hikaw na jade mula Peinan, silangang Taiwan. Nakarating sa Luzon ang jade mula Taiwan.",
+         credit="Photo Pbdragonwang, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=2, after=5, kind="Map", id="prehistoric-sites", src="maps/prehistoric-sites.svg",
          title="Prehistoric sites of the Philippines",
          caption="Some prehistoric sites of the Philippines, and, in detail, the places around "
@@ -345,12 +401,17 @@ FIGURES = [
                  "Biñan itself.",
          tagalog="Ilang sinaunang pook sa Pilipinas, at, sa detalye, ang mga lugar sa paligid ng Laguna de Bay kung saan natagpuan ang mga sinaunang bakas. Wala pang natatagpuan sa Biñan mismo.",
          credit="Boundaries: PSA / OCHA via philippines-json-maps (MIT)."),
-    dict(chapter=2, after=6, kind="Photo", id="petroglyphs", src="images/prehistory/angono-petroglyphs.jpg",
+    dict(chapter=2, after=6, kind="Photo", id="petroglyphs", src="images/prehistory/angono-petroglyphs.jpg", css="h60",
          title="The Angono–Binangonan Petroglyphs",
          caption="Figures carved into a wall of volcanic tuff at Binangonan, Rizal, on the "
                  "northern shore of the lake: among the oldest known artworks of the Philippines.",
          tagalog="Mga pigurang inukit sa isang pader ng bulkanikong tuff sa Binangonan, Rizal, sa hilagang baybayin ng lawa: kabilang sa pinakamatatandang kilalang likhang-sining ng Pilipinas.",
          credit="Photo: Raffy-ish, CC BY-SA 3.0, via Wikimedia Commons."),
+    dict(chapter=2, after=6, kind="Photo", id="petroglyphs-detail", src="images/prehistory/angono-carving-1.jpg",
+         css="h55", title="Carved figures at Angono",
+         caption="A closer view of some of the figures: round or triangular heads, raised arms and bent legs.",
+         tagalog="Mas malapit na tanaw sa ilan sa mga pigura: bilog o tatsulok na ulo, nakataas na bisig at baluktot na binti.",
+         credit="Photo: Raffy-ish, CC BY-SA 3.0, via Wikimedia Commons (contrast enhanced)."),
     dict(chapter=2, after=6, kind="Photo", id="manunggul", src="images/prehistory/manunggul-jar.jpg",
          title="The Manunggul Jar",
          caption="The Manunggul Jar (Palawan, about 890–710 BCE): on its lid, two figures in a "
@@ -1053,7 +1114,7 @@ def place_figures(chapter, paragraph, out):
     for fig in here:
         FIGURE_NUMBERS[fig["kind"]] = FIGURE_NUMBERS.get(fig["kind"], 0) + 1
         html_fig = figure_html(fig, FIGURE_NUMBERS[fig["kind"]])
-        if fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig):
+        if fig.get("side") or (fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig)):
             row.append(html_fig)
             if len(row) == 2:
                 out.append(f'<div class="fig-row">{"".join(row)}</div>')
@@ -1138,7 +1199,8 @@ def citations(text):
 # Boxes: (English marker, Tagalog marker, CSS class, English title, Tagalog title).
 # In the source, the English box is followed by its Tagalog twin. "{after=N}"
 # just after the marker places the box after the N-th paragraph of the chapter
-# (otherwise it stays where it is, at the end of the chapter).
+# (otherwise it stays where it is, at the end of the chapter); "{after=N!}"
+# puts it before that paragraph's figures instead of after them.
 BOXES = [
     ("**Did You Know?**", "**Alam Mo Ba?**", "didyouknow", "Did you know?", "Alam mo ba?"),
     ("**Open Question**", "**Bukas na Tanong**", "openquestion", "Open question", "Bukas na tanong"),
@@ -1146,7 +1208,7 @@ BOXES = [
      "Proyekto ng komunidad"),
     ("**Go and See**", "**Puntahan**", "goandsee", "Go and see", "Puntahan"),
 ]
-AFTER = re.compile(r"^\{after=(\d+)\}\s*")
+AFTER = re.compile(r"^\{after=(\d+)(!?)\}\s*")
 
 
 def box_kind(block):
@@ -1195,7 +1257,8 @@ def prepare_text(markdown, kind="chapter"):
         english = AFTER.sub("", english)
         tagalog = AFTER.sub("", tagalog)
         if place:
-            deferred.setdefault((heading, int(place.group(1))), []).append((box, english, tagalog))
+            deferred.setdefault((heading, int(place.group(1))), []).append(
+                (box, english, tagalog, bool(place.group(2))))
             skip.add(i)
         else:
             blocks[i] = (box, english, tagalog)
@@ -1263,10 +1326,15 @@ def prepare_text(markdown, kind="chapter"):
             continue
         out.append(links_to_footnotes(block))
         paragraphs += 1
+        here = deferred.get((heading, paragraphs), [])
+        for box, english, tagalog, first in here:
+            if first:
+                out.append(box_html(box, english, tagalog))
         if kind == "chapter":
             place_figures(chapter, paragraphs, out)
-        for box, english, tagalog in deferred.get((heading, paragraphs), []):
-            out.append(box_html(box, english, tagalog))
+        for box, english, tagalog, first in here:
+            if not first:
+                out.append(box_html(box, english, tagalog))
     return "\n\n".join(out)
 
 
