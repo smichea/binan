@@ -710,6 +710,57 @@ def chart_population():
     print("wrote book/layout/maps/population.svg")
 
 
+def chart_us_flows():
+    """Earnings of American direct investment in the Philippines (BEA) and American aid
+    to the Philippines (USAID Greenbook), 1946-2025, in 2025 dollars (CPI-U).
+    Data: book/research/flux_usa_philippines.csv."""
+    import csv
+    rows = list(csv.DictReader(open(Path(__file__).resolve().parent.parent / "research" /
+                                    "flux_usa_philippines.csv")))
+    cpi = {int(r["year"]): float(r["us_cpi_u"]) for r in rows}
+    real = lambda v, y: float(v) * cpi[2025] / cpi[y] / 1000  # billions of 2025 dollars
+    inc = [(int(r["year"]), real(r["usdia_income"], int(r["year"]))) for r in rows if r["usdia_income"]]
+    aid = [(int(r["year"]), real(r["us_aid_obligations_FY"], int(r["year"]))) for r in rows if r["us_aid_obligations_FY"]]
+    W, H = 116.0, 54.0
+    font = f'font-family="{FONT}"'
+    x0, y0, pw, ph = 12, 11, 100, 32
+    top = 3.5
+    X = lambda y: x0 + (y - 1945) / 81 * pw
+    Y = lambda v: y0 + ph - min(v, top) / top * ph
+    items = [f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+             f'<text x="{x0}" y="5" {font} font-size="3" font-weight="600" fill="{ACCENT}">American earnings and American aid, 1946–2025</text>',
+             f'<text x="{x0}" y="8.6" {font} font-size="2.3" font-style="italic" fill="{MUTED}">billions of 2025 dollars a year</text>']
+    items.append(f'<rect x="{X(1946.5):.2f}" y="{y0}" width="{X(1974.5) - X(1946.5):.2f}" height="{ph}" fill="{RULE}" opacity="0.25"/>')
+    items.append(f'<text x="{(X(1946.5) + X(1974.5)) / 2:.2f}" y="{y0 + ph - 1.5}" {font} font-size="2.3" text-anchor="middle" font-style="italic" fill="{MUTED}">parity, 1946–1974</text>')
+    for v in (0, 1, 2, 3):
+        items.append(f'<line x1="{x0}" x2="{x0 + pw}" y1="{Y(v):.2f}" y2="{Y(v):.2f}" stroke="{RULE}" stroke-width="0.15"/>')
+        items.append(f'<text x="{x0 - 1}" y="{Y(v) + 0.8:.2f}" {font} font-size="2.2" text-anchor="end" fill="{MUTED}">{v}</text>')
+    for y in (1950, 1975, 2000, 2025):
+        items.append(f'<text x="{X(y):.2f}" y="{y0 + ph + 3.4:.2f}" {font} font-size="2.3" text-anchor="middle" fill="{MUTED}">{y}</text>')
+    area = f"{X(inc[0][0]):.2f},{Y(0):.2f} " + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in inc) + f" {X(inc[-1][0]):.2f},{Y(0):.2f}"
+    items.append(f'<polygon points="{area}" fill="{ACCENT}" opacity="0.18"/>')
+    items.append('<polyline points="' + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in inc) +
+                 f'" fill="none" stroke="{ACCENT}" stroke-width="0.55"/>')
+    items.append('<polyline points="' + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in aid) +
+                 f'" fill="none" stroke="{INK}" stroke-width="0.45" stroke-dasharray="1.4,0.7"/>')
+    notes = [(1949, 3.1, "war damage payments", "start", 1.5, 0.8),
+             (1990, 1.3, "bases agreements", "end", -1.5, -0.5),
+             (2004, 1.66, "earnings of American firms", "middle", 0, -1.6)]
+    for y, v, t, anchor, dx, dy in notes:
+        items.append(f'<text x="{X(y) + dx:.2f}" y="{Y(v) + dy:.2f}" {font} font-size="2.3" text-anchor="{anchor}" fill="{INK}">{t}</text>')
+    lx, ly = x0 + 2, H - 5.6
+    items.append(f'<rect x="{lx}" y="{ly - 1.6}" width="4" height="2" fill="{ACCENT}" opacity="0.4"/>')
+    items.append(f'<text x="{lx + 5}" y="{ly + 0.3}" {font} font-size="2.3" fill="{INK}">earnings of American direct investment</text>')
+    items.append(f'<line x1="{lx + 54}" x2="{lx + 58}" y1="{ly - 0.6}" y2="{ly - 0.6}" stroke="{INK}" stroke-width="0.45" stroke-dasharray="1.4,0.7"/>')
+    items.append(f'<text x="{lx + 59}" y="{ly + 0.3}" {font} font-size="2.3" fill="{INK}">American aid, economic and military</text>')
+    items.append(f'<text x="{x0}" y="{H - 2}" {font} font-size="2.1" font-style="italic" fill="{MUTED}">BEA (earnings, 1950–2025); USAID Greenbook (aid, 1946–2020); CPI-U.</text>')
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "us-flows.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">'
+        + "".join(items) + "</svg>\n", encoding="utf-8")
+    print("wrote book/layout/maps/us-flows.svg")
+
+
 # --------------------------------------------------------------------------
 # Part II: transport, economy, land
 # --------------------------------------------------------------------------
@@ -1650,6 +1701,7 @@ if __name__ == "__main__":
     chart_plates_time()
     map_sundaland()
     chart_population()
+    chart_us_flows()
     map_transport(munis, bgys)
     map_economy(bgys, munis)
     map_land(bgys, munis)

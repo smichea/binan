@@ -222,6 +222,7 @@ TITLES_TL = {
     'bridge': 'Ang bagong tulay ng Biñan, mga 1951',
     'ams1956': 'Ang bayan ng Biñan sa isang mapa ng 1956',
     'population': 'Ang populasyon ng Biñan, 1903–2024',
+    'us-flows': 'Kita ng mga Amerikano at tulong ng Amerika, 1946–2025',
     'slex': 'Ang Biñan mula sa himpapawid, 2024',
     'barangays': 'Ang mga barangay ng Biñan ngayon',
     'technopark': 'Ang Laguna Technopark',
@@ -806,6 +807,13 @@ FIGURES = [
                  "on 4 April 1945. Biñan, behind the front since February, was spared such destruction.",
          tagalog="Ang mga guho ng Mabitac, sa silangang baybayin ng Laguna de Bay, kuha ng hukbong Amerikano noong Abril 4, 1945. Nakaligtas sa ganitong pagkawasak ang Biñan, na nasa likod na ng labanan mula noong Pebrero.",
          credit="U.S. Army Signal Corps, 1945. Public domain, via Wikimedia Commons."),
+    dict(chapter=6, after=12, kind="Chart", id="us-flows", src="maps/us-flows.svg",
+         title="American earnings and American aid, 1946–2025",
+         caption="What American companies earned each year on their direct investment in the "
+                 "Philippines (1950–2025), and what the American government gave or lent the "
+                 "Philippines in economic and military aid (1946–2020), in 2025 dollars. Since the "
+                 "1990s, the earnings of American firms have generally exceeded the aid.",
+         tagalog="Ang kinita taun-taon ng mga kompanyang Amerikano sa kanilang tuwirang puhunan sa Pilipinas (1950–2025), at ang ibinigay o ipinautang ng pamahalaang Amerikano sa Pilipinas bilang tulong pang-ekonomiya at pangmilitar (1946–2020), sa halaga ng dolyar noong 2025. Mula dekada 1990, karaniwang mas malaki ang kinita ng mga kompanyang Amerikano kaysa sa tulong."),
     dict(chapter=7, after=1, kind="Photo", id="bridge", src="images/archives/binan-bridge-1951.jpg",
          title="The new Biñan bridge, c. 1951",
          caption="“Biñan Bridge completed”, about 1951: one of the bridges of the national "
@@ -1708,7 +1716,7 @@ def credits_section(doc):
      approximate); Natural Earth land (public domain, via world-atlas, ISC licence);
      plate boundaries of P. Bird (2003), PB2002 (ODC-By); the GEM Global Active Faults
      Database (Styron &amp; Pagani 2020, CC BY-SA 4.0); NASA POWER and PAGASA climate data;
-     the Philippine censuses (NSO and PSA); and, for roads, railway and places of Part Two,
+     the Philippine censuses (NSO and PSA); the Bureau of Economic Analysis and the USAID Greenbook; and, for roads, railway and places of Part Two,
      OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0, via Nominatim and OSRM) and
      Wikidata (CC0). The maps that contain GEM fault traces are released under the same
      CC BY-SA 4.0 licence.""",
@@ -1719,7 +1727,7 @@ def credits_section(doc):
      pamamagitan ng world-atlas, lisensiyang ISC); ang mga hangganan ng plate ni P. Bird
      (2003), PB2002 (ODC-By); ang GEM Global Active Faults Database (Styron &amp; Pagani 2020,
      CC BY-SA 4.0); ang mga datos ng klima ng NASA POWER at PAGASA; ang mga senso ng Pilipinas
-     (NSO at PSA); at, para sa mga daan, riles at lugar ng Ikalawang Bahagi, ang OpenStreetMap
+     (NSO at PSA); ang Bureau of Economic Analysis at ang USAID Greenbook; at, para sa mga daan, riles at lugar ng Ikalawang Bahagi, ang OpenStreetMap
      (© mga kontributor ng OpenStreetMap, ODbL 1.0, sa pamamagitan ng Nominatim at OSRM) at
      ang Wikidata (CC0). Inilalathala sa ilalim ng parehong lisensiyang CC BY-SA 4.0 ang mga
      mapang may mga fault ng GEM.""")
