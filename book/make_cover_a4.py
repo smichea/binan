@@ -9,7 +9,8 @@ spine fold.
 
     uv run --with weasyprint python3 book/make_cover_a4.py [pages]
 
-pages: number of pages of the sewn block (default 176, i.e. 11 signatures).
+pages: number of pages of the sewn block (default: the pages of the
+printer's interior, rounded up to whole signatures of 16).
 """
 import subprocess
 import sys
@@ -26,7 +27,13 @@ PRINT = HERE / "word" / "print"
 PANEL, HEIGHT, BLEED, TAB = 150.0, 212.0, build_pdf.BLEED_MM, 10.0  # mm
 DPI = 300
 SCALE = 1.0
-pages = int(sys.argv[1]) if len(sys.argv) > 1 else 176
+if len(sys.argv) > 1:
+    pages = int(sys.argv[1])
+else:
+    info = subprocess.run(["pdfinfo", str(PRINT / "history_english_interior.pdf")],
+                          capture_output=True, text=True, check=True).stdout
+    count = int(next(l.split()[1] for l in info.splitlines() if l.startswith("Pages:")))
+    pages = -(-count // 16) * 16
 spine = round(pages / 2 * build_pdf.PAPER_MM + 0.5, 1)
 total_h = HEIGHT + 2 * BLEED
 

@@ -2,8 +2,8 @@
 
 Each A4 sheet, printed on both sides and folded in half, carries four A5 pages.
 Sheets are nested into sections (signatures) of SHEETS sheets each, to be sewn
-one by one and then bound together. The 6 x 9 in pages are scaled down to fit
-A5 (about 92 %), so the page breaks stay those of the printed edition.
+one by one and then bound together. The A5 pages of the printed edition are
+placed at full size, so the page breaks stay the same.
 
     uv run --with pypdf python3 book/make_booklet.py [--sheets 4] [--colour]
 
@@ -32,7 +32,7 @@ src = PRINT / ("history_english_interior.pdf" if args.colour else "history_engli
 reader = PdfReader(src)
 pages = list(reader.pages)
 pw, ph = float(pages[0].mediabox.width), float(pages[0].mediabox.height)
-scale = min(HALF / pw, A4_H / ph)
+scale = min(1.0, HALF / pw, A4_H / ph)
 dx, dy = (HALF - pw * scale) / 2, (A4_H - ph * scale) / 2
 
 per_sig = 4 * args.sheets
