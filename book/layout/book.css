@@ -98,6 +98,7 @@ figure.archive img { border: 0.4pt solid var(--rule); max-height: 115mm; width: 
 .fig-row figure.archive img { max-height: 60mm; width: 100%; height: auto; object-fit: cover; }
 .fig-row figcaption { font-size: 7.8pt; }
 .fig-row figure.wide { flex: 2.2 1 0; }
+.fig-row figure.h55 img { max-height: 55mm; width: auto; margin: 0 auto; }
 .fig-row figure.h35 img { max-height: 35mm; width: auto; margin: 0 auto; }
 .fig-row figure.wide img { object-fit: contain; }
 .fig-row figure.map img { max-height: 60mm; width: auto; }
