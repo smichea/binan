@@ -1592,6 +1592,49 @@ def map_highstand(bgys, munis):
     m.save("highstand")
 
 
+# The two surviving dams of the Dominican hacienda. Timbao: OpenStreetMap, checked on
+# satellite imagery; Soro-soro: located on Google Maps by the author (December 2026).
+DAMS = {"Timbao": (121.04489, 14.27799), "Soro-soro": (121.06608, 14.32761)}
+
+
+def map_dams(bgys, munis):
+    """The Timbao and Soro-soro dams, the two survivors of the hacienda's irrigation."""
+    m = Map(121.030, 14.268, 121.084, 14.336, height=118)
+    for name, info in munis.items():
+        m.shape(info["geom"], LAND, stroke=RULE, width=0.3)
+    for name, geom in bgys.items():
+        fill = LAND_ALT if name in DAMS else LAND
+        m.shape(geom, fill, stroke=RULE, width=0.25)
+    m.shape(munis["Biñan"]["geom"], "none", stroke=MUTED, width=0.45)
+    data = json.load(open(DATA / "osm_rivers_dams.geojson"))
+    for f in data["features"]:
+        if f["properties"]["waterway"] == "river":
+            m.line(f["geometry"]["coordinates"], color=WATER_INK, width=0.75)
+    for coords in osm_lines("SLEX"):
+        m.line(coords, color=PAPER, width=1.6)
+        m.line(coords, color=MUTED, width=0.9)
+    m.text(121.0745, 14.3005, "SLEX", size=2.3, color=MUTED, weight=600)
+    for name, (lon, lat) in DAMS.items():
+        m.circle(lon, lat, 1.5, fill=ACCENT, stroke=PAPER, width=0.5)
+    m.text(*DAMS["Timbao"], "Timbao dam", size=3.0, weight=700, color=ACCENT, anchor="start", dx=2.4, dy=-0.6)
+    m.text(*DAMS["Timbao"], "the old Presa de Calaboso,\nstill irrigating", size=2.4, italic=True,
+           color=MUTED, anchor="start", dx=2.4, dy=2.4)
+    m.text(*DAMS["Soro-soro"], "Soro-soro dam", size=3.0, weight=700, color=ACCENT, anchor="start", dx=2.4, dy=-0.6)
+    m.text(*DAMS["Soro-soro"], "long out of use", size=2.4, italic=True, color=MUTED,
+           anchor="start", dx=2.4, dy=2.4)
+    m.text(*centre(bgys["Timbao"]), "TIMBAO", size=2.5, color=MUTED, spacing=0.25)
+    m.text(121.0605, 14.3300, "SORO-SORO", size=2.5, color=MUTED, spacing=0.25)
+    m.text(121.0585, 14.3065, "Carmona River", size=2.5, italic=True, color=WATER_INK)
+    m.text(121.0590, 14.3238, "Soro-Soro River", size=2.5, italic=True, color=WATER_INK)
+    m.text(121.0375, 14.2955, "CARMONA\n(Cavite)", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0785, 14.2735, "SANTA ROSA", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0420, 14.3320, "SAN PEDRO", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0745, 14.3135, "BIÑAN", size=2.8, weight=600, color=INK, spacing=0.2)
+    m.scale_bar(1)
+    m.north_arrow(x=6, y=30)
+    m.save("dams")
+
+
 if __name__ == "__main__":
     munis = municipalities()
     bgys = barangays()
@@ -1616,3 +1659,4 @@ if __name__ == "__main__":
     plan_tabon()
     map_prehistoric_sites(munis)
     map_polities(munis)
+    map_dams(bgys, munis)

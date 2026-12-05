@@ -116,6 +116,8 @@ figure.h80 img { max-height: 80mm; }
 figure.h55 img { max-height: 55mm; }
 figure.h65 img { max-height: 65mm; }
 figure.h90 img { max-height: 90mm; }
+figure.h150 img { max-height: 150mm; }
+figure.h120 img { max-height: 120mm; }
 /* Two maps meant to share a page. */
 figure.map.pair { margin: 3mm 0 4mm; }
 figure.map.pair img { max-height: 62mm; }
@@ -213,7 +215,7 @@ h1, h2, h3, .cover-title, .tp-title, .toc-title { font-variant-numeric: lining-n
 
 /* ---------- Footnotes ---------- */
 
-.fn { float: footnote; footnote-display: block; font-size: 8pt; line-height: 1.3; text-align: left; text-indent: 0; font-weight: 400;
+.fn { float: footnote; footnote-policy: line; footnote-display: block; font-size: 8pt; line-height: 1.3; text-align: left; text-indent: 0; font-weight: 400;
       font-style: normal; hyphens: none; }
 .fn::footnote-call { content: counter(footnote); font-size: 0.65em; vertical-align: super; line-height: 0;
                      color: var(--accent); padding-left: 0.08em; }

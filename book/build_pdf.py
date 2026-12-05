@@ -18,6 +18,84 @@ from urllib.parse import unquote, urlsplit
 
 from weasyprint import HTML
 
+
+def _patch_weasyprint_footnotes():
+    """Work around a footnote loss in WeasyPrint (seen in 70.0).
+
+    Page references make WeasyPrint lay the book out several times, and on later
+    passes it re-makes only the pages whose content changed. Footnotes carried over
+    from one page to the next are only passed on when the first page is re-made: if
+    it is reused from an earlier pass, the next page is re-made without them and they
+    are lost. This copy of make_all_pages remembers the footnotes each page carries
+    over, passes them on from reused pages too, and re-makes every page that
+    receives carried-over footnotes.
+    """
+    import weasyprint.layout as wl
+    from weasyprint.layout import page as wp
+
+    def make_all_pages(context, root_box, html, pages):
+        i = 0
+        reported_footnotes = None
+        context.rendered_notes = []
+        carried = context.__dict__.setdefault("carried_footnotes", {})
+        while True:
+            remake_state = context.page_maker[i][-1]
+            if (len(pages) == 0 or i >= len(pages) or reported_footnotes or
+                    remake_state['content_changed'] or remake_state['pages_wanted']):
+                remake_state['content_changed'] = False
+                remake_state['pages_wanted'] = False
+                remake_state['anchors'] = []
+                remake_state['content_lookups'] = []
+                page, resume_at = wp.remake_page(i, context, root_box, html)
+                reported_footnotes = list(context.reported_footnotes)
+                carried[i] = reported_footnotes
+                yield page
+            else:
+                resume_at = context.page_maker[i + 1][0]
+                reported_footnotes = None
+                context.reported_footnotes = list(carried.get(i, []))
+                yield pages[i]
+            i += 1
+            if resume_at is None and not reported_footnotes:
+                context.page_maker = context.page_maker[:i + 1]
+                context.broken_out_of_flow.clear()
+                context.reported_footnotes.clear()
+                return
+
+    wl.make_all_pages = make_all_pages
+
+    # When a line overflows, WeasyPrint may report earlier footnotes to the next page
+    # and keep the line here, but it then never lays out the footnotes called in that
+    # very line, which are lost. Carry them over to the next page instead.
+    import inspect
+    import textwrap
+    from weasyprint.layout import block as wb
+    src = textwrap.dedent(inspect.getsource(wb._linebox_layout))
+    anchor = """                if not context.overflows_page(bottom_space, new_position_y + offset_y):
+                    new_children.append(line)
+                    stop = True
+                    break
+"""
+    fix = """                if not context.overflows_page(bottom_space, new_position_y + offset_y):
+                    new_children.append(line)
+                    for descendant in line.descendants():
+                        if descendant.footnote in context.footnotes:
+                            context.layout_footnote(descendant.footnote)
+                            context.report_footnote(descendant.footnote)
+                            new_footnotes.append(descendant.footnote)
+                    stop = True
+                    break
+"""
+    if anchor in src:
+        namespace = dict(vars(wb))
+        exec(compile(src.replace(anchor, fix), wb.__file__, "exec"), namespace)
+        wb._linebox_layout = namespace["_linebox_layout"]
+    else:
+        print("warning: WeasyPrint footnote patch not applied", file=sys.stderr)
+
+
+_patch_weasyprint_footnotes()
+
 BOOK = Path(__file__).resolve().parent
 LAYOUT = BOOK / "layout"
 
@@ -60,6 +138,7 @@ DOCUMENTS = [
 
 # Titles of the figures in the Tagalog edition (list of maps and documents).
 TITLES_TL = {
+    'dams': 'Ang dalawang natitirang prinsa ng asyenda',
     'location': 'Ang Biñan at ang Laguna de Bay',
     'iss-lake': 'Ang Look ng Maynila at ang Laguna de Bay mula sa kalawakan',
     'tectonics': 'Ang Pilipinas sa pagitan ng dalawang plate',
@@ -496,7 +575,7 @@ FIGURES = [
          caption="Piloncitos, tiny gold pieces marked with the sign ma. National Museum, Manila.",
          tagalog="Mga piloncito, maliliit na pirasong ginto na may tatak na ma. Pambansang Museo, Maynila.",
          credit="Photo: Filipinayzd, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=4, after=4, kind="Map", id="territory", src="maps/territory.svg",
+    dict(chapter=4, after=5, kind="Map", id="territory", src="maps/territory.svg",
          title="The territory of Biñan, 1688–1907",
          caption="How Biñan’s territory took shape: separated from Tabuco in 1688, it lost "
                  "its barrio of Santa Rosa in 1791–92. Under American rule, San Pedro "
@@ -512,7 +591,7 @@ FIGURES = [
          credit="Pedro Murillo Velarde, Carta hydrographica y chorographica de las Yslas "
                 "Filipinas (Manila, 1734). Library of Congress, Geography and Map Division. "
                 "Public domain."),
-    dict(chapter=4, after=2, kind="Map", id="manuscript", src="images/archives/manuscript-laguna-18th-c.jpg",
+    dict(chapter=4, after=3, kind="Map", id="manuscript", src="images/archives/manuscript-laguna-18th-c.jpg",
          title="“Biñang” on an 18th-century Spanish map",
          caption="Detail of an 18th-century Spanish manuscript map of the surroundings of "
                  "Laguna de Bay: the town of “Biñang” with its church (small square), the river "
@@ -521,25 +600,25 @@ FIGURES = [
          tagalog="Detalye ng isang manuskritong mapang Espanyol ng ika-18 siglo ng paligid ng Laguna de Bay: ang bayan ng “Biñang” at ang simbahan nito (maliit na parisukat), ang bukana ng ilog (“Bª de Biñang”), ang Malabag (Malaban ngayon), Sinalsan, Landayan, San Pedro Tunasan at Santa Rosa.",
          credit="Fuente: Archivo Cartográfico de Estudios Geográficos del Centro Geográfico "
                 "del Ejército / Biblioteca Virtual de Defensa. CC BY 4.0."),
-    dict(chapter=4, after=8, kind="Map", id="map1897", src="images/archives/cavite-region-map-1897.jpg",
+    dict(chapter=4, after=11, kind="Map", id="map1897", src="images/archives/cavite-region-map-1897.jpg",
          title="“Biñang” on a Spanish military map, 1897",
          caption="“Biñang” and its barrios on the Spanish military map of the province of Cavite "
                  "and the neighbouring region, drawn in 1897 during the Philippine Revolution.",
          tagalog="Ang “Biñang” at ang mga baryo nito sa mapang militar ng Espanya ng lalawigan ng Cavite at ng karatig na rehiyon, na iginuhit noong 1897, sa panahon ng Rebolusyong Pilipino.",
          credit="Provincia de Cavite y región limítrofe, 1897. Fuente: Archivo Histórico de la "
                 "Armada Juan Sebastián de Elcano / Biblioteca Virtual de Defensa. CC BY 4.0."),
-    dict(chapter=4, after=6, kind="Photo", id="alberto", src="images/alberto-mansion.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="alberto", src="images/alberto-mansion.jpg",
          title="The Alberto house",
          caption="The Alberto house on the plaza of Biñan, about two hundred years old: the home of the family of José Rizal’s mother, Teodora Alonso, where she grew up. Its later fate is told in chapter VII.",
          tagalog="Ang bahay ng mga Alberto sa plaza ng Biñan, na mga dalawandaang taon na: ang tahanan ng pamilya ng ina ni José Rizal, si Teodora Alonso, kung saan siya lumaki. Isinasalaysay sa kabanata VII ang sinapit nito pagkatapos.",
          credit="Photo: Bengoeswhere, CC BY-SA 3.0, via Wikimedia Commons."),
-    dict(chapter=4, after=7, kind="Photo", id="school", src="images/archives/justiniano-school-site-pre1918.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="school", src="images/archives/justiniano-school-site-pre1918.jpg",
          title="Where Rizal went to school in Biñan",
          caption="“Where Rizal went to school in Biñan: site of Master Justiniano’s house, which burned down many years ago.” The young José Rizal studied here in 1870; the site is now the School of Dr. José Rizal museum.",
          tagalog="“Kung saan nag-aral si Rizal sa Biñan: ang kinatayuan ng bahay ni Maestro Justiniano, na nasunog maraming taon na ang nakalipas.” Dito nag-aral ang batang si José Rizal noong 1870; museo na ngayon ang lugar, ang School of Dr. José Rizal.",
          credit="Austin Craig, Rizal’s Own Story of His Life (Manila, 1918). Internet Archive. "
                 "Public domain."),
-    dict(chapter=4, after=6, kind="Photo", id="tablet", small=True,
+    dict(chapter=4, after=9, kind="Photo", id="tablet", small=True,
          src="images/archives/jose-alberto-tablet-pre1913.jpg",
          title="Memorial tablet of José Alberto",
          caption="Memorial tablet of José Alberto, Rizal’s uncle and owner of the Alberto house, "
@@ -547,57 +626,62 @@ FIGURES = [
          tagalog="Ang lapida ni José Alberto, tiyo ni Rizal at may-ari ng bahay ng mga Alberto, na namatay noong Oktubre 29, 1875, sa simbahan ng Biñan.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (Manila, 1913). "
                 "Internet Archive. Public domain."),
-    dict(chapter=4, after=2, kind="Photo", id="lamco", small=True, src="images/spanish/lamco-baptism.jpg",
+    dict(chapter=4, after=3, kind="Photo", id="lamco", small=True, src="images/spanish/lamco-baptism.jpg",
          title="The baptism record of Domingo Lam-co",
          caption="The record of the baptism of Domingo Lam-co, a Chinese convert who settled on the "
                  "Dominican estate of Biñan and became an ancestor of José Rizal.",
          tagalog="Ang talaan ng binyag ni Domingo Lam-co, isang Tsinong nagbalik-loob na nanirahan sa asyenda ng mga Dominiko sa Biñan at naging ninuno ni José Rizal.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (1913). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=5, kind="Illustration", id="ill-hacienda", src="images/illustrations/dominican-hacienda.jpg",
+    dict(chapter=4, after=6, kind="Illustration", id="ill-hacienda", src="images/illustrations/dominican-hacienda.jpg",
          title="The Dominican hacienda",
          caption="An impression of the Dominican estate of Biñan: irrigated rice fields fed by a stone "
                  "dam, sugar cane and a carabao-driven press in the gardens, tenants and their "
                  "sharecroppers.",
          tagalog="Guhit-paglalarawan ng asyenda ng mga Dominiko sa Biñan: mga palayang pinatutubigan mula sa isang prinsang bato, tubuhan at isang gilingang pinaiikot ng kalabaw sa mga taniman, at ang mga inkilino at kanilang mga kasama.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=5, kind="Photo", id="timbao", src="images/spanish/timbao-dam.jpg",
+    dict(chapter=4, after=8, kind="Map", id="dams", src="maps/dams.svg", css="h120",
+         title="The two surviving dams of the hacienda",
+         caption="The two surviving dams of the hacienda: Timbao, the old Presa de Calaboso, still in use, and Soro-soro downstream, long out of use. Shaded: the barangays of Timbao and Soro-soro.",
+         tagalog="Ang dalawang natitirang prinsa ng asyenda: ang Timbao, ang dating Presa de Calaboso, na ginagamit pa rin, at ang Soro-soro sa ibaba nito, na matagal nang hindi ginagamit. May lilim: ang mga barangay ng Timbao at Soro-soro.",
+         credit="Rivers and SLEX: © OpenStreetMap contributors (ODbL); boundaries: PSA / OCHA via philippines-json-maps (MIT); Soro-soro dam located by the author."),
+    dict(chapter=4, after=8, kind="Photo", id="timbao", src="images/spanish/timbao-dam.jpg",
          title="The Timbao dam",
          caption="The Timbao dam, one of the two surviving dams of the old hacienda’s irrigation "
                  "system, declared local heritage in 2023.",
          tagalog="Ang prinsa ng Timbao, isa sa dalawang natitirang prinsa ng sistema ng patubig ng lumang asyenda, na idineklarang lokal na pamana noong 2023.",
          credit="Photo: Totoyba2, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=4, after=6, kind="Illustration", id="ill-plaza", src="images/illustrations/binan-plaza-1870.jpg",
+    dict(chapter=4, after=9, kind="Illustration", id="ill-plaza", side=True, css="h48", src="images/illustrations/binan-plaza-1870.jpg",
          title="A town plaza around 1870",
          caption="An impression of a Laguna town plaza around 1870, with its stone church, "
                  "bahay-na-bato houses and market. The church is not a portrait of Biñan’s.",
          tagalog="Guhit-paglalarawan ng plaza ng isang bayan sa Laguna noong mga 1870, kasama ang simbahang bato, mga bahay-na-bato at palengke. Hindi larawan ng simbahan ng Biñan ang simbahang ito.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=6, kind="Photo", id="church2010", src="images/spanish/san-isidro-church-2010.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="church2010", side=True, css="h48", src="images/spanish/san-isidro-church-2010.jpg",
          title="The church of San Isidro Labrador",
          caption="The church of San Isidro Labrador, heart of the town since Spanish times (photographed in 2010). The present building was completed in 1970, after a fire in 1968.",
          tagalog="Ang simbahan ni San Isidro Labrador, puso ng bayan mula pa noong panahon ng Espanyol (kuha noong 2010). Natapos ang kasalukuyang gusali noong 1970, matapos ang isang sunog noong 1968.",
          credit="Photo: Monbrye, public domain, via Wikimedia Commons."),
-    dict(chapter=4, after=6, kind="Illustration", id="ill-cascos", src="images/illustrations/cascos-on-the-lake.jpg",
+    dict(chapter=4, after=9, kind="Illustration", id="ill-cascos", side=True, css="wide h48", src="images/illustrations/cascos-on-the-lake.jpg",
          title="Cascos on the lake",
          caption="An impression of cascos, the roofed cargo barges that carried rice, sugar and cloth "
                  "from the lake towns to Manila.",
          tagalog="Guhit-paglalarawan ng mga kasko, ang mga bangkang pangkargang may bubong na nagdadala ng palay, asukal at tela mula sa mga bayan sa baybayin ng lawa patungong Maynila.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=6, kind="Photo", id="gallera", small=True, src="images/spanish/bowring-gallera.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="gallera", side=True, css="h48", src="images/spanish/bowring-gallera.jpg",
          title="A cockpit, 1859",
          caption="A gallera, or cockpit, as drawn for Sir John Bowring’s account of his journey to "
                  "La Laguna in 1858–59.",
          tagalog="Isang gallera, o sabungan, ayon sa guhit para sa salaysay ni Sir John Bowring tungkol sa kanyang paglalakbay sa La Laguna noong 1858–59.",
          credit="John Bowring, A Visit to the Philippine Islands (1859). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=7, kind="Photo", id="rizal-sketch", small=True, src="images/spanish/rizal-sketch-map.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="rizal-sketch", css="h150", src="images/spanish/rizal-sketch-map.jpg",
          title="Rizal’s sketch of the lake region",
          caption="A sketch map of the Laguna de Bay region drawn by José Rizal.",
          tagalog="Isang mapa ng rehiyon ng Laguna de Bay na iginuhit ni José Rizal.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (1913). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=7, kind="Photo", id="marker1948", src="images/spanish/rizal-marker-1948.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="marker1948", src="images/spanish/rizal-marker-1948.jpg",
          title="The 1948 marker “Rizal in Biñan”",
          caption="The historical marker placed in 1948 at the site of Rizal’s school. It gives the "
                  "year 1871; Rizal’s own memoirs point to 1870.",
          tagalog="Ang makasaysayang panandang inilagay noong 1948 sa kinatayuan ng paaralan ni Rizal. Taong 1871 ang nakasulat dito; ayon sa sariling mga alaala ni Rizal, 1870 ito.",
          credit="Photo: Andre Ryan B. Maceda (perspective correction: Eugene Alvin Villar), CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=4, after=8, kind="Photo", id="bautista", small=True, src="images/spanish/ambrosio-rianzares-bautista.jpg",
+    dict(chapter=4, after=11, kind="Photo", id="bautista", small=True, src="images/spanish/ambrosio-rianzares-bautista.jpg",
          title="Ambrosio Rianzares Bautista",
          caption="Ambrosio Rianzares Bautista (1830–1903), born in Biñan, author of the Act of the "
                  "Proclamation of Philippine Independence of 12 June 1898.",
@@ -631,12 +715,12 @@ FIGURES = [
                  "cable from Taguig to Biñan.",
          tagalog="Ang Amerikanong barkong pandigma na Laguna de Bay, 1899. Tumulong ang mga barkong pandigma sa lawa sa pagsalakay sa mga bayan sa baybayin, at noong Enero 1900, naglatag ang Napindan ng kable ng telegrapo mula Taguig hanggang Biñan.",
          credit="Unknown photographer, 1899. Public domain, via Wikimedia Commons."),
-    dict(chapter=5, after=7, kind="Illustration", id="ill-classroom", src="images/illustrations/thomasite-classroom.jpg",
+    dict(chapter=5, after=7, kind="Illustration", id="ill-classroom", css="h65", src="images/illustrations/thomasite-classroom.jpg",
          title="A public school, around 1905",
          caption="An impression of a public school classroom in a Laguna town around 1905, with an "
                  "American teacher and a Filipino assistant.",
          tagalog="Guhit-paglalarawan ng isang silid-aralan ng pampublikong paaralan sa isang bayan sa Laguna noong mga 1905, kasama ang isang gurong Amerikano at isang katulong na Pilipino.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=5, after=7, kind="Illustration", id="ill-station", src="images/illustrations/binan-station-1908.jpg",
+    dict(chapter=5, after=7, kind="Illustration", id="ill-station", css="h65", src="images/illustrations/binan-station-1908.jpg",
          title="The train reaches Biñan, 1908",
          caption="An impression of the arrival of the Manila Railroad at Biñan, opened on 2 September "
                  "1908, with puto vendors on the platform.",
@@ -649,14 +733,14 @@ FIGURES = [
          tagalog="Ang “Biñang” sa Atlas de Filipinas ng Obserbatoryo ng Maynila (Mapa Blg. 9, edisyon ng U.S. Coast and Geodetic Survey, 1900), sa daan mula Maynila hanggang Calamba, gaya ng nadatnan ng mga Amerikano.",
          credit="Observatorio de Manila / U.S. Coast and Geodetic Survey, Atlas of the "
                 "Philippine Islands (Washington, 1900), Map No. 9. Internet Archive. Public domain."),
-    dict(chapter=5, after=7, kind="Photo", id="monument", src="images/archives/rizal-monument-plaza-pre1918.jpg",
+    dict(chapter=5, after=7, kind="Photo", id="monument", css="h55", src="images/archives/rizal-monument-plaza-pre1918.jpg",
          title="The Rizal monument on the plaza, 1918",
          caption="The Rizal monument on the town plaza, newly built, with the Alberto house – the "
                  "home of Rizal’s mother’s family – behind it.",
          tagalog="Ang bantayog ni Rizal sa plaza ng bayan, bagong tayo, at sa likod nito ang bahay ng mga Alberto – ang tahanan ng pamilya ng ina ni Rizal.",
          credit="Austin Craig, Rizal’s Own Story of His Life (Manila, 1918). Internet Archive. "
                 "Public domain."),
-    dict(chapter=5, after=7, kind="Photo", id="cinema", src="images/archives/alberto-house-cinematograph-pre1918.jpg",
+    dict(chapter=5, after=7, kind="Photo", id="cinema", css="h55", src="images/archives/alberto-house-cinematograph-pre1918.jpg",
          title="The Alberto house as a cinema, 1910s",
          caption="“Rizal’s uncle’s home in Biñan”: in the 1910s the ground floor of the Alberto "
                  "house served as the town’s cinematograph – a sign of the new American-era "
