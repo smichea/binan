@@ -238,3 +238,5 @@
 9. **Écoles** : dates de fondation de la Biñan Central School et de la Biñan Integrated National High School (DepEd).
 10. **Personnalités** : vérifier une par une les naissances à Biñan (Umali, Bautista, Vasquez…).
 11. **Filomena Almarines** : lire le document de l'UP (« The Cross ») et le pamphlet de Garcia (1947) avant publication.
+
+> **Mise à jour du 06/12/2026 (kiosque Los Maduros).** Signalé par l'auteur : le kiosque n'existe plus. La plaque (photo de février 2023) indique « Los Maduros Bandstand (1957) », site patrimonial local par l'ordonnance municipale 14-2017. Le *Daily Tribune* du 31 mai 2026 écrit que l'espace « was previously roofed » et a été réaménagé par la ville en espace ouvert. L'article de *Manila Bulletin* du 17 février 2025 concerne Miag-ao (Iloilo), pas Biñan. Date exacte de la démolition : inconnue.

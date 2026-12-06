@@ -835,10 +835,10 @@ def map_transport(munis, bgys):
         m.dot(lon, lat, r=1.0, fill=PAPER, stroke=INK)
         m.text(lon, lat, label, size=2.4, anchor=anchor, dx=dx, dy=dy, weight=600)
 
-    # Stations (Wikidata coordinates)
+    # Stations (Wikidata coordinates, checked against the OSM line)
     for label, lon, lat, anchor, dx, dy in [
-            ("Biñan station\n(closed 2023; NSCR c. 2028)", 121.081181, 14.3314, "start", 1.8, 2.6),
-            ("Golden City 1", 121.063686, 14.332878, "start", 1.8, -1.2),
+            ("Biñan station\n(closed 2023; NSCR end of 2031)", 121.081181, 14.3314, "start", 1.8, 2.6),
+            ("Golden City 1", 121.07465, 14.33705, "end", -1.8, -1.2),  # on the line by the Golden City subdivision (OSM); Wikidata point is ~1 km off
             ("San Pedro", 121.055278, 14.361667, "end", -1.8, 0.8),
             ("Santa Rosa", 121.1098, 14.3061, "start", 1.8, 0.8)]:
         x, y = m.xy(lon, lat)
