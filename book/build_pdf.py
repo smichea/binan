@@ -636,9 +636,9 @@ FIGURES = [
     dict(chapter=4, after=6, kind="Illustration", id="ill-hacienda", src="images/illustrations/dominican-hacienda.jpg",
          title="The Dominican hacienda",
          caption="An impression of the Dominican estate of Biñan: irrigated rice fields fed by a stone "
-                 "dam, sugar cane and a carabao-driven press in the gardens, tenants and their "
+                 "dam, a little sugar cane in the gardens with a carabao-driven cane mill (trapiche), tenants and their "
                  "sharecroppers.",
-         tagalog="Guhit-paglalarawan ng asyenda ng mga Dominiko sa Biñan: mga palayang pinatutubigan mula sa isang prinsang bato, tubuhan at isang gilingang pinaiikot ng kalabaw sa mga taniman, at ang mga inkilino at kanilang mga kasama.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+         tagalog="Guhit-paglalarawan ng asyenda ng mga Dominiko sa Biñan: mga palayang pinatutubigan mula sa isang prinsang bato, kaunting tubuhan sa mga taniman at isang trapiche, gilingan ng tubong pinaiikot ng kalabaw, at ang mga inkilino at kanilang mga kasama.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
     dict(chapter=4, after=8, kind="Map", id="dams", src="maps/dams.svg", css="h120",
          title="The two surviving dams of the hacienda",
          caption="The two surviving dams of the hacienda: Timbao, the old Presa de Calaboso, still in use, and Soro-soro downstream, long out of use. Shaded: the barangays of Timbao and Soro-soro.",
