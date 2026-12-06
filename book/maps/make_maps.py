@@ -30,7 +30,7 @@ LAND_ALT = "#ebe1cc"
 WATER = "#d9e4e4"
 WATER_INK = "#5d7c80"
 RULE = "#c9b996"
-FONT = "EB Garamond, Georgia, serif"
+FONT = "Source Serif 4, Georgia, serif"
 
 
 # --------------------------------------------------------------------------
@@ -710,6 +710,57 @@ def chart_population():
     print("wrote book/layout/maps/population.svg")
 
 
+def chart_us_flows():
+    """Earnings of American direct investment in the Philippines (BEA) and American aid
+    to the Philippines (USAID Greenbook), 1946-2025, in 2025 dollars (CPI-U).
+    Data: book/research/flux_usa_philippines.csv."""
+    import csv
+    rows = list(csv.DictReader(open(Path(__file__).resolve().parent.parent / "research" /
+                                    "flux_usa_philippines.csv")))
+    cpi = {int(r["year"]): float(r["us_cpi_u"]) for r in rows}
+    real = lambda v, y: float(v) * cpi[2025] / cpi[y] / 1000  # billions of 2025 dollars
+    inc = [(int(r["year"]), real(r["usdia_income"], int(r["year"]))) for r in rows if r["usdia_income"]]
+    aid = [(int(r["year"]), real(r["us_aid_obligations_FY"], int(r["year"]))) for r in rows if r["us_aid_obligations_FY"]]
+    W, H = 116.0, 54.0
+    font = f'font-family="{FONT}"'
+    x0, y0, pw, ph = 12, 11, 100, 32
+    top = 3.5
+    X = lambda y: x0 + (y - 1945) / 81 * pw
+    Y = lambda v: y0 + ph - min(v, top) / top * ph
+    items = [f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+             f'<text x="{x0}" y="5" {font} font-size="3" font-weight="600" fill="{ACCENT}">American earnings and American aid, 1946–2025</text>',
+             f'<text x="{x0}" y="8.6" {font} font-size="2.3" font-style="italic" fill="{MUTED}">billions of 2025 dollars a year</text>']
+    items.append(f'<rect x="{X(1946.5):.2f}" y="{y0}" width="{X(1974.5) - X(1946.5):.2f}" height="{ph}" fill="{RULE}" opacity="0.25"/>')
+    items.append(f'<text x="{(X(1946.5) + X(1974.5)) / 2:.2f}" y="{y0 + ph - 1.5}" {font} font-size="2.3" text-anchor="middle" font-style="italic" fill="{MUTED}">parity, 1946–1974</text>')
+    for v in (0, 1, 2, 3):
+        items.append(f'<line x1="{x0}" x2="{x0 + pw}" y1="{Y(v):.2f}" y2="{Y(v):.2f}" stroke="{RULE}" stroke-width="0.15"/>')
+        items.append(f'<text x="{x0 - 1}" y="{Y(v) + 0.8:.2f}" {font} font-size="2.2" text-anchor="end" fill="{MUTED}">{v}</text>')
+    for y in (1950, 1975, 2000, 2025):
+        items.append(f'<text x="{X(y):.2f}" y="{y0 + ph + 3.4:.2f}" {font} font-size="2.3" text-anchor="middle" fill="{MUTED}">{y}</text>')
+    area = f"{X(inc[0][0]):.2f},{Y(0):.2f} " + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in inc) + f" {X(inc[-1][0]):.2f},{Y(0):.2f}"
+    items.append(f'<polygon points="{area}" fill="{ACCENT}" opacity="0.18"/>')
+    items.append('<polyline points="' + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in inc) +
+                 f'" fill="none" stroke="{ACCENT}" stroke-width="0.55"/>')
+    items.append('<polyline points="' + " ".join(f"{X(y):.2f},{Y(v):.2f}" for y, v in aid) +
+                 f'" fill="none" stroke="{INK}" stroke-width="0.45" stroke-dasharray="1.4,0.7"/>')
+    notes = [(1949, 3.1, "war damage payments", "start", 1.5, 0.8),
+             (1990, 1.3, "bases agreements", "end", -1.5, -0.5),
+             (2004, 1.66, "earnings of American firms", "middle", 0, -1.6)]
+    for y, v, t, anchor, dx, dy in notes:
+        items.append(f'<text x="{X(y) + dx:.2f}" y="{Y(v) + dy:.2f}" {font} font-size="2.3" text-anchor="{anchor}" fill="{INK}">{t}</text>')
+    lx, ly = x0 + 2, H - 5.6
+    items.append(f'<rect x="{lx}" y="{ly - 1.6}" width="4" height="2" fill="{ACCENT}" opacity="0.4"/>')
+    items.append(f'<text x="{lx + 5}" y="{ly + 0.3}" {font} font-size="2.3" fill="{INK}">earnings of American direct investment</text>')
+    items.append(f'<line x1="{lx + 54}" x2="{lx + 58}" y1="{ly - 0.6}" y2="{ly - 0.6}" stroke="{INK}" stroke-width="0.45" stroke-dasharray="1.4,0.7"/>')
+    items.append(f'<text x="{lx + 59}" y="{ly + 0.3}" {font} font-size="2.3" fill="{INK}">American aid, economic and military</text>')
+    items.append(f'<text x="{x0}" y="{H - 2}" {font} font-size="2.1" font-style="italic" fill="{MUTED}">BEA (earnings, 1950–2025); USAID Greenbook (aid, 1946–2020); CPI-U.</text>')
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "us-flows.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">'
+        + "".join(items) + "</svg>\n", encoding="utf-8")
+    print("wrote book/layout/maps/us-flows.svg")
+
+
 # --------------------------------------------------------------------------
 # Part II: transport, economy, land
 # --------------------------------------------------------------------------
@@ -784,10 +835,10 @@ def map_transport(munis, bgys):
         m.dot(lon, lat, r=1.0, fill=PAPER, stroke=INK)
         m.text(lon, lat, label, size=2.4, anchor=anchor, dx=dx, dy=dy, weight=600)
 
-    # Stations (Wikidata coordinates)
+    # Stations (Wikidata coordinates, checked against the OSM line)
     for label, lon, lat, anchor, dx, dy in [
-            ("Biñan station\n(closed 2023; NSCR c. 2028)", 121.081181, 14.3314, "start", 1.8, 2.6),
-            ("Golden City 1", 121.063686, 14.332878, "start", 1.8, -1.2),
+            ("Biñan station\n(closed 2023; NSCR end of 2031)", 121.081181, 14.3314, "start", 1.8, 2.6),
+            ("Golden City 1", 121.07465, 14.33705, "end", -1.8, -1.2),  # on the line by the Golden City subdivision (OSM); Wikidata point is ~1 km off
             ("San Pedro", 121.055278, 14.361667, "end", -1.8, 0.8),
             ("Santa Rosa", 121.1098, 14.3061, "start", 1.8, 0.8)]:
         x, y = m.xy(lon, lat)
@@ -1010,72 +1061,97 @@ def world_land():
     return unary_union([g.buffer(0) for g in shapes])
 
 
-def curved_arrow(m, points, color, width=0.9, dash=None):
-    """A smooth path through lon/lat points, with an arrowhead at the end."""
+def curved_arrow(m, points, color, width=0.9, dash=None, halo=False):
+    """A smooth path through lon/lat points, with an arrowhead at the end.
+    halo: a paper-coloured band under the line, so that a dotted route stays
+    readable where it crosses coastlines."""
     pts = [m.xy(*p) for p in points]
     d = f"M{pts[0][0]:.2f},{pts[0][1]:.2f}"
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2
         d += f" Q{x0:.2f},{y0:.2f} {mx:.2f},{my:.2f}"
     d += f" L{pts[-1][0]:.2f},{pts[-1][1]:.2f}"
+    if halo:
+        m.raw(f'<path d="{d}" fill="none" stroke="{PAPER}" stroke-width="{width + 1.0}" '
+              f'stroke-linecap="round" opacity="0.85"/>')
     dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
     m.raw(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" '
           f'stroke-linecap="round"{dash_attr}/>')
     (xa, ya), (xb, yb) = pts[-2], pts[-1]
     length = math.hypot(xb - xa, yb - ya) or 1
     ux, uy = (xb - xa) / length, (yb - ya) / length
-    head = 2.2
+    head = 2.2 + (0.8 if halo else 0)
     hx, hy = xb - ux * head, yb - uy * head
     px, py = -uy * head * 0.55, ux * head * 0.55
     m.raw(f'<path d="M{xb:.2f},{yb:.2f} L{hx + px:.2f},{hy + py:.2f} L{hx - px:.2f},{hy - py:.2f} Z" fill="{color}"/>')
 
 
-def migration_routes(m, width=1.0):
-    archaic, sapiens, austro = GOLD, ACCENT, WATER_INK
-    curved_arrow(m, [(36, 2), (40, 25), (44.5, 41.3)], archaic, width)
-    curved_arrow(m, [(44.5, 41.3), (75, 30), (100, 12), (110.8, -7.4)], archaic, width)
-    curved_arrow(m, [(110.8, -7.4), (121.0, -8.6)], archaic, 0.8 * width, "1.4,0.8")
-    curved_arrow(m, [(112, -5), (119.9, -4.4)], archaic, 0.8 * width, "1.4,0.8")
-    curved_arrow(m, [(112, 2), (117, 12), (121.5, 17.4)], archaic, 0.8 * width, "1.4,0.8")
-    curved_arrow(m, [(39, 9), (45, 13), (60, 22), (78, 12), (98, 8), (106, 0)], sapiens, 1.1 * width)
-    curved_arrow(m, [(106, 0), (118, -3), (133, -14)], sapiens, 1.1 * width)
-    curved_arrow(m, [(106, 0), (114, 6), (117.9, 9.3)], sapiens, width)
-    curved_arrow(m, [(121.0, 23.3), (122, 20.4), (121.7, 17.9)], austro, width, "0.5,0.5")
-    return archaic, sapiens, austro
+# Three routes that must stay distinct in black and white: early humans in a
+# light solid line (long dashes for sea crossings), Homo sapiens in a dark,
+# thicker solid line, Austronesian seafarers in round dots.
+ARCHAIC, SAPIENS, AUSTRO = GOLD, ACCENT, WATER_INK
+DOTS = "0.01,1.7"
 
 
-def migration_legend(m, x, y):
-    archaic, sapiens, austro = GOLD, ACCENT, WATER_INK
+def migration_routes(m, width=1.0, routes=("archaic", "sapiens", "austro")):
+    if "archaic" in routes:
+        curved_arrow(m, [(36, 2), (40, 25), (44.5, 41.3)], ARCHAIC, width)
+        curved_arrow(m, [(44.5, 41.3), (75, 30), (100, 12), (110.8, -7.4)], ARCHAIC, width)
+        curved_arrow(m, [(110.8, -7.4), (121.0, -8.6)], ARCHAIC, 0.8 * width, "1.4,0.8")
+        curved_arrow(m, [(112, -5), (119.9, -4.4)], ARCHAIC, 0.8 * width, "1.4,0.8")
+        curved_arrow(m, [(112, 2), (117, 12), (121.5, 17.4)], ARCHAIC, 0.8 * width, "1.4,0.8")
+    if "sapiens" in routes:
+        curved_arrow(m, [(39, 9), (45, 13), (60, 22), (78, 12), (98, 8), (106, 0)], SAPIENS, 1.3 * width)
+        curved_arrow(m, [(106, 0), (118, -3), (133, -14)], SAPIENS, 1.3 * width)
+        curved_arrow(m, [(106, 0), (114, 6), (117.9, 9.3)], SAPIENS, 1.15 * width)
+    if "austro" in routes:
+        curved_arrow(m, [(121.0, 23.3), (122, 20.4), (121.7, 17.9)], AUSTRO, 1.5 * width, DOTS, halo=True)
+
+
+LEGEND = {
+    "archaic": ("Early humans (Homo erectus and others)", ARCHAIC, 1.2, None),
+    "sapiens": ("Homo sapiens, our species", SAPIENS, 1.6, None),
+    "austro": ("Austronesian seafarers, from Taiwan", AUSTRO, 1.8, DOTS),
+}
+
+
+def migration_legend(m, x, y, routes=("archaic", "sapiens", "austro")):
+    rows = []
+    for i, key in enumerate(routes):
+        label, color, width, dash = LEGEND[key]
+        ly = y + 3.3 + 4.2 * i
+        dash_attr = f' stroke-dasharray="{dash}" stroke-linecap="round"' if dash else ""
+        rows.append(f'<line x1="{x + 2}" y1="{ly}" x2="{x + 8}" y2="{ly}" stroke="{color}" '
+                    f'stroke-width="{width}"{dash_attr}/>'
+                    f'<text x="{x + 10}" y="{ly + 0.8}">{label}</text>')
     m.raw(f'<g font-family="{FONT}" font-size="2.6" fill="{INK}">'
-          f'<rect x="{x}" y="{y}" width="61" height="14" fill="{PAPER}" stroke="{RULE}" stroke-width="0.3"/>'
-          f'<line x1="{x + 2}" y1="{y + 3.3}" x2="{x + 8}" y2="{y + 3.3}" stroke="{archaic}" stroke-width="1.2"/>'
-          f'<text x="{x + 10}" y="{y + 4.1}">Early humans (Homo erectus and others)</text>'
-          f'<line x1="{x + 2}" y1="{y + 7.5}" x2="{x + 8}" y2="{y + 7.5}" stroke="{sapiens}" stroke-width="1.2"/>'
-          f'<text x="{x + 10}" y="{y + 8.3}">Homo sapiens, our species</text>'
-          f'<line x1="{x + 2}" y1="{y + 11.5}" x2="{x + 8}" y2="{y + 11.5}" stroke="{austro}" stroke-width="1.2" '
-          f'stroke-dasharray="0.5,0.5"/>'
-          f'<text x="{x + 10}" y="{y + 12.3}">Austronesian seafarers</text></g>')
+          f'<rect x="{x}" y="{y}" width="61" height="{1.8 + 4.2 * len(routes)}" fill="{PAPER}" '
+          f'stroke="{RULE}" stroke-width="0.3"/>{"".join(rows)}</g>')
 
 
 def map_migrations():
-    """Early human journeys from Africa to Island Southeast Asia: the whole
-    journey, then an enlargement of the islands."""
-    m = Map(22, -32, 160, 46)
-    m.shape(world_land(), LAND, stroke=MUTED, width=0.15)
-    migration_routes(m)
-    m.dot(44.5, 41.3, r=0.8, fill=GOLD)
-    m.text(44.5, 41.3, "Dmanisi\n1.8 million years ago", size=2.8, anchor="start", dx=2, dy=1)
-    m.dot(36, 2, r=0.8, fill=GOLD)
-    m.text(31, -6, "AFRICA", size=3.4, color=MUTED, spacing=0.4, halo=False)
-    m.text(80, 40, "ASIA", size=3.4, color=MUTED, spacing=0.4, halo=False)
-    m.text(135, -26, "AUSTRALIA", size=3.2, color=MUTED, spacing=0.4, halo=False)
-    x1, y1 = m.xy(95, 26)
-    x2, y2 = m.xy(136, -14)
-    m.raw(f'<rect x="{x1:.2f}" y="{y1:.2f}" width="{x2 - x1:.2f}" height="{y2 - y1:.2f}" fill="none" '
-          f'stroke="{INK}" stroke-width="0.4" stroke-dasharray="1.2,0.8"/>')
-    m.text(115.5, 28.5, "enlarged below", size=2.6, italic=True, anchor="middle")
-    migration_legend(m, m.xy(24, 0)[0], m.height - 16)
-    m.save("migrations")
+    """Early human journeys from Africa to Island Southeast Asia, in two maps
+    (early humans, then Homo sapiens), then an enlargement of the islands."""
+    for name, route in [("migrations", "archaic"), ("migrations_sapiens", "sapiens")]:
+        m = Map(22, -21, 160, 44.5)
+        m.shape(world_land(), LAND, stroke=MUTED, width=0.15)
+        migration_routes(m, routes=(route,))
+        if route == "archaic":
+            m.dot(44.5, 41.3, r=0.8, fill=ARCHAIC)
+            m.text(44.5, 41.3, "Dmanisi\n1.8 million years ago", size=2.8, anchor="start", dx=2, dy=1)
+            m.dot(36, 2, r=0.8, fill=ARCHAIC)
+        else:
+            m.dot(39, 9, r=0.8, fill=SAPIENS)
+        m.text(27, 12, "AFRICA", size=3.4, color=MUTED, spacing=0.4, halo=False)
+        m.text(85, 40, "ASIA", size=3.4, color=MUTED, spacing=0.4, halo=False)
+        m.text(145, -19, "AUSTRALIA", size=3.2, color=MUTED, spacing=0.4, halo=False)
+        x1, y1 = m.xy(95, 26)
+        x2, y2 = m.xy(136, -14)
+        m.raw(f'<rect x="{x1:.2f}" y="{y1:.2f}" width="{x2 - x1:.2f}" height="{y2 - y1:.2f}" fill="none" '
+              f'stroke="{INK}" stroke-width="0.4" stroke-dasharray="1.2,0.8"/>')
+        m.text(115.5, 28.5, "enlarged further on", size=2.6, italic=True, anchor="middle")
+        migration_legend(m, m.xy(24, 0)[0], m.height - 7.8, routes=(route,))
+        m.save(name)
 
     z = Map(95, -14, 136, 26)
     z.shape(world_land(), LAND, stroke=MUTED, width=0.2)
@@ -1085,14 +1161,14 @@ def map_migrations():
           f'" fill="none" stroke="{INK}" stroke-width="0.4" stroke-dasharray="1,0.7"/>')
     z.text(119.0, -12.6, "Wallace Line", size=2.8, italic=True, anchor="middle", color=INK)
     sites = [  # label, lon, lat, anchor, dx, dy, colour
-        ("Java\n1.5–1.3 million years ago", 110.8, -7.4, "middle", 0, 5.0, GOLD),
-        ("Flores\n700,000", 121.0, -8.6, "start", 2.0, 4.2, GOLD),
-        ("Sulawesi\n118,000 or more", 119.9, -4.4, "start", 2.5, -0.6, GOLD),
-        ("Kalinga, Luzon\n709,000", 121.5, 17.4, "start", 2.2, 0.5, GOLD),
-        ("Callao Cave\nHomo luzonensis", 121.8, 17.7, "end", -2.4, -2.6, GOLD),
-        ("Tabon Cave\n47,000", 117.9, 9.3, "end", -2.2, -1.2, ACCENT),
-        ("to Sahul\n65,000–50,000", 131.5, -12.4, "end", -2.0, -1.0, ACCENT),
-        ("Taiwan → Luzon\n4,500–3,500 years ago", 121.0, 23.3, "start", 2.5, -0.5, WATER_INK),
+        ("Java\n1.5–1.3 million years ago", 110.8, -7.4, "middle", 0, 5.0, ARCHAIC),
+        ("Flores\n700,000", 121.0, -8.6, "start", 2.0, 4.2, ARCHAIC),
+        ("Sulawesi\n118,000 or more", 119.9, -4.4, "start", 2.5, -0.6, ARCHAIC),
+        ("Kalinga, Luzon\n709,000", 121.5, 17.4, "start", 2.2, 0.5, ARCHAIC),
+        ("Callao Cave\nHomo luzonensis", 121.8, 17.7, "end", -2.4, -2.6, ARCHAIC),
+        ("Tabon Cave\n47,000", 117.9, 9.3, "end", -2.2, -1.2, SAPIENS),
+        ("to Sahul\n65,000–50,000", 131.5, -12.4, "end", -2.0, -1.0, SAPIENS),
+        ("Austronesian seafarers\nTaiwan → Luzon\n4,500–3,500 years ago", 121.0, 23.3, "start", 2.5, -0.5, AUSTRO),
     ]
     for label, lon, lat, anchor, dx, dy, color in sites:
         z.dot(lon, lat, r=0.9, fill=color, stroke=PAPER)
@@ -1106,9 +1182,122 @@ def map_migrations():
     z.save("migrations_zoom")
 
 
+def plan_tabon():
+    """A simplified floor plan of Tabon Cave, redrawn after Fox 1970, fig. 6
+    (one unit = 0.625 m; the mouth is at the bottom)."""
+    W, H, k = 70.0, 100.0, 0.6  # units; mm per unit when printed
+    rock = "#ddd3c1"
+    chamber = [(19, 14), (18.5, 38), (11, 50), (8.5, 58), (10, 62), (11, 80), (13, 83),
+               (20, 81), (30, 79.5), (42, 80), (45, 70), (44, 62), (47, 52), (52, 45), (50, 41),
+               (43, 40), (39, 33), (42, 26), (49, 28), (52, 24), (46, 20), (44, 12), (40, 9),
+               (34, 8.5), (24, 10)]
+    outside = [(0, 100), (0, 93), (8, 86), (13, 83), (20, 81), (30, 79.5), (42, 80), (52, 83),
+               (62, 88), (70, 90), (70, 100)]
+    pts = lambda ps: " ".join(f"{x},{y}" for x, y in ps)
+    f = 4.4  # font size, units
+    items = [
+        f'<rect width="{W}" height="{H}" fill="{rock}"/>',
+        f'<polygon points="{pts(outside)}" fill="{PAPER}"/>',
+        f'<polygon points="{pts(chamber)}" fill="{PAPER}" stroke="{INK}" stroke-width="0.7" stroke-linejoin="round"/>',
+        f'<path d="M48,11 Q55,6 54,0" fill="none" stroke="{INK}" stroke-width="0.7"/>',
+        f'<path d="M13,83 Q27,77 42,80" fill="none" stroke="{INK}" stroke-width="0.6" stroke-dasharray="1.6,1.2"/>',
+        f'<path d="M8,86 Q30,82 52,83 L62,88" fill="none" stroke="{MUTED}" stroke-width="0.5"/>',
+        f'<circle cx="21.5" cy="30" r="1.6" fill="{ACCENT}"/>',
+        f'<text x="21" y="38" font-size="{f}" fill="{INK}">“Tabon Man”</text>',
+        f'<text x="21" y="43" font-size="{f * 0.85}" fill="{INK}">skull, 1962</text>',
+        f'<text x="29" y="58" font-size="{f * 0.85}" font-style="italic" fill="{MUTED}" text-anchor="middle">main chamber</text>',
+        f'<text x="27" y="74.5" font-size="{f * 0.75}" font-style="italic" fill="{MUTED}" text-anchor="middle">overhang</text>',
+        f'<text x="30" y="92" font-size="{f}" fill="{INK}" text-anchor="middle">Entrance</text>',
+        f'<text x="30" y="97" font-size="{f * 0.75}" fill="{MUTED}" text-anchor="middle">16 m wide, 8 m high</text>',
+        # scale bar: 10 m = 16 units
+        f'<g font-size="{f * 0.75}" fill="{INK}"><rect x="1.5" y="4" width="16" height="1.2" fill="{INK}"/>'
+        f'<text x="1.5" y="10">0</text><text x="17.5" y="10" text-anchor="middle">10 m</text></g>',
+        # north arrow, pointing to the lower left as on Fox's plan
+        f'<g transform="translate(61,62) rotate(225)" fill="{INK}"><path d="M0,-5 L2,2 L0,1 L-2,2 Z"/></g>',
+        f'<text x="56" y="70.5" font-size="{f * 0.8}" fill="{INK}" text-anchor="middle">N</text>',
+    ]
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W * k:.1f}mm" height="{H * k:.1f}mm" '
+           f'viewBox="0 0 {W} {H}" font-family="{FONT}">\n' + "\n".join(items) +
+           f'\n<rect width="{W}" height="{H}" fill="none" stroke="{RULE}" stroke-width="0.8"/>\n</svg>\n')
+    (OUT / "tabon_plan.svg").write_text(svg, encoding="utf-8")
+    print("wrote book/layout/maps/tabon_plan.svg")
+
+
+def map_austronesian():
+    """The spread of the Austronesian languages, from Taiwan to Madagascar and
+    Easter Island (Pacific longitudes beyond 180° are counted eastwards)."""
+    from shapely.affinity import translate
+    # Drop the slivers of islands that straddle 180° (they would cross the map).
+    land = world_land()
+    pacific = translate(land.intersection(box(-179.95, -60, -100, 40)), xoff=360)
+    m = Map(38, -48, 256, 33)
+    shown = unary_union([land.intersection(box(30, -60, 179.95, 40)), pacific])
+    # Drop the hairline slivers left by Fiji, which straddles 180°.
+    shown = unary_union([g for g in getattr(shown, "geoms", [shown])
+                         if not (g.bounds[2] - g.bounds[0] > 20 and g.area < 1)])
+    shown = shown.buffer(-0.02).buffer(0.02)  # and zero-width corridors
+    m.shape(shown, LAND, stroke=MUTED, width=0.15)
+    w = 0.9
+    routes = [
+        [(121, 23.5), (122.5, 18), (122, 13)],
+        [(122, 13), (118, 4), (114, -3)],
+        [(114, -3), (90, -8), (65, -14), (48, -19)],
+        [(122, 13), (134, 18), (145.5, 15.5)],
+        [(122, 13), (135, 0), (150, -4)],
+        [(150, -4), (165, -12), (181, -17)],
+        [(181, -17), (195, -10), (205, 3), (203, 19.5)],
+        [(181, -17), (215, -20), (250, -27)],
+        [(181, -17), (178, -30), (174, -39)],
+    ]
+    for pts in routes:
+        curved_arrow(m, pts, ACCENT, w)
+    places = [  # label, lon, lat, anchor, dx, dy
+        ("Taiwan\n5,000 years ago", 121, 23.5, "end", -2.0, -1.0),
+        ("Philippines\n4,000", 122, 13, "end", -2.4, 0.2),
+        ("Borneo, Java\n3,500", 114, -3, "end", -1.8, 4.0),
+        ("Marianas\n3,500", 145.5, 15.5, "start", 1.8, -0.5),
+        ("Bismarck Is.\n3,300", 150, -4, "start", 1.6, -2.4),
+        ("Fiji, Tonga, Samoa\n2,900", 181, -17, "start", 2.2, 3.0),
+        ("Hawaii\n1,000–800", 203, 19.5, "start", 2.0, 0.5),
+        ("Easter Island\n800", 250, -27, "end", -2.0, 4.2),
+        ("New Zealand\n750", 174, -39, "end", -2.0, -1.2),
+        ("Madagascar\n1,500", 48, -19, "start", 2.0, 3.6),
+    ]
+    for label, lon, lat, anchor, dx, dy in places:
+        m.dot(lon, lat, r=0.75, fill=ACCENT)
+        m.text(lon, lat, label, size=2.4, anchor=anchor, dx=dx, dy=dy)
+    m.dot(121.08, 14.34, r=0.0, fill=ACCENT)
+    m.text(75, 18, "ASIA", size=3.0, color=MUTED, spacing=0.4, halo=False)
+    m.text(133, -26, "AUSTRALIA", size=2.8, color=MUTED, spacing=0.4, halo=False)
+    m.text(42, 8, "AFRICA", size=2.8, color=MUTED, spacing=0.4, halo=False, anchor="start")
+    m.text(80, -32, "Indian Ocean", size=2.8, italic=True, color=WATER_INK, halo=False)
+    m.text(220, 0, "Pacific Ocean", size=2.8, italic=True, color=WATER_INK, halo=False)
+    m.save("austronesian")
+
+
+def map_callao():
+    """Where Callao Cave is: northern Luzon, with Biñan for scale."""
+    m = Map(118.6, 13.6, 125.4, 19.2, height=52)
+    for props, geom in topo.load(DATA / "islandgroups.topo.0.001.json"):
+        m.shape(geom.buffer(0), LAND, stroke=MUTED, width=0.2)
+    m.dot(121.83, 17.71, r=1.0, fill=ACCENT)
+    m.text(121.83, 17.71, "Callao Cave\n(Peñablanca, Cagayan)", size=2.6, weight=600, anchor="start", dx=1.8, dy=-0.4)
+    m.dot(121.55, 17.45, r=0.8, fill=GOLD)
+    m.text(121.55, 17.45, "Rizal, Kalinga", size=2.3, anchor="end", dx=-1.6, dy=1.6, color=INK)
+    m.text(121.6, 16.6, "CAGAYAN VALLEY", size=2.0, color=MUTED, spacing=0.25, halo=False)
+    m.dot(120.98, 14.6, r=0.7, fill=INK)
+    m.text(120.98, 14.6, "Manila", size=2.3, anchor="end", dx=-1.5, dy=0.3)
+    m.dot(121.08, 14.34, r=0.9, fill=PAPER, stroke=ACCENT)
+    m.text(121.08, 14.34, "Biñan", size=2.5, weight=700, color=ACCENT, anchor="start", dx=1.6, dy=1.6)
+    m.text(119.4, 16.8, "LUZON", size=2.8, color=MUTED, spacing=0.4, halo=False)
+    m.scale_bar(100, x=3, y=m.height - 4)
+    m.north_arrow(x=m.width - 5, y=7)
+    m.save("callao")
+
+
 def map_prehistoric_sites(munis):
     """Prehistoric sites of the Philippines, and around Laguna de Bay."""
-    m = Map(116.2, 4.6, 128.4, 21.4, height=150)
+    m = Map(115.05, 4.6, 128.4, 21.4, height=150)
     for props, geom in topo.load(DATA / "islandgroups.topo.0.001.json"):
         m.shape(geom.buffer(0), LAND, stroke=MUTED, width=0.2)
     sites = [  # name, point, label position, anchor, note
@@ -1135,24 +1324,23 @@ def map_prehistoric_sites(munis):
           f'stroke="{ACCENT}" stroke-width="0.6"/>')
     m.text(121.65, 14.4, "Laguna de Bay\n(see detail)", size=2.4, anchor="start", italic=True, color=ACCENT)
     # Inset: the lake
-    iw = 37.0
+    iw = 47.0
     sub = Map(120.92, 14.12, 121.62, 14.66, width=iw)
     for name, info in munis.items():
         sub.shape(info["geom"], LAND, stroke=RULE, width=0.15)
     sub.shape(munis["Biñan"]["geom"], LAND_ALT, stroke=ACCENT, width=0.4)
-    lake_sites = [
-        ("Biñan", 121.08, 14.34, "end", 700),
-        ("Santa Ana (Manila)", 121.01, 14.58, "start", 400),
-        ("Angono–Binangonan petroglyphs", 121.18, 14.545, "start", 400),
-        ("Baras, Tanay, Pililla\nstone tools", 121.28, 14.51, "start", 400),
-        ("Bay (Puypuy)\nburial jars", 121.28, 14.18, "end", 400),
-        ("Pila", 121.36, 14.23, "start", 400),
-        ("Lumban\n(copper plate)", 121.46, 14.30, "end", 400),
+    lake_sites = [  # name, lon, lat, anchor, dx, dy, weight
+        ("Biñan", 121.08, 14.34, "end", -1.6, 0.8, 700),
+        ("Santa Ana (Manila)", 121.01, 14.58, "start", 1.4, -1.0, 400),
+        ("Angono–Binangonan\npetroglyphs", 121.18, 14.545, "start", 1.4, -1.6, 400),
+        ("Baras, Tanay, Pililla\nstone tools", 121.28, 14.51, "start", 1.4, 2.6, 400),
+        ("Bay (Puypuy)\nburial jars", 121.28, 14.18, "end", -1.4, -1.8, 400),
+        ("Pila", 121.36, 14.23, "start", 1.4, 2.4, 400),
+        ("Lumban\n(copper plate)", 121.46, 14.30, "middle", 0, -4.6, 400),
     ]
-    for name, lon, lat, anchor, weight in lake_sites:
+    for name, lon, lat, anchor, dx, dy, weight in lake_sites:
         sub.dot(lon, lat, r=0.7, fill=ACCENT if name != "Biñan" else PAPER, stroke=INK if name == "Biñan" else PAPER)
-        sub.text(lon, lat, name, size=2.2, anchor=anchor, dx=1.6 if anchor == "start" else -1.6,
-                 dy=-1.2 if "petroglyphs" in name else (3.2 if "Baras" in name else 0.8),
+        sub.text(lon, lat, name, size=2.2, anchor=anchor, dx=dx, dy=dy,
                  weight=weight, color=ACCENT if name == "Biñan" else INK)
     sub.text(121.22, 14.40, "Laguna\nde Bay", size=2.6, italic=True, color=WATER_INK, halo=False)
     ox, oy = 3, m.xy(0, 15.9)[1]
@@ -1455,6 +1643,49 @@ def map_highstand(bgys, munis):
     m.save("highstand")
 
 
+# The two surviving dams of the Dominican hacienda. Timbao: OpenStreetMap, checked on
+# satellite imagery; Soro-soro: located on Google Maps by the author (December 2026).
+DAMS = {"Timbao": (121.04489, 14.27799), "Soro-soro": (121.06608, 14.32761)}
+
+
+def map_dams(bgys, munis):
+    """The Timbao and Soro-soro dams, the two survivors of the hacienda's irrigation."""
+    m = Map(121.030, 14.268, 121.084, 14.336, height=118)
+    for name, info in munis.items():
+        m.shape(info["geom"], LAND, stroke=RULE, width=0.3)
+    for name, geom in bgys.items():
+        fill = LAND_ALT if name in DAMS else LAND
+        m.shape(geom, fill, stroke=RULE, width=0.25)
+    m.shape(munis["Biñan"]["geom"], "none", stroke=MUTED, width=0.45)
+    data = json.load(open(DATA / "osm_rivers_dams.geojson"))
+    for f in data["features"]:
+        if f["properties"]["waterway"] == "river":
+            m.line(f["geometry"]["coordinates"], color=WATER_INK, width=0.75)
+    for coords in osm_lines("SLEX"):
+        m.line(coords, color=PAPER, width=1.6)
+        m.line(coords, color=MUTED, width=0.9)
+    m.text(121.0745, 14.3005, "SLEX", size=2.3, color=MUTED, weight=600)
+    for name, (lon, lat) in DAMS.items():
+        m.circle(lon, lat, 1.5, fill=ACCENT, stroke=PAPER, width=0.5)
+    m.text(*DAMS["Timbao"], "Timbao dam", size=3.0, weight=700, color=ACCENT, anchor="start", dx=2.4, dy=-0.6)
+    m.text(*DAMS["Timbao"], "the old Presa de Calaboso,\nstill irrigating", size=2.4, italic=True,
+           color=MUTED, anchor="start", dx=2.4, dy=2.4)
+    m.text(*DAMS["Soro-soro"], "Soro-soro dam", size=3.0, weight=700, color=ACCENT, anchor="start", dx=2.4, dy=-0.6)
+    m.text(*DAMS["Soro-soro"], "long out of use", size=2.4, italic=True, color=MUTED,
+           anchor="start", dx=2.4, dy=2.4)
+    m.text(*centre(bgys["Timbao"]), "TIMBAO", size=2.5, color=MUTED, spacing=0.25)
+    m.text(121.0605, 14.3300, "SORO-SORO", size=2.5, color=MUTED, spacing=0.25)
+    m.text(121.0585, 14.3065, "Carmona River", size=2.5, italic=True, color=WATER_INK)
+    m.text(121.0590, 14.3238, "Soro-Soro River", size=2.5, italic=True, color=WATER_INK)
+    m.text(121.0375, 14.2955, "CARMONA\n(Cavite)", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0785, 14.2735, "SANTA ROSA", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0420, 14.3320, "SAN PEDRO", size=2.6, color=MUTED, spacing=0.2)
+    m.text(121.0745, 14.3135, "BIÑAN", size=2.8, weight=600, color=INK, spacing=0.2)
+    m.scale_bar(1)
+    m.north_arrow(x=6, y=30)
+    m.save("dams")
+
+
 if __name__ == "__main__":
     munis = municipalities()
     bgys = barangays()
@@ -1470,9 +1701,14 @@ if __name__ == "__main__":
     chart_plates_time()
     map_sundaland()
     chart_population()
+    chart_us_flows()
     map_transport(munis, bgys)
     map_economy(bgys, munis)
     map_land(bgys, munis)
     map_migrations()
+    map_callao()
+    map_austronesian()
+    plan_tabon()
     map_prehistoric_sites(munis)
     map_polities(munis)
+    map_dams(bgys, munis)

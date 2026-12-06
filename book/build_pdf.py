@@ -18,6 +18,84 @@ from urllib.parse import unquote, urlsplit
 
 from weasyprint import HTML
 
+
+def _patch_weasyprint_footnotes():
+    """Work around a footnote loss in WeasyPrint (seen in 70.0).
+
+    Page references make WeasyPrint lay the book out several times, and on later
+    passes it re-makes only the pages whose content changed. Footnotes carried over
+    from one page to the next are only passed on when the first page is re-made: if
+    it is reused from an earlier pass, the next page is re-made without them and they
+    are lost. This copy of make_all_pages remembers the footnotes each page carries
+    over, passes them on from reused pages too, and re-makes every page that
+    receives carried-over footnotes.
+    """
+    import weasyprint.layout as wl
+    from weasyprint.layout import page as wp
+
+    def make_all_pages(context, root_box, html, pages):
+        i = 0
+        reported_footnotes = None
+        context.rendered_notes = []
+        carried = context.__dict__.setdefault("carried_footnotes", {})
+        while True:
+            remake_state = context.page_maker[i][-1]
+            if (len(pages) == 0 or i >= len(pages) or reported_footnotes or
+                    remake_state['content_changed'] or remake_state['pages_wanted']):
+                remake_state['content_changed'] = False
+                remake_state['pages_wanted'] = False
+                remake_state['anchors'] = []
+                remake_state['content_lookups'] = []
+                page, resume_at = wp.remake_page(i, context, root_box, html)
+                reported_footnotes = list(context.reported_footnotes)
+                carried[i] = reported_footnotes
+                yield page
+            else:
+                resume_at = context.page_maker[i + 1][0]
+                reported_footnotes = None
+                context.reported_footnotes = list(carried.get(i, []))
+                yield pages[i]
+            i += 1
+            if resume_at is None and not reported_footnotes:
+                context.page_maker = context.page_maker[:i + 1]
+                context.broken_out_of_flow.clear()
+                context.reported_footnotes.clear()
+                return
+
+    wl.make_all_pages = make_all_pages
+
+    # When a line overflows, WeasyPrint may report earlier footnotes to the next page
+    # and keep the line here, but it then never lays out the footnotes called in that
+    # very line, which are lost. Carry them over to the next page instead.
+    import inspect
+    import textwrap
+    from weasyprint.layout import block as wb
+    src = textwrap.dedent(inspect.getsource(wb._linebox_layout))
+    anchor = """                if not context.overflows_page(bottom_space, new_position_y + offset_y):
+                    new_children.append(line)
+                    stop = True
+                    break
+"""
+    fix = """                if not context.overflows_page(bottom_space, new_position_y + offset_y):
+                    new_children.append(line)
+                    for descendant in line.descendants():
+                        if descendant.footnote in context.footnotes:
+                            context.layout_footnote(descendant.footnote)
+                            context.report_footnote(descendant.footnote)
+                            new_footnotes.append(descendant.footnote)
+                    stop = True
+                    break
+"""
+    if anchor in src:
+        namespace = dict(vars(wb))
+        exec(compile(src.replace(anchor, fix), wb.__file__, "exec"), namespace)
+        wb._linebox_layout = namespace["_linebox_layout"]
+    else:
+        print("warning: WeasyPrint footnote patch not applied", file=sys.stderr)
+
+
+_patch_weasyprint_footnotes()
+
 BOOK = Path(__file__).resolve().parent
 LAYOUT = BOOK / "layout"
 
@@ -28,8 +106,8 @@ DOCUMENTS = [
         "front": BOOK / "raw_files" / "introduction.md",
         "back": BOOK / "raw_files" / "appendices.md",
         "output": BOOK / "word" / "history_english.pdf",
-        "kicker": "The Book of Biñan",
-        "title": "History of Biñan City",
+        "kicker": "",
+        "title": "The Book of Biñan",
         "subtitle": "Laguna, Philippines",
         "tagline": "The history of the Philippines through one town",
         "languages": "English edition",
@@ -40,8 +118,8 @@ DOCUMENTS = [
         "front": BOOK / "raw_files" / "introduction.md",
         "back": BOOK / "raw_files" / "appendices.md",
         "output": BOOK / "word" / "history_tagalog.pdf",
-        "kicker": "Ang Aklat ng Biñan",
-        "title": "Kasaysayan ng Lungsod ng Biñan",
+        "kicker": "",
+        "title": "Ang Aklat ng Biñan",
         "subtitle": "Laguna, Pilipinas",
         "tagline": "Ang kasaysayan ng Pilipinas sa pamamagitan ng isang bayan",
         "languages": "Edisyong Tagalog",
@@ -52,7 +130,7 @@ DOCUMENTS = [
         "output": BOOK / "word" / "history_tagalog_explanation.pdf",
         "kicker": "The Book of Biñan · Companion",
         "title": "Reading the Tagalog Text",
-        "subtitle": "Vocabulary, grammar and verbs of Kasaysayan ng Lungsod ng Biñan",
+        "subtitle": "Vocabulary, grammar and verbs of Ang Aklat ng Biñan",
         "tagline": "For learners of Tagalog",
         "languages": "Tagalog → English",
     },
@@ -60,6 +138,7 @@ DOCUMENTS = [
 
 # Titles of the figures in the Tagalog edition (list of maps and documents).
 TITLES_TL = {
+    'dams': 'Ang dalawang natitirang prinsa ng asyenda',
     'location': 'Ang Biñan at ang Laguna de Bay',
     'iss-lake': 'Ang Look ng Maynila at ang Laguna de Bay mula sa kalawakan',
     'tectonics': 'Ang Pilipinas sa pagitan ng dalawang plate',
@@ -75,7 +154,19 @@ TITLES_TL = {
     'lagoon': 'Ang laguna ng tubig-alat, 6,000 taon na ang nakararaan',
     'climate': 'Ang klima ng Biñan',
     'migrations-zoom': 'Ang mga unang tao sa mga pulo ng Timog-Silangang Asya',
-    'migrations': 'Ang mga unang paglalakbay ng tao sa Timog-Silangang Asyang kapuluan',
+    'migrations': 'Ang mga paglalakbay ng mga sinaunang tao sa Timog-Silangang Asyang kapuluan',
+    'callao': 'Ang Kuweba ng Callao',
+    'gold-kinnari': 'Isang gintong kinnari mula Surigao',
+    'piloncitos': 'Mga piloncito',
+    'potet': 'Si Jean-Paul G. Potet',
+    'petroglyphs-detail': 'Mga inukit na pigura sa Angono',
+    'red-slipped': 'Mga palayok na may pulang pahid mula sa Nagsabaran',
+    'taiwan-jade': 'Isang hikaw na jade mula Taiwan',
+    'austronesian': 'Ang paglaganap ng mga wikang Austronesyo',
+    'tabon-plan': 'Plano ng Kuweba ng Tabon',
+    'early-sapiens': 'Isang sinaunang Homo sapiens',
+    'rhino-life': 'Ang rhinoceros ng Pilipinas, ayon sa isang paglalarawan',
+    'migrations-sapiens': 'Ang paglalakbay ng Homo sapiens sa Timog-Silangang Asyang kapuluan',
     'rhino': 'Ang kinatay na rhinoceros ng Kalinga',
     'luzonensis': 'Homo luzonensis',
     'ill-luzonensis': 'Homo luzonensis, isang guhit-paglalarawan',
@@ -131,6 +222,7 @@ TITLES_TL = {
     'bridge': 'Ang bagong tulay ng Biñan, mga 1951',
     'ams1956': 'Ang bayan ng Biñan sa isang mapa ng 1956',
     'population': 'Ang populasyon ng Biñan, 1903–2024',
+    'us-flows': 'Kita ng mga Amerikano at tulong ng Amerika, 1946–2025',
     'slex': 'Ang Biñan mula sa himpapawid, 2024',
     'barangays': 'Ang mga barangay ng Biñan ngayon',
     'technopark': 'Ang Laguna Technopark',
@@ -289,33 +381,51 @@ FIGURES = [
          tagalog="Kaliwa: ang taon ng habagat – ang karaniwang buwanang ulan sa Sangley Point, ang pinakamalapit na istasyon ng PAGASA; kulay asul at mas madilim ang mga bar ng mga buwan ng tag-ulan. Kanan: ang katamtamang temperatura bawat taon sa mga koordinada ng Biñan, 1981–2025, ayon sa rekonstruksiyon ng NASA, kasama ang takbo nito. Malawak na lugar ang kinukuhanan ng karaniwan ng modelo, kaya mas mababa ang mga halaga nito kaysa sa nasusukat sa baybayin ng lawa; ang takbo ang mahalaga.",
          credit="PAGASA Climatological Normals; NASA POWER (MERRA-2)."),
     dict(chapter=2, after=1, kind="Map", id="migrations", src="maps/migrations.svg",
-         title="Early human journeys to Island Southeast Asia",
-         caption="The long journeys of early humans and of our own species from Africa to "
-                 "Island Southeast Asia, with some of the oldest dated sites, and the later "
-                 "voyages of Austronesian seafarers from Taiwan. Routes are simplified.",
-         tagalog="Ang mahahabang paglalakbay ng mga sinaunang tao at ng ating sariling uri mula Aprika hanggang sa mga pulo ng Timog-Silangang Asya, kasama ang ilan sa pinakamatatandang lugar na napetsahan, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan. Pinasimple ang mga ruta.",
+         title="The journeys of early humans to Island Southeast Asia",
+         caption="Early humans (Homo erectus and others) left Africa more than 1.8 million years ago "
+                 "and reached Java, then crossed the sea to Flores, Sulawesi and Luzon. Routes are simplified.",
+         tagalog="Umalis sa Aprika ang mga sinaunang tao (Homo erectus at iba pa) mahigit 1.8 milyong taon na ang nakararaan at nakarating sa Java, saka tumawid ng dagat patungong Flores, Sulawesi at Luzon. Pinasimple ang mga ruta.",
+         css="pair"),
+    dict(chapter=2, after=1, kind="Map", id="migrations-sapiens", src="maps/migrations_sapiens.svg",
+         title="The journey of Homo sapiens to Island Southeast Asia", css="pair",
+         caption="Our own species, Homo sapiens, left Africa much later and reached the islands "
+                 "and Australia between about 65,000 and 47,000 years ago. Routes are simplified.",
+         tagalog="Mas huling umalis sa Aprika ang ating sariling uri, ang Homo sapiens, at narating nito ang mga pulo at ang Australia sa pagitan ng mga 65,000 at 47,000 taon na ang nakararaan. Pinasimple ang mga ruta.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources "
                 "cited in the text."),
     dict(chapter=2, after=1, kind="Map", id="migrations-zoom", src="maps/migrations_zoom.svg",
          title="The first people of Island Southeast Asia",
-         caption="Enlargement of the previous map: the oldest traces of humans in the islands. "
+         caption="Enlargement of the two previous maps: the oldest traces of humans in the islands, "
+                 "and the later voyages of Austronesian seafarers from Taiwan (dotted). "
                  "East of the Wallace Line, the islands were never joined to the continent: to reach "
                  "Sulawesi, Flores or Luzon, humans had to cross the sea.",
-         tagalog="Pinalaking bahagi ng naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo. Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
+         tagalog="Pinalaking bahagi ng dalawang naunang mapa: ang pinakamatatandang bakas ng tao sa mga pulo, at ang mga huling paglalayag ng mga Austronesyong manlalayag mula Taiwan (may tuldok). Sa silangan ng Wallace Line, hindi kailanman nadugtong sa kalupaan ang mga pulo: upang marating ang Sulawesi, Flores o Luzon, kinailangang tumawid ng dagat ang mga tao.",
          credit="Land: Natural Earth (public domain), via world-atlas. Dates from the sources cited in the text."),
-    dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg",
+    dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg", css="h60",
          title="The butchered rhinoceros of Kalinga",
          caption="Bones of the extinct Philippine rhinoceros found at Rizal, Kalinga, about 709,000 "
                  "years old: the cut marks left by stone tools are the oldest trace of humans in "
                  "the Philippines.",
          tagalog="Mga buto ng naglahong rhinoceros ng Pilipinas na natagpuan sa Rizal, Kalinga, mga 709,000 taon na ang tanda: ang mga gasgas na iniwan ng mga kasangkapang bato ang pinakamatandang bakas ng tao sa Pilipinas.",
          credit="Photo: Darwgon0801, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=2, after=2, kind="Photo", id="luzonensis", src="images/prehistory/homo-luzonensis.jpg",
+    dict(chapter=2, after=2, kind="Illustration", id="rhino-life", src="images/prehistory/nesorhinus-reconstruction.jpg",
+         css="h45", title="The Philippine rhinoceros, as it may have looked",
+         caption="The Philippine rhinoceros (Nesorhinus philippinensis), with a human figure for scale. "
+                 "Its ancestors crossed the sea to Luzon, probably from Taiwan, and it became smaller "
+                 "than the rhinoceroses of the mainland.",
+         tagalog="Ang rhinoceros ng Pilipinas (Nesorhinus philippinensis), katabi ng anyo ng tao bilang panukat. Tumawid ng dagat patungong Luzon ang mga ninuno nito, malamang mula sa Taiwan, at lumiit ito kaysa sa mga rhinoceros sa kalupaan ng Asya.",
+         credit="Reconstruction: Elmorgan17, CC BY-SA 4.0, via Wikimedia Commons (background removed)."),
+    dict(chapter=2, after=2, kind="Photo", id="luzonensis", src="images/prehistory/homo-luzonensis.jpg", css="h80",
          title="Homo luzonensis",
          caption="Teeth and foot bones of Homo luzonensis from Callao Cave, Cagayan: a human "
                  "species found only on Luzon.",
          tagalog="Mga ngipin at buto ng paa ng Homo luzonensis mula sa Kuweba ng Callao, Cagayan: isang uri ng tao na sa Luzon lamang natagpuan.",
          credit="Diagram: Homo schollensis, CC BY-SA 4.0, via Wikimedia Commons (after Détroit et al. 2019)."),
+    dict(chapter=2, after=2, kind="Map", id="callao", src="maps/callao.svg", css="h40",
+         title="Callao Cave",
+         caption="Callao Cave, where Homo luzonensis was found, and Rizal, Kalinga, site of the butchered rhinoceros.",
+         tagalog="Ang Kuweba ng Callao, kung saan natagpuan ang Homo luzonensis, at ang Rizal, Kalinga, kung saan natagpuan ang kinatay na rhinoceros.",
+         credit="Boundaries: PSA / OCHA via philippines-json-maps (MIT)."),
     dict(chapter=2, after=2, kind="Illustration", id="ill-luzonensis", src="images/illustrations/homo-luzonensis.jpg",
          title="Homo luzonensis, an impression",
          caption="An impression of Homo luzonensis at a cave mouth in Cagayan. Only teeth and a "
@@ -327,17 +437,46 @@ FIGURES = [
                  "Philippines were found.",
          tagalog="Ang Kuweba ng Tabon sa Palawan, kung saan natagpuan ang pinakamatatandang kilalang buto ng makabagong tao sa Pilipinas.",
          credit="Photo: Jimaggro, 2014, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=3, kind="Map", id="tabon-plan", src="maps/tabon_plan.svg", side=True, css="h48",
+         title="Plan of Tabon Cave",
+         caption="Plan of Tabon Cave. The “Tabon Man” skull lay near the back, along the left wall.",
+         tagalog="Plano ng Kuweba ng Tabon. Nasa bandang likod, sa tabi ng kaliwang dingding, ang bungo ng “Taong Tabon”.",
+         credit="After R. B. Fox, The Tabon Caves, 1970."),
+    dict(chapter=2, after=3, kind="Photo", id="early-sapiens", src="images/prehistory/early-homo-sapiens.jpg", side=True, css="h48",
+         title="An early Homo sapiens",
+         caption="An early modern human from Romania, about 40,000 years old: a museum reconstruction. "
+                 "No face of the people of Tabon survives.",
+         tagalog="Isang sinaunang makabagong tao mula Romania, mga 40,000 taon na ang tanda: rekonstruksiyon sa isang museo. Walang natirang mukha ng mga tao ng Tabon.",
+         credit="Kennis &amp; Kennis; photo D. Hitzemann / Neanderthal Museum, CC BY-SA 4.0."),
     dict(chapter=2, after=3, kind="Photo", id="ayta", src="images/prehistory/ayta-mariveles-2021.jpg",
          title="Ayta of Bataan",
          caption="Danilo Valerio, an Ayta of Biaan, Mariveles, in Bataan, with members of his community, 2021. "
                  "The Ayta of Bataan carry more Denisovan ancestry than any other people in the world.",
          tagalog="Si Danilo Valerio, isang Ayta ng Biaan, Mariveles, sa Bataan, kasama ang mga kasapi ng kaniyang pamayanan, 2021. Ang mga Ayta ng Bataan ang may pinakamaraming lahing Denisovan sa buong mundo.",
          credit="Photo: Aytangbataan, 2021, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=2, after=5, kind="Map", id="austronesian", src="maps/austronesian.svg",
+         title="The spread of the Austronesian languages",
+         caption="The spread of the Austronesian peoples and languages from Taiwan, with the approximate "
+                 "date of arrival in each region, in years before today. Routes are simplified.",
+         tagalog="Ang paglaganap ng mga Austronesyong tao at wika mula Taiwan, kasama ang tinatayang petsa ng pagdating sa bawat rehiyon, sa bilang ng taon bago ngayon. Pinasimple ang mga ruta.",
+         credit="Land: Natural Earth (public domain), via world-atlas. Dates after Bellwood and later studies."),
     dict(chapter=2, after=5, kind="Illustration", id="ill-austronesians", src="images/illustrations/austronesian-arrival.jpg",
          title="Austronesian seafarers reach Luzon",
          caption="An impression of Austronesian seafarers landing in northern Luzon about 4,000 "
                  "years ago, with their outrigger canoes, red-slipped pots, plants and animals.",
          tagalog="Guhit-paglalarawan ng mga Austronesyong manlalayag na dumaraong sa hilagang Luzon mga 4,000 taon na ang nakararaan, kasama ang kanilang mga bangkang may katig, mga palayok na may pulang pahid, mga halaman at mga hayop.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+    dict(chapter=2, after=5, kind="Photo", id="red-slipped", src="images/prehistory/red-slipped-pottery.jpg",
+         side=True, css="wide h35",
+         title="Red-slipped pottery from Nagsabaran",
+         caption="Red-slipped pottery from Nagsabaran, Cagayan, like that of eastern Taiwan.",
+         tagalog="Mga palayok na may pulang pahid mula sa Nagsabaran, Cagayan, kahawig ng sa silangang Taiwan.",
+         credit="Photo H.-C. Hung, from Hung et al. 2022, Antiquity 96, CC BY 4.0 (cropped)."),
+    dict(chapter=2, after=5, kind="Photo", id="taiwan-jade", src="images/prehistory/taiwan-jade.jpg",
+         side=True, css="h35",
+         title="A Taiwanese jade earring",
+         caption="A jade earring from Peinan, eastern Taiwan. Jade from Taiwan reached Luzon.",
+         tagalog="Isang hikaw na jade mula Peinan, silangang Taiwan. Nakarating sa Luzon ang jade mula Taiwan.",
+         credit="Photo Pbdragonwang, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=2, after=5, kind="Map", id="prehistoric-sites", src="maps/prehistoric-sites.svg",
          title="Prehistoric sites of the Philippines",
          caption="Some prehistoric sites of the Philippines, and, in detail, the places around "
@@ -345,12 +484,17 @@ FIGURES = [
                  "Biñan itself.",
          tagalog="Ilang sinaunang pook sa Pilipinas, at, sa detalye, ang mga lugar sa paligid ng Laguna de Bay kung saan natagpuan ang mga sinaunang bakas. Wala pang natatagpuan sa Biñan mismo.",
          credit="Boundaries: PSA / OCHA via philippines-json-maps (MIT)."),
-    dict(chapter=2, after=6, kind="Photo", id="petroglyphs", src="images/prehistory/angono-petroglyphs.jpg",
+    dict(chapter=2, after=6, kind="Photo", id="petroglyphs", src="images/prehistory/angono-petroglyphs.jpg", css="h60",
          title="The Angono–Binangonan Petroglyphs",
          caption="Figures carved into a wall of volcanic tuff at Binangonan, Rizal, on the "
                  "northern shore of the lake: among the oldest known artworks of the Philippines.",
          tagalog="Mga pigurang inukit sa isang pader ng bulkanikong tuff sa Binangonan, Rizal, sa hilagang baybayin ng lawa: kabilang sa pinakamatatandang kilalang likhang-sining ng Pilipinas.",
          credit="Photo: Raffy-ish, CC BY-SA 3.0, via Wikimedia Commons."),
+    dict(chapter=2, after=6, kind="Photo", id="petroglyphs-detail", src="images/prehistory/angono-carving-1.jpg",
+         css="h55", title="Carved figures at Angono",
+         caption="A closer view of some of the figures: round or triangular heads, raised arms and bent legs.",
+         tagalog="Mas malapit na tanaw sa ilan sa mga pigura: bilog o tatsulok na ulo, nakataas na bisig at baluktot na binti.",
+         credit="Photo: Raffy-ish, CC BY-SA 3.0, via Wikimedia Commons (contrast enhanced)."),
     dict(chapter=2, after=6, kind="Photo", id="manunggul", src="images/prehistory/manunggul-jar.jpg",
          title="The Manunggul Jar",
          caption="The Manunggul Jar (Palawan, about 890–710 BCE): on its lid, two figures in a "
@@ -403,6 +547,11 @@ FIGURES = [
          caption="An impression of a feast for the anito, the ancestor spirits, led by a catalonan, "
                  "after the descriptions of 1572 and 1589. Clothing is simplified.",
          tagalog="Guhit-paglalarawan ng isang pagdiriwang para sa mga anito, ang mga espiritu ng mga ninuno, na pinamumunuan ng isang katalonan, batay sa mga paglalarawan ng 1572 at 1589. Pinasimple ang mga kasuotan.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+    dict(chapter=3, after=6, kind="Photo", id="potet", src="images/culture/jp-potet.jpg", css="h30",
+         rights="pending", title="Jean-Paul G. Potet",
+         caption="Jean-Paul G. Potet, French scholar of Tagalog.",
+         tagalog="Si Jean-Paul G. Potet, iskolar na Pranses ng Tagalog.",
+         credit="Photo courtesy of J.-P. G. Potet."),
     dict(chapter=3, after=6, kind="Photo", id="doctrina", src="images/archives/doctrina-christiana-1593.jpg",
          title="Baybayin in the Doctrina Christiana, 1593",
          caption="A page of the Doctrina Christiana printed in Manila in 1593, the first book of the "
@@ -415,7 +564,19 @@ FIGURES = [
          caption="An impression of Juan de Salcedo’s galley reaching a lakeshore village in the "
                  "second half of 1571.",
          tagalog="Guhit-paglalarawan ng galera ni Juan de Salcedo na dumarating sa isang nayon sa baybayin ng lawa sa ikalawang hati ng 1571.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=4, kind="Map", id="territory", src="maps/territory.svg",
+    dict(chapter=3, after=8, kind="Photo", id="gold-kinnari", src="images/precolonial-gold-1.jpg",
+         side=True, css="h55",
+         title="A gold kinnari from Surigao",
+         caption="A kinnari, half bird and half woman, in gold: Surigao, 10th–13th century. Ayala Museum.",
+         tagalog="Isang kinnari, kalahating ibon at kalahating babae, na ginto: Surigao, ika-10 hanggang ika-13 siglo. Ayala Museum.",
+         credit="Photo: Charrie Anne Nacor, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=3, after=8, kind="Photo", id="piloncitos", src="images/precolonial-gold-2.jpg",
+         side=True, css="wide h55",
+         title="Piloncitos",
+         caption="Piloncitos, tiny gold pieces marked with the sign ma. National Museum, Manila.",
+         tagalog="Mga piloncito, maliliit na pirasong ginto na may tatak na ma. Pambansang Museo, Maynila.",
+         credit="Photo: Filipinayzd, CC BY-SA 4.0, via Wikimedia Commons."),
+    dict(chapter=4, after=5, kind="Map", id="territory", src="maps/territory.svg",
          title="The territory of Biñan, 1688–1907",
          caption="How Biñan’s territory took shape: separated from Tabuco in 1688, it lost "
                  "its barrio of Santa Rosa in 1791–92. Under American rule, San Pedro "
@@ -431,7 +592,7 @@ FIGURES = [
          credit="Pedro Murillo Velarde, Carta hydrographica y chorographica de las Yslas "
                 "Filipinas (Manila, 1734). Library of Congress, Geography and Map Division. "
                 "Public domain."),
-    dict(chapter=4, after=2, kind="Map", id="manuscript", src="images/archives/manuscript-laguna-18th-c.jpg",
+    dict(chapter=4, after=3, kind="Map", id="manuscript", src="images/archives/manuscript-laguna-18th-c.jpg",
          title="“Biñang” on an 18th-century Spanish map",
          caption="Detail of an 18th-century Spanish manuscript map of the surroundings of "
                  "Laguna de Bay: the town of “Biñang” with its church (small square), the river "
@@ -440,25 +601,25 @@ FIGURES = [
          tagalog="Detalye ng isang manuskritong mapang Espanyol ng ika-18 siglo ng paligid ng Laguna de Bay: ang bayan ng “Biñang” at ang simbahan nito (maliit na parisukat), ang bukana ng ilog (“Bª de Biñang”), ang Malabag (Malaban ngayon), Sinalsan, Landayan, San Pedro Tunasan at Santa Rosa.",
          credit="Fuente: Archivo Cartográfico de Estudios Geográficos del Centro Geográfico "
                 "del Ejército / Biblioteca Virtual de Defensa. CC BY 4.0."),
-    dict(chapter=4, after=8, kind="Map", id="map1897", src="images/archives/cavite-region-map-1897.jpg",
+    dict(chapter=4, after=11, kind="Map", id="map1897", src="images/archives/cavite-region-map-1897.jpg",
          title="“Biñang” on a Spanish military map, 1897",
          caption="“Biñang” and its barrios on the Spanish military map of the province of Cavite "
                  "and the neighbouring region, drawn in 1897 during the Philippine Revolution.",
          tagalog="Ang “Biñang” at ang mga baryo nito sa mapang militar ng Espanya ng lalawigan ng Cavite at ng karatig na rehiyon, na iginuhit noong 1897, sa panahon ng Rebolusyong Pilipino.",
          credit="Provincia de Cavite y región limítrofe, 1897. Fuente: Archivo Histórico de la "
                 "Armada Juan Sebastián de Elcano / Biblioteca Virtual de Defensa. CC BY 4.0."),
-    dict(chapter=4, after=6, kind="Photo", id="alberto", src="images/alberto-mansion.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="alberto", src="images/alberto-mansion.jpg",
          title="The Alberto house",
          caption="The Alberto house on the plaza of Biñan, about two hundred years old: the home of the family of José Rizal’s mother, Teodora Alonso, where she grew up. Its later fate is told in chapter VII.",
          tagalog="Ang bahay ng mga Alberto sa plaza ng Biñan, na mga dalawandaang taon na: ang tahanan ng pamilya ng ina ni José Rizal, si Teodora Alonso, kung saan siya lumaki. Isinasalaysay sa kabanata VII ang sinapit nito pagkatapos.",
          credit="Photo: Bengoeswhere, CC BY-SA 3.0, via Wikimedia Commons."),
-    dict(chapter=4, after=7, kind="Photo", id="school", src="images/archives/justiniano-school-site-pre1918.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="school", src="images/archives/justiniano-school-site-pre1918.jpg",
          title="Where Rizal went to school in Biñan",
          caption="“Where Rizal went to school in Biñan: site of Master Justiniano’s house, which burned down many years ago.” The young José Rizal studied here in 1870; the site is now the School of Dr. José Rizal museum.",
          tagalog="“Kung saan nag-aral si Rizal sa Biñan: ang kinatayuan ng bahay ni Maestro Justiniano, na nasunog maraming taon na ang nakalipas.” Dito nag-aral ang batang si José Rizal noong 1870; museo na ngayon ang lugar, ang School of Dr. José Rizal.",
          credit="Austin Craig, Rizal’s Own Story of His Life (Manila, 1918). Internet Archive. "
                 "Public domain."),
-    dict(chapter=4, after=6, kind="Photo", id="tablet", small=True,
+    dict(chapter=4, after=9, kind="Photo", id="tablet", small=True,
          src="images/archives/jose-alberto-tablet-pre1913.jpg",
          title="Memorial tablet of José Alberto",
          caption="Memorial tablet of José Alberto, Rizal’s uncle and owner of the Alberto house, "
@@ -466,57 +627,62 @@ FIGURES = [
          tagalog="Ang lapida ni José Alberto, tiyo ni Rizal at may-ari ng bahay ng mga Alberto, na namatay noong Oktubre 29, 1875, sa simbahan ng Biñan.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (Manila, 1913). "
                 "Internet Archive. Public domain."),
-    dict(chapter=4, after=2, kind="Photo", id="lamco", small=True, src="images/spanish/lamco-baptism.jpg",
+    dict(chapter=4, after=3, kind="Photo", id="lamco", small=True, src="images/spanish/lamco-baptism.jpg",
          title="The baptism record of Domingo Lam-co",
          caption="The record of the baptism of Domingo Lam-co, a Chinese convert who settled on the "
                  "Dominican estate of Biñan and became an ancestor of José Rizal.",
          tagalog="Ang talaan ng binyag ni Domingo Lam-co, isang Tsinong nagbalik-loob na nanirahan sa asyenda ng mga Dominiko sa Biñan at naging ninuno ni José Rizal.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (1913). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=5, kind="Illustration", id="ill-hacienda", src="images/illustrations/dominican-hacienda.jpg",
+    dict(chapter=4, after=6, kind="Illustration", id="ill-hacienda", src="images/illustrations/dominican-hacienda.jpg",
          title="The Dominican hacienda",
          caption="An impression of the Dominican estate of Biñan: irrigated rice fields fed by a stone "
-                 "dam, sugar cane and a carabao-driven press in the gardens, tenants and their "
+                 "dam, a little sugar cane in the gardens with a carabao-driven cane mill (trapiche), tenants and their "
                  "sharecroppers.",
-         tagalog="Guhit-paglalarawan ng asyenda ng mga Dominiko sa Biñan: mga palayang pinatutubigan mula sa isang prinsang bato, tubuhan at isang gilingang pinaiikot ng kalabaw sa mga taniman, at ang mga inkilino at kanilang mga kasama.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=5, kind="Photo", id="timbao", src="images/spanish/timbao-dam.jpg",
+         tagalog="Guhit-paglalarawan ng asyenda ng mga Dominiko sa Biñan: mga palayang pinatutubigan mula sa isang prinsang bato, kaunting tubuhan sa mga taniman at isang trapiche, gilingan ng tubong pinaiikot ng kalabaw, at ang mga inkilino at kanilang mga kasama.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
+    dict(chapter=4, after=8, kind="Map", id="dams", src="maps/dams.svg", css="h120",
+         title="The two surviving dams of the hacienda",
+         caption="The two surviving dams of the hacienda: Timbao, the old Presa de Calaboso, still in use, and Soro-soro downstream, long out of use. Shaded: the barangays of Timbao and Soro-soro.",
+         tagalog="Ang dalawang natitirang prinsa ng asyenda: ang Timbao, ang dating Presa de Calaboso, na ginagamit pa rin, at ang Soro-soro sa ibaba nito, na matagal nang hindi ginagamit. May lilim: ang mga barangay ng Timbao at Soro-soro.",
+         credit="Rivers and SLEX: © OpenStreetMap contributors (ODbL); boundaries: PSA / OCHA via philippines-json-maps (MIT); Soro-soro dam located by the author."),
+    dict(chapter=4, after=8, kind="Photo", id="timbao", src="images/spanish/timbao-dam.jpg",
          title="The Timbao dam",
          caption="The Timbao dam, one of the two surviving dams of the old hacienda’s irrigation "
                  "system, declared local heritage in 2023.",
          tagalog="Ang prinsa ng Timbao, isa sa dalawang natitirang prinsa ng sistema ng patubig ng lumang asyenda, na idineklarang lokal na pamana noong 2023.",
          credit="Photo: Totoyba2, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=4, after=6, kind="Illustration", id="ill-plaza", src="images/illustrations/binan-plaza-1870.jpg",
+    dict(chapter=4, after=9, kind="Illustration", id="ill-plaza", side=True, css="h48", src="images/illustrations/binan-plaza-1870.jpg",
          title="A town plaza around 1870",
          caption="An impression of a Laguna town plaza around 1870, with its stone church, "
                  "bahay-na-bato houses and market. The church is not a portrait of Biñan’s.",
          tagalog="Guhit-paglalarawan ng plaza ng isang bayan sa Laguna noong mga 1870, kasama ang simbahang bato, mga bahay-na-bato at palengke. Hindi larawan ng simbahan ng Biñan ang simbahang ito.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=6, kind="Photo", id="church2010", src="images/spanish/san-isidro-church-2010.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="church2010", side=True, css="h48", src="images/spanish/san-isidro-church-2010.jpg",
          title="The church of San Isidro Labrador",
          caption="The church of San Isidro Labrador, heart of the town since Spanish times (photographed in 2010). The present building was completed in 1970, after a fire in 1968.",
          tagalog="Ang simbahan ni San Isidro Labrador, puso ng bayan mula pa noong panahon ng Espanyol (kuha noong 2010). Natapos ang kasalukuyang gusali noong 1970, matapos ang isang sunog noong 1968.",
          credit="Photo: Monbrye, public domain, via Wikimedia Commons."),
-    dict(chapter=4, after=6, kind="Illustration", id="ill-cascos", src="images/illustrations/cascos-on-the-lake.jpg",
+    dict(chapter=4, after=9, kind="Illustration", id="ill-cascos", side=True, css="wide h48", src="images/illustrations/cascos-on-the-lake.jpg",
          title="Cascos on the lake",
          caption="An impression of cascos, the roofed cargo barges that carried rice, sugar and cloth "
                  "from the lake towns to Manila.",
          tagalog="Guhit-paglalarawan ng mga kasko, ang mga bangkang pangkargang may bubong na nagdadala ng palay, asukal at tela mula sa mga bayan sa baybayin ng lawa patungong Maynila.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=4, after=6, kind="Photo", id="gallera", small=True, src="images/spanish/bowring-gallera.jpg",
+    dict(chapter=4, after=9, kind="Photo", id="gallera", side=True, css="h48", src="images/spanish/bowring-gallera.jpg",
          title="A cockpit, 1859",
          caption="A gallera, or cockpit, as drawn for Sir John Bowring’s account of his journey to "
                  "La Laguna in 1858–59.",
          tagalog="Isang gallera, o sabungan, ayon sa guhit para sa salaysay ni Sir John Bowring tungkol sa kanyang paglalakbay sa La Laguna noong 1858–59.",
          credit="John Bowring, A Visit to the Philippine Islands (1859). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=7, kind="Photo", id="rizal-sketch", small=True, src="images/spanish/rizal-sketch-map.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="rizal-sketch", css="h150", src="images/spanish/rizal-sketch-map.jpg",
          title="Rizal’s sketch of the lake region",
          caption="A sketch map of the Laguna de Bay region drawn by José Rizal.",
          tagalog="Isang mapa ng rehiyon ng Laguna de Bay na iginuhit ni José Rizal.",
          credit="Austin Craig, Lineage, Life and Labors of José Rizal (1913). Project Gutenberg. Public domain."),
-    dict(chapter=4, after=7, kind="Photo", id="marker1948", src="images/spanish/rizal-marker-1948.jpg",
+    dict(chapter=4, after=10, kind="Photo", id="marker1948", src="images/spanish/rizal-marker-1948.jpg",
          title="The 1948 marker “Rizal in Biñan”",
          caption="The historical marker placed in 1948 at the site of Rizal’s school. It gives the "
                  "year 1871; Rizal’s own memoirs point to 1870.",
          tagalog="Ang makasaysayang panandang inilagay noong 1948 sa kinatayuan ng paaralan ni Rizal. Taong 1871 ang nakasulat dito; ayon sa sariling mga alaala ni Rizal, 1870 ito.",
          credit="Photo: Andre Ryan B. Maceda (perspective correction: Eugene Alvin Villar), CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=4, after=8, kind="Photo", id="bautista", small=True, src="images/spanish/ambrosio-rianzares-bautista.jpg",
+    dict(chapter=4, after=11, kind="Photo", id="bautista", small=True, src="images/spanish/ambrosio-rianzares-bautista.jpg",
          title="Ambrosio Rianzares Bautista",
          caption="Ambrosio Rianzares Bautista (1830–1903), born in Biñan, author of the Act of the "
                  "Proclamation of Philippine Independence of 12 June 1898.",
@@ -550,12 +716,12 @@ FIGURES = [
                  "cable from Taguig to Biñan.",
          tagalog="Ang Amerikanong barkong pandigma na Laguna de Bay, 1899. Tumulong ang mga barkong pandigma sa lawa sa pagsalakay sa mga bayan sa baybayin, at noong Enero 1900, naglatag ang Napindan ng kable ng telegrapo mula Taguig hanggang Biñan.",
          credit="Unknown photographer, 1899. Public domain, via Wikimedia Commons."),
-    dict(chapter=5, after=7, kind="Illustration", id="ill-classroom", src="images/illustrations/thomasite-classroom.jpg",
+    dict(chapter=5, after=7, kind="Illustration", id="ill-classroom", css="h65", src="images/illustrations/thomasite-classroom.jpg",
          title="A public school, around 1905",
          caption="An impression of a public school classroom in a Laguna town around 1905, with an "
                  "American teacher and a Filipino assistant.",
          tagalog="Guhit-paglalarawan ng isang silid-aralan ng pampublikong paaralan sa isang bayan sa Laguna noong mga 1905, kasama ang isang gurong Amerikano at isang katulong na Pilipino.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
-    dict(chapter=5, after=7, kind="Illustration", id="ill-station", src="images/illustrations/binan-station-1908.jpg",
+    dict(chapter=5, after=7, kind="Illustration", id="ill-station", css="h65", src="images/illustrations/binan-station-1908.jpg",
          title="The train reaches Biñan, 1908",
          caption="An impression of the arrival of the Manila Railroad at Biñan, opened on 2 September "
                  "1908, with puto vendors on the platform.",
@@ -568,14 +734,14 @@ FIGURES = [
          tagalog="Ang “Biñang” sa Atlas de Filipinas ng Obserbatoryo ng Maynila (Mapa Blg. 9, edisyon ng U.S. Coast and Geodetic Survey, 1900), sa daan mula Maynila hanggang Calamba, gaya ng nadatnan ng mga Amerikano.",
          credit="Observatorio de Manila / U.S. Coast and Geodetic Survey, Atlas of the "
                 "Philippine Islands (Washington, 1900), Map No. 9. Internet Archive. Public domain."),
-    dict(chapter=5, after=7, kind="Photo", id="monument", src="images/archives/rizal-monument-plaza-pre1918.jpg",
+    dict(chapter=5, after=7, kind="Photo", id="monument", css="h55", src="images/archives/rizal-monument-plaza-pre1918.jpg",
          title="The Rizal monument on the plaza, 1918",
          caption="The Rizal monument on the town plaza, newly built, with the Alberto house – the "
                  "home of Rizal’s mother’s family – behind it.",
          tagalog="Ang bantayog ni Rizal sa plaza ng bayan, bagong tayo, at sa likod nito ang bahay ng mga Alberto – ang tahanan ng pamilya ng ina ni Rizal.",
          credit="Austin Craig, Rizal’s Own Story of His Life (Manila, 1918). Internet Archive. "
                 "Public domain."),
-    dict(chapter=5, after=7, kind="Photo", id="cinema", src="images/archives/alberto-house-cinematograph-pre1918.jpg",
+    dict(chapter=5, after=7, kind="Photo", id="cinema", css="h55", src="images/archives/alberto-house-cinematograph-pre1918.jpg",
          title="The Alberto house as a cinema, 1910s",
          caption="“Rizal’s uncle’s home in Biñan”: in the 1910s the ground floor of the Alberto "
                  "house served as the town’s cinematograph – a sign of the new American-era "
@@ -641,6 +807,13 @@ FIGURES = [
                  "on 4 April 1945. Biñan, behind the front since February, was spared such destruction.",
          tagalog="Ang mga guho ng Mabitac, sa silangang baybayin ng Laguna de Bay, kuha ng hukbong Amerikano noong Abril 4, 1945. Nakaligtas sa ganitong pagkawasak ang Biñan, na nasa likod na ng labanan mula noong Pebrero.",
          credit="U.S. Army Signal Corps, 1945. Public domain, via Wikimedia Commons."),
+    dict(chapter=6, after=12, kind="Chart", id="us-flows", src="maps/us-flows.svg",
+         title="American earnings and American aid, 1946–2025",
+         caption="What American companies earned each year on their direct investment in the "
+                 "Philippines (1950–2025), and what the American government gave or lent the "
+                 "Philippines in economic and military aid (1946–2020), in 2025 dollars. Since the "
+                 "1990s, the earnings of American firms have generally exceeded the aid.",
+         tagalog="Ang kinita taun-taon ng mga kompanyang Amerikano sa kanilang tuwirang puhunan sa Pilipinas (1950–2025), at ang ibinigay o ipinautang ng pamahalaang Amerikano sa Pilipinas bilang tulong pang-ekonomiya at pangmilitar (1946–2020), sa halaga ng dolyar noong 2025. Mula dekada 1990, karaniwang mas malaki ang kinita ng mga kompanyang Amerikano kaysa sa tulong."),
     dict(chapter=7, after=1, kind="Photo", id="bridge", src="images/archives/binan-bridge-1951.jpg",
          title="The new Biñan bridge, c. 1951",
          caption="“Biñan Bridge completed”, about 1951: one of the bridges of the national "
@@ -711,14 +884,14 @@ FIGURES = [
          caption="A fruit stall at the Biñan market: bananas, citrus and local produce.",
          tagalog="Isang tindahan ng prutas sa pamilihan ng Biñan: saging, dalandan at mga lokal na produkto.",
          credit="Photo: Ramon F. Velasquez, 2013, CC BY-SA 3.0, via Wikimedia Commons."),
-    dict(chapter=8, after=2, kind="Photo", id="bandstand", src="images/today/los-maduros-bandstand-2023.jpg",
+    dict(chapter=8, after=2, kind="Photo", id="bandstand", side=True, css="h48", src="images/today/los-maduros-bandstand-2023.jpg",
          title="The Los Maduros bandstand, 2023",
-         caption="The Los Maduros bandstand on Plaza Rizal, given by a local gentlemen’s club in the 1950s or 1960s; its shape recalls a wooden clog or a slipper, in memory of the town’s shoemakers.",
-         tagalog="Ang kiyosko ng Los Maduros sa Plaza Rizal, handog ng isang samahan ng mga ginoo noong dekada 1950 o 1960; ipinaaalala ng hugis nito ang bakya o tsinelas, bilang pag-alala sa mga sapatero ng bayan.",
+         caption="The Los Maduros bandstand on Plaza Rizal in February 2023, before its shell was removed.",
+         tagalog="Ang kiyosko ng Los Maduros sa Plaza Rizal noong Pebrero 2023, bago tinanggal ang bubong nito.",
          credit="Photo: Ralff Nestor Nacor, 2023, CC BY-SA 4.0, via Wikimedia Commons."),
-    dict(chapter=8, after=2, kind="Photo", id="bakya", small=True, src="images/today/bakya.png",
+    dict(chapter=8, after=2, kind="Photo", id="bakya", side=True, css="h48", src="images/today/bakya.png",
          title="Bakya, wooden clogs",
-         caption="Bakya, wooden clogs like those once made in Casile and San Jose (photographed elsewhere in the Philippines).",
+         caption="Bakya, wooden clogs like those once made in Casile and San Jose (photographed elsewhere).",
          tagalog="Mga bakya, tulad ng mga dating ginagawa sa Casile at San Jose (kuha sa ibang lugar sa Pilipinas).",
          credit="Photo: Joan Villarante-Kavianifar, 2007, CC BY-SA 2.0, via Wikimedia Commons."),
     dict(chapter=8, after=3, kind="Photo", id="puto", rights="pending", src="images/culture/puto-binan.jpg",
@@ -947,7 +1120,8 @@ def links_to_footnotes(text):
     text = INLINE_LINK.sub(lambda m: m.group(1), text)
     text = NOTE.sub(lambda m: '<span class="fn">' + inline_markdown(m.group(1).strip(), escape=False)
                     + '</span>', text)
-    return PAGE_REF.sub(lambda m: f'<a class="pageref" href="#fig-{m.group(1)}"></a>', text)
+    # "ref-..." names an anchor placed in the text; anything else is a figure.
+    return PAGE_REF.sub(lambda m: f'<a class="pageref" href="#{"" if m.group(1).startswith("ref-") else "fig-"}{m.group(1)}"></a>', text)
 
 
 def sort_key(text):
@@ -1052,7 +1226,7 @@ def place_figures(chapter, paragraph, out):
     for fig in here:
         FIGURE_NUMBERS[fig["kind"]] = FIGURE_NUMBERS.get(fig["kind"], 0) + 1
         html_fig = figure_html(fig, FIGURE_NUMBERS[fig["kind"]])
-        if fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig):
+        if fig.get("side") or (fig["kind"] == "Photo" and not fig.get("small") and is_portrait(fig)):
             row.append(html_fig)
             if len(row) == 2:
                 out.append(f'<div class="fig-row">{"".join(row)}</div>')
@@ -1137,7 +1311,8 @@ def citations(text):
 # Boxes: (English marker, Tagalog marker, CSS class, English title, Tagalog title).
 # In the source, the English box is followed by its Tagalog twin. "{after=N}"
 # just after the marker places the box after the N-th paragraph of the chapter
-# (otherwise it stays where it is, at the end of the chapter).
+# (otherwise it stays where it is, at the end of the chapter); "{after=N!}"
+# puts it before that paragraph's figures instead of after them.
 BOXES = [
     ("**Did You Know?**", "**Alam Mo Ba?**", "didyouknow", "Did you know?", "Alam mo ba?"),
     ("**Open Question**", "**Bukas na Tanong**", "openquestion", "Open question", "Bukas na tanong"),
@@ -1145,7 +1320,7 @@ BOXES = [
      "Proyekto ng komunidad"),
     ("**Go and See**", "**Puntahan**", "goandsee", "Go and see", "Puntahan"),
 ]
-AFTER = re.compile(r"^\{after=(\d+)\}\s*")
+AFTER = re.compile(r"^\{after=(\d+)(!?)\}\s*")
 
 
 def box_kind(block):
@@ -1194,7 +1369,8 @@ def prepare_text(markdown, kind="chapter"):
         english = AFTER.sub("", english)
         tagalog = AFTER.sub("", tagalog)
         if place:
-            deferred.setdefault((heading, int(place.group(1))), []).append((box, english, tagalog))
+            deferred.setdefault((heading, int(place.group(1))), []).append(
+                (box, english, tagalog, bool(place.group(2))))
             skip.add(i)
         else:
             blocks[i] = (box, english, tagalog)
@@ -1262,10 +1438,15 @@ def prepare_text(markdown, kind="chapter"):
             continue
         out.append(links_to_footnotes(block))
         paragraphs += 1
+        here = deferred.get((heading, paragraphs), [])
+        for box, english, tagalog, first in here:
+            if first:
+                out.append(box_html(box, english, tagalog))
         if kind == "chapter":
             place_figures(chapter, paragraphs, out)
-        for box, english, tagalog in deferred.get((heading, paragraphs), []):
-            out.append(box_html(box, english, tagalog))
+        for box, english, tagalog, first in here:
+            if not first:
+                out.append(box_html(box, english, tagalog))
     return "\n\n".join(out)
 
 
@@ -1431,7 +1612,7 @@ def cover(doc):
     return f"""
 <section class="cover">
   <div class="cover-frame">
-    <p class="cover-kicker">{doc['kicker']}</p>
+    {f'<p class="cover-kicker">{doc["kicker"]}</p>' if doc['kicker'] else ''}
     <div class="cover-rule"></div>
     <h1 class="cover-title">{doc['title']}</h1>
     <p class="cover-subtitle">{doc['subtitle']}</p>
@@ -1494,10 +1675,10 @@ def back_cover(doc):
 
 def colophon(doc):
     """The short notice on the back of the title page."""
-    other = T("A Tagalog edition, <em>Kasaysayan ng Lungsod ng Biñan</em>, has the same text "
+    other = T("A Tagalog edition, <em>Ang Aklat ng Biñan</em>, has the same text "
               "and the same numbered sections, and a companion, <em>Reading the Tagalog Text</em>, "
               "explains its vocabulary and grammar.",
-              "May edisyong Ingles, ang <em>History of Biñan City</em>, na pareho ang teksto at ang "
+              "May edisyong Ingles, ang <em>The Book of Biñan</em>, na pareho ang teksto at ang "
               "mga bahaging may bilang, at isang kasamang aklat, ang <em>Reading the Tagalog "
               "Text</em>, na nagpapaliwanag sa talasalitaan at balarila nito.")
     return f"""
@@ -1508,15 +1689,14 @@ def colophon(doc):
   <p>{T("Draft edition, November 2026.", "Borador na edisyon, Nobyembre 2026.")}</p>
   <p>{other}</p>
   <p class="colophon-head">{T("An open book", "Isang bukas na aklat")}</p>
-  <p>{T("Part of <em>The Book of Biñan</em>, an open project: the text, its sources and every "
-        "correction are public at github.com/smichea/binan. Corrections and memories from the "
+  <p>{T("This book is an open project: the text, its sources and every "
+        "correction are public at https://github.com/smichea/binan. Corrections and memories from the "
         "people of Biñan are welcome.",
-        "Bahagi ng <em>Ang Aklat ng Biñan</em>, isang bukas na proyekto: nasa "
-        "github.com/smichea/binan ang teksto, ang mga sanggunian at ang bawat pagwawasto. Malugod "
+        "Isang bukas na proyekto ang aklat na ito: nasa "
+        "https://github.com/smichea/binan ang teksto, ang mga sanggunian at ang bawat pagwawasto. Malugod "
         "na tinatanggap ang mga pagwawasto at alaala ng mga taga-Biñan.")}</p>
-  <p>{T("The electronic edition of this book is free. The printed edition is sold at cost.",
-        "Libre ang elektronikong edisyon ng aklat na ito. Ang nakalimbag na edisyon ay "
-        "ipinagbibili sa halaga lamang ng pagpapalimbag.")}</p>
+  <p>{T("The electronic edition of this book is free.",
+        "Libre ang elektronikong edisyon ng aklat na ito.")}</p>
   <p>{T("Sources, picture credits, the list of maps and documents and the index are at the end "
         "of the book.",
         "Nasa dulo ng aklat ang mga sanggunian, ang mga kredito ng mga larawan, ang talaan ng "
@@ -1536,7 +1716,7 @@ def credits_section(doc):
      approximate); Natural Earth land (public domain, via world-atlas, ISC licence);
      plate boundaries of P. Bird (2003), PB2002 (ODC-By); the GEM Global Active Faults
      Database (Styron &amp; Pagani 2020, CC BY-SA 4.0); NASA POWER and PAGASA climate data;
-     the Philippine censuses (NSO and PSA); and, for roads, railway and places of Part Two,
+     the Philippine censuses (NSO and PSA); the Bureau of Economic Analysis and the USAID Greenbook; and, for roads, railway and places of Part Two,
      OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0, via Nominatim and OSRM) and
      Wikidata (CC0). The maps that contain GEM fault traces are released under the same
      CC BY-SA 4.0 licence.""",
@@ -1547,7 +1727,7 @@ def credits_section(doc):
      pamamagitan ng world-atlas, lisensiyang ISC); ang mga hangganan ng plate ni P. Bird
      (2003), PB2002 (ODC-By); ang GEM Global Active Faults Database (Styron &amp; Pagani 2020,
      CC BY-SA 4.0); ang mga datos ng klima ng NASA POWER at PAGASA; ang mga senso ng Pilipinas
-     (NSO at PSA); at, para sa mga daan, riles at lugar ng Ikalawang Bahagi, ang OpenStreetMap
+     (NSO at PSA); ang Bureau of Economic Analysis at ang USAID Greenbook; at, para sa mga daan, riles at lugar ng Ikalawang Bahagi, ang OpenStreetMap
      (© mga kontributor ng OpenStreetMap, ODbL 1.0, sa pamamagitan ng Nominatim at OSRM) at
      ang Wikidata (CC0). Inilalathala sa ilalim ng parehong lisensiyang CC BY-SA 4.0 ang mga
      mapang may mga fault ng GEM.""")
@@ -1571,8 +1751,8 @@ def credits_section(doc):
   <p class="colophon-head">{T("Illustrations", "Mga guhit")}</p>
   <p>{illustrations}</p>
   <p class="colophon-head">{T("Typography", "Tipograpiya")}</p>
-  <p>{T("Set in EB Garamond and Cormorant Garamond (SIL Open Font License).",
-        "Nakaayos sa EB Garamond at Cormorant Garamond (SIL Open Font License).")}</p>
+  <p>{T("Set in Source Serif 4 and Cormorant Garamond (SIL Open Font License).",
+        "Nakaayos sa Source Serif 4 at Cormorant Garamond (SIL Open Font License).")}</p>
 </section>"""
 
 
@@ -1586,7 +1766,7 @@ def index_shell():
 
 
 EDITION_CSS = {
-    "tl": """body.history { string-set: book-title "Kasaysayan ng Lungsod ng Biñan"; }
+    "tl": """body.history { string-set: book-title "Ang Aklat ng Biñan"; }
 h1.chapter::before { content: "Kabanata " counter(chapter, upper-roman); }
 h1.appendix::before { content: "Apendise " counter(appendix, upper-alpha); }""",
 }
@@ -1596,7 +1776,7 @@ def title_page(doc):
     """The first page of the printed interior (the cover is printed apart)."""
     return f"""
 <section class="title-page">
-  <p class="tp-kicker">{doc['kicker']}</p>
+  {f'<p class="tp-kicker">{doc["kicker"]}</p>' if doc['kicker'] else ''}
   <h1 class="tp-title">{doc['title']}</h1>
   <p class="tp-subtitle">{doc['subtitle']}</p>
   <p class="tp-author">{doc.get('author', '')}</p>
@@ -1743,10 +1923,11 @@ PAPER_MM = 0.1
 BLEED_MM = 3
 
 
-def cover_spread(doc, spine):
-    """The printed cover: back cover, spine and front cover on one sheet."""
-    width = 2 * 152.4 + spine + 2 * BLEED_MM
-    height = 228.6 + 2 * BLEED_MM
+def cover_spread(doc, spine, panel_w=148.0, panel_h=210.0):
+    """The printed cover: back cover, spine and front cover on one sheet.
+    The panels are A5, unless another trim size is given (in mm)."""
+    width = 2 * panel_w + spine + 2 * BLEED_MM
+    height = panel_h + 2 * BLEED_MM
     spine_text = f"{doc['title']} · {doc.get('author', '')}"
     return f"""<!doctype html>
 <html lang="{LANG['code']}"><head><meta charset="utf-8"><title>{doc['title']} – cover</title>
@@ -1755,9 +1936,9 @@ def cover_spread(doc, spine):
 @page {{ size: {width}mm {height}mm; margin: 0; @top-left {{ content: none; }} @top-right {{ content: none; }} }}
 body {{ margin: 0; }}
 .spread {{ position: relative; width: {width}mm; height: {height}mm; background: var(--accent); }}
-.panel {{ position: absolute; top: {BLEED_MM}mm; width: 6in; height: 9in; }}
-.panel .cover, .panel .back-cover {{ page: auto; break-before: auto; break-after: auto; }}
-.spine {{ position: absolute; top: {BLEED_MM}mm; left: {BLEED_MM + 152.4}mm; width: {spine}mm; height: 9in; }}
+.panel {{ position: absolute; top: {BLEED_MM}mm; width: {panel_w}mm; height: {panel_h}mm; }}
+.panel .cover, .panel .back-cover {{ page: auto; break-before: auto; break-after: auto; height: {panel_h}mm; }}
+.spine {{ position: absolute; top: {BLEED_MM}mm; left: {BLEED_MM + panel_w}mm; width: {spine}mm; height: {panel_h}mm; }}
 .spine p {{ position: absolute; left: 50%; top: 50%; width: 8in; margin: 0; text-align: center;
            transform: translate(-50%, -50%) rotate(90deg); color: var(--gold);
            font-family: "Cormorant Garamond"; font-weight: 600; font-size: {min(11, spine * 1.6):.1f}pt;
@@ -1766,7 +1947,7 @@ body {{ margin: 0; }}
 <div class="spread">
   <div class="panel" style="left: {BLEED_MM}mm">{back_cover(doc)}</div>
   <div class="spine"><p>{spine_text}</p></div>
-  <div class="panel" style="left: {BLEED_MM + 152.4 + spine}mm">{cover(doc)}</div>
+  <div class="panel" style="left: {BLEED_MM + panel_w + spine}mm">{cover(doc)}</div>
 </div>
 </body></html>"""
 
