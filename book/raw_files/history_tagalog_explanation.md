@@ -175,7 +175,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Pinalulubog* = causative *pa-* + *lubog* in the ongoing aspect with *-in-*: "is made to sink".
 
 **Translation:**
-> Laguna de Bay is the largest lake in the Philippines and one of the largest in Southeast Asia, but very shallow. Twenty-one rivers flow into it, and it has only one outlet, the Pasig River. In some dry seasons, when the lake falls below Manila Bay, the Pasig flows backward and seawater enters the lake, reaching the West Bay in front of Biñan first. The salt makes the fine mud clump together and sink, so the water turns clear for a few months; but the first surge of salty, dirty water can also kill fish. In 1983 a gate was built at Napindan to keep the sea out, but the fishermen had it opened again. For centuries the lake was Biñan's other road and its pantry: in the early 1960s, 95 per cent of the catch was three native fish – ayungin, biyang puti and kanduli – now replaced by tilapia and bangus raised in pens and cages. The Biñan River is one of the lake's monitored tributaries – and it often lacks oxygen because of the dirty water it carries.
+> Laguna de Bay is the largest lake in the Philippines and one of the largest in Southeast Asia, but very shallow. Twenty-one rivers flow into it, and it has only one outlet, the Pasig River. In some dry seasons, when the lake falls below Manila Bay, the Pasig flows backward and seawater enters the lake, reaching the West Bay in front of Biñan first. The salt makes the fine mud clump together and sink, so the water turns clear for a few months; but the first surge of salty, dirty water can also kill fish. In 1983 a gate was built at Napindan to keep the sea out, but the fishermen had it opened again. For centuries the lake was Biñan's other road and its pantry: in the early 1960s, 95 per cent of the catch was three native fish – ayungin, biyáng putî and kanduli – now replaced by tilapia and bangus raised in pens and cages. The Biñan River is one of the lake's monitored tributaries – and it often lacks oxygen because of the dirty water it carries.
 
 ---
 
@@ -596,7 +596,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Pinagtatalunan* = *pinag-* + repeated syllable + *talo* + *-an* (o → u): ongoing, "is argued about".
 
 **Translation:**
-> The oldest written document found in the Philippines comes from this lake. In the late 1980s, a worker digging sand near the mouth of the Lumbang River found a thin copper plate covered with writing, dated 21 April 900. Written mostly in Old Malay, in the Kawi script of Java, the Laguna Copperplate Inscription is a receipt: on behalf of the chief of Tundun (Tondo), it frees the descendants of a man named Namwaran from a debt of one kati and eight suwarna (weights of gold), before witnesses from Pailah, Puliran and Binuangan. Scholars still debate where these places were; none of them is Biñan. But the plate shows that by the year 900 the lake belonged to a world of writing, gold, debts and titles linked to Java and Sumatra.
+> The oldest written document found in the Philippines comes from this lake. In the late 1980s, a worker digging sand near the mouth of the Lumbang River found a thin copper plate covered with writing, dated 21 April 900. Written mostly in Old Malay, in the Kawi script of Java, the Laguna Copperplate Inscription is a receipt: on behalf of the chief of Tundun (Tondo), it frees the descendants of a man named Namwaran from a debt of one kati and eight suwarna (weights of gold), before witnesses from Pailah, Puliran and Binuangan. Antoon Postma, a Dutch missionary who lived among the Mangyan of Mindoro, deciphered and translated the inscription. Scholars still debate where these places were; none of them is Biñan. But the plate shows that by the year 900 the lake belonged to a world of writing, gold, debts and titles linked to Java and Sumatra.
 
 ---
 
@@ -677,7 +677,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Makipaghiwalay* = *makipag-* + *hiwalay*: a reciprocal action with another person – "to separate (from someone)".
 
 **Translation:**
-> The best description of Tagalog society was written on this lake: the Franciscan Juan de Plasencia signed his *Customs of the Tagalogs* at Nagcarlán, Laguna, on 21 October 1589. "This people always had chiefs, whom they call datos," he wrote; each ruled "sometimes up to a hundred houses, sometimes fewer than thirty", a group "called in Tagalog a barangay". Below the datu were the free maharlika, who went to war with him and rowed for him; the aliping namamahay, who had their own houses and gave him part of their harvest; and the aliping sa gigilid, who lived in his house and could be sold. One could become a slave through war or debt, and buy one's freedom back with gold. Some chiefs owned fisheries with fixed boundaries and parts of rivers for markets; at Pila, free men paid their datu a hundred measures of rice a year. Women kept their own property, received a dowry and could divorce. Settlements could be fortified: in 1571 Cainta had about a thousand people behind thick bamboo, a wall and small cannons.
+> The best description of Tagalog society was written on this lake: the Franciscan Juan de Plasencia signed his *Customs of the Tagalogs* at Nagcarlán, Laguna, on 21 October 1589. "This people always had chiefs, whom they call datos," he wrote; each ruled "sometimes up to a hundred houses, sometimes fewer than thirty", a group "called in Tagalog a barangay". Below the datu were the free maharlika, who went to war with him and rowed for him; the aliping namamahay, who had their own houses and gave him part of their harvest; and the aliping sa gigilid, who lived in his house and could be sold. One could become a slave through war or debt, and buy one's freedom back with gold. Some chiefs owned fisheries with fixed boundaries and parts of rivers for markets; at Pila, free men paid their datu a hundred measures of rice a year. Women kept their own property, received a dowry and could divorce. Settlements could be fortified: in 1571 Cainta had about a thousand people behind a thick bamboo wall defended by small cannons.
 
 ---
 
@@ -886,7 +886,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - **paalisin** – *to evict* (root: *alis* = leave)
 - **magkasunod** – *consecutive* (root: *sunod* = follow)
 - **nagpapasaka** – *have (land) farmed by others* (root: *saka*)
-- **kasamá** – *sharecropper* (literally "companion")
+- **kasáma** – *sharecropper* (literally "companion")
 - **prinsa** – *dam* (from Spanish *presa*)
 
 **Grammar:**
@@ -895,7 +895,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Ikasampu* = *ika-* + *sampu*: ordinal / fraction "the tenth".
 
 **Translation:**
-> Rice was the hacienda's wealth. Around 1850, the geographers Buzeta and Bravo wrote that the Dominicans owned "all the land of Biñan" and that "rice makes its wealth": the harvest was fifty or sixty times the seed thanks to the river coming down from Mount Sungay; sugar cane, fruit trees and vegetables grew in the gardens. Tenants cleared and farmed the land rent-free for three or four years, then paid five cavans of rice for each cabalita of irrigated land – barely a tenth of the harvest – and could not be evicted unless they failed to pay two years running. Many tenants were rich men who had their land farmed by sharecroppers, the kasamá. The hacienda is said to have had a dozen dams; two remain, at Timbao and Soro-soro.
+> Rice was the hacienda's wealth. Around 1850, the geographers Buzeta and Bravo wrote that the Dominicans owned "all the land of Biñan" and that "rice makes its wealth": the harvest was fifty or sixty times the seed thanks to the river coming down from Mount Sungay; sugar cane, fruit trees and vegetables grew in the gardens. Tenants cleared and farmed the land rent-free for three or four years, then paid five cavans of rice for each cabalita of irrigated land – barely a tenth of the harvest – and could not be evicted unless they failed to pay two years running. Many tenants were rich men who had their land farmed by sharecroppers, the kasáma. The hacienda is said to have had a dozen dams; two remain, at Timbao and Soro-soro.
 
 ---
 
@@ -2544,12 +2544,12 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 
 **2. Rice, tenants and sugar · Palay, kasama at tubo**
 
-> *Sa halos buong ikadalawampung siglo, nanatili sa kamay ng mga lokal na may-ari ang mga palayan sa kapatagan at sinasaka ng mga *kasamá*, habang naging tubuhan naman ang mas tuyong kabundukan sa kanluran.*
+> *Sa halos buong ikadalawampung siglo, nanatili sa kamay ng mga lokal na may-ari ang mga palayan sa kapatagan at sinasaka ng mga *kasáma*, habang naging tubuhan naman ang mas tuyong kabundukan sa kanluran.*
 
 **Vocabulary:**
 - **kapatagan** – *lowlands* (root: *patag* = flat)
 - **sinasaka** – *is farmed* (root: *saka*)
-- **kasamá** – *sharecropper*
+- **kasáma** – *sharecropper*
 - **kabundukan** – *uplands* (root: *bundok* = mountain)
 - **bakas** – *trace*
 - **talaan** – *record* (root: *tala*)
@@ -2567,7 +2567,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Na ipinagtanggol naman ng may-ari* – *naman* marks a contrast: “which the owner, for his part, defended”.
 
 **Translation:**
-> For most of the twentieth century the rice fields of the lowlands stayed in the hands of local owners and were tilled by sharecroppers, the *kasamá*, while the drier uplands to the west became sugarcane fields. Court records keep traces of this world: a 4.5-hectare rice field in Zapote worked by a sharecropper in the 1960s, or the rice land of Luis Alberto in Langkiwa, whose workers were found in 2001 to be paid labourers rather than tenants. The land reform laws of 1963, 1972 and 1988 reached Biñan, but the disputes they raised show how hard it was for tillers to become owners. In Loma, the tenants of some 37 hectares won: in 2000 the Supreme Court refused to overturn their recognition as legitimate beneficiaries of agrarian reform. In Langkiwa and Timbao, 43.7 hectares owned by Gonzalo Puyat & Sons were placed under agrarian reform in 1998, then defended by their owner as industrial land; in 2012 the Supreme Court sent the question back to the Department of Agrarian Reform.
+> For most of the twentieth century the rice fields of the lowlands stayed in the hands of local owners and were tilled by sharecroppers, the *kasáma*, while the drier uplands to the west became sugarcane fields. Court records keep traces of this world: a 4.5-hectare rice field in Zapote worked by a sharecropper in the 1960s, or the rice land of Luis Alberto in Langkiwa, whose workers were found in 2001 to be paid labourers rather than tenants. The land reform laws of 1963, 1972 and 1988 reached Biñan, but the disputes they raised show how hard it was for tillers to become owners. In Loma, the tenants of some 37 hectares won: in 2000 the Supreme Court refused to overturn their recognition as legitimate beneficiaries of agrarian reform. In Langkiwa and Timbao, 43.7 hectares owned by Gonzalo Puyat & Sons were placed under agrarian reform in 1998, then defended by their owner as industrial land; in 2012 the Supreme Court sent the question back to the Department of Agrarian Reform.
 
 ---
 

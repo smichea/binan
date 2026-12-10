@@ -109,3 +109,8 @@ Aucune autorisation à demander. Aucune photo libre de Biñan des années 1950�
 
 Les photos du musée de la ville utilisées comme **sources** (plaques, certificats, galerie des maires : catégorie Commons « Mayors of Biñan ») sont de Judgefloro, en CC0 : elles ne sont pas reproduites dans le livre, sauf le portrait de Rogelio Limaco (voir plus haut).
 
+
+## Autorisations de Jean-Paul G. Potet pour le chapitre III
+
+- Portrait à la bibliothèque des Langues O. Jean-Paul G. Potet en a autorisé la publication dans le livre le 6 décembre 2026 et a fourni le fichier original le 7 décembre.
+- Montage des Dix Commandements de la *Doctrina Christiana*. Jean-Paul G. Potet a envoyé cette comparaison et autorisé son utilisation le 9 décembre 2026. La légende le crédite pour le montage.

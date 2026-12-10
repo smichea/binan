@@ -321,3 +321,5 @@ ul.index li { break-inside: avoid; padding-left: 3mm; text-indent: -3mm; margin-
 /* ---------- References to the page of a figure ---------- */
 
 a.pageref::after { content: target-counter(attr(href url), page); }
+
+.unbroken { hyphens: none; white-space: nowrap; }

@@ -160,7 +160,7 @@ Mula sa talahanayan ng National Statistics Office, *Population Enumerated in Var
 | *inquilino*, *inkilino* | A tenant who rented land from a friar estate. | Ang umuupa ng lupa sa isang asyenda ng mga prayle. |
 | *kakanin* | Rice cakes and sweets made from rice. | Mga pagkaing gawa sa bigas o malagkit. |
 | *kalesa* | A two-wheeled horse-drawn carriage. | Karitelang may dalawang gulong na hinihila ng kabayo. |
-| *kasamá* | A sharecropper, who farmed the land of a tenant or owner for a share of the harvest. | Ang nagsasaka sa lupa ng iba kapalit ng bahagi ng ani. |
+| *kasáma* | A sharecropper, who farmed the land of a tenant or owner for a share of the harvest. | Ang nagsasaka sa lupa ng iba kapalit ng bahagi ng ani. |
 | *latik* | Coconut curd fried from coconut milk; also the name of the coconut-shell dance, *maglalatik*. | Ang namuong gata ng niyog; gayundin ang sayaw na *maglalatik*. |
 | Makapili | A pro-Japanese Filipino militia formed in December 1944. | Isang milisyang Pilipinong maka-Hapon na itinatag noong Disyembre 1944. |
 | *mestizo* | A person of mixed descent; in Biñan, most were *mestizos de sangley*, of Chinese fathers and Filipino mothers. | Taong may halong lahi; sa Biñan, karamihan ay *mestizo de sangley*, anak ng amang Tsino at inang Pilipina. |

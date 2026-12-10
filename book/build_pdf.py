@@ -296,11 +296,11 @@ FIGURES = [
          title="The continents through a billion years",
          caption="How the continents moved over the last 1,000 million years, according to a "
                  "computer reconstruction. Each globe is centred on the block of rock that is now "
-                 "South China (red dot), the nearest old continent to the future Philippines. The "
+                 "South China (the dot at the centre), the nearest old continent to the future Philippines. The "
                  "Philippine islands themselves are young: volcanoes and collisions of plates built "
                  "them at the edge of Asia, mostly in the last 50 million years. The coasts of the "
                  "oldest periods are only rough outlines.",
-         tagalog="Kung paano gumalaw ang mga kontinente sa nakalipas na 1,000 milyong taon, ayon sa isang rekonstruksiyon sa kompyuter. Nakasentro ang bawat globo sa bloke ng bato na ngayon ay Timog Tsina (pulang tuldok), ang pinakamalapit na lumang kontinente sa magiging Pilipinas. Bata pa ang mga pulo ng Pilipinas: binuo ang mga ito ng mga bulkan at ng mga banggaan ng mga plate sa gilid ng Asya, karamihan sa nakalipas na 50 milyong taon. Halos balangkas lamang ang mga baybayin ng pinakamatatandang panahon.",
+         tagalog="Kung paano gumalaw ang mga kontinente sa nakalipas na 1,000 milyong taon, ayon sa isang rekonstruksiyon sa kompyuter. Nakasentro ang bawat globo sa bloke ng bato na ngayon ay Timog Tsina (tuldok sa gitna), ang pinakamalapit na lumang kontinente sa magiging Pilipinas. Bata pa ang mga pulo ng Pilipinas: binuo ang mga ito ng mga bulkan at ng mga banggaan ng mga plate sa gilid ng Asya, karamihan sa nakalipas na 50 milyong taon. Halos balangkas lamang ang mga baybayin ng pinakamatatandang panahon.",
          credit="Reconstruction: GPlates Web Service, model of Merdith et al. (2021), CC BY 4.0."),
     dict(chapter=1, after=2, kind="Map", id="tectonics", src="maps/tectonics.svg",
          title="The Philippines between two plates",
@@ -326,7 +326,7 @@ FIGURES = [
                  "22 January 2020.",
          tagalog="Ang abo ng Bulkang Taal (itaas, kaliwa) na tinatangay sa ibabaw ng Batangas, Cavite at Laguna patungo sa Laguna de Bay (itaas, kanan), mula sa International Space Station noong Enero 22, 2020.",
          credit="Expedition 61 crew. NASA, ISS Crew Earth Observations Facility. Public domain."),
-    dict(chapter=1, after=4, kind="Map", id="westbay", src="maps/westbay.svg",
+    dict(chapter=1, after=4, kind="Map", id="westbay", css="h90", src="maps/westbay.svg",
          title="Fire, fault and lake around Biñan",
          caption="Biñan between the West Valley Fault and the lake: the approximate outline of "
                  "the Laguna caldera, the volcanoes of the Macolod Corridor, and the former link "
@@ -351,9 +351,9 @@ FIGURES = [
     dict(chapter=1, after=5, kind="Photo", id="fish", src="images/geography/native-fish.jpg",
          title="Three native fish of the lake",
          caption="The three native fish that made up most of the catch of Laguna de Bay in the early 1960s: "
-                 "the ayungin (top), now a vulnerable species, the biyang puti, a goby (middle), and the "
+                 "the ayungin (top), now a vulnerable species, the biyáng putî, a goby (middle), and the "
                  "kanduli, a catfish (bottom), here on the lakeshore at Cardona, Rizal.",
-         tagalog="Ang tatlong katutubong isda na bumubuo sa karamihan ng huli sa Lawa ng Laguna noong unang bahagi ng dekada 1960: ang ayungin (itaas), na nanganganib na ngayon, ang biyang puti (gitna), at ang kanduli (ibaba), na kinunan sa baybayin ng lawa sa Cardona, Rizal.",
+         tagalog="Ang tatlong katutubong isda na bumubuo sa karamihan ng huli sa Lawa ng Laguna noong unang bahagi ng dekada 1960: ang ayungin (itaas), na nanganganib na ngayon, ang biyáng putî (gitna), at ang kanduli (ibaba), na kinunan sa baybayin ng lawa sa Cardona, Rizal.",
          credit="Ayungin: Research Division, Central Bicol State University of Agriculture, 2014, CC BY-SA 4.0. Biyang puti: Trevor Menezes, 2007, CC BY 3.0. Kanduli: Ramon F. Velasquez, 2013, CC BY-SA 3.0. All via Wikimedia Commons."),
     dict(chapter=1, after=6, kind="Map", id="highstand", src="maps/highstand.svg",
          title="Where was the water 6,000 years ago?",
@@ -404,9 +404,9 @@ FIGURES = [
     dict(chapter=2, after=2, kind="Photo", id="rhino", src="images/prehistory/kalinga-rhinoceros.jpg", css="h60",
          title="The butchered rhinoceros of Kalinga",
          caption="Bones of the extinct Philippine rhinoceros found at Rizal, Kalinga, about 709,000 "
-                 "years old: the cut marks left by stone tools are the oldest trace of humans in "
+                 "years old: the cut marks left by stone tools are the oldest known evidence of human activity in "
                  "the Philippines.",
-         tagalog="Mga buto ng naglahong rhinoceros ng Pilipinas na natagpuan sa Rizal, Kalinga, mga 709,000 taon na ang tanda: ang mga gasgas na iniwan ng mga kasangkapang bato ang pinakamatandang bakas ng tao sa Pilipinas.",
+         tagalog="Mga buto ng naglahong rhinoceros ng Pilipinas na natagpuan sa Rizal, Kalinga, mga 709,000 taon na ang tanda: ang mga gasgas na iniwan ng mga kasangkapang bato ang pinakamatandang kilalang bakas ng gawain ng tao sa Pilipinas.",
          credit="Photo: Darwgon0801, CC BY-SA 4.0, via Wikimedia Commons."),
     dict(chapter=2, after=2, kind="Illustration", id="rhino-life", src="images/prehistory/nesorhinus-reconstruction.jpg",
          css="h45", title="The Philippine rhinoceros, as it may have looked",
@@ -548,17 +548,17 @@ FIGURES = [
                  "after the descriptions of 1572 and 1589. Clothing is simplified.",
          tagalog="Guhit-paglalarawan ng isang pagdiriwang para sa mga anito, ang mga espiritu ng mga ninuno, na pinamumunuan ng isang katalonan, batay sa mga paglalarawan ng 1572 at 1589. Pinasimple ang mga kasuotan.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
     dict(chapter=3, after=6, kind="Photo", id="potet", src="images/culture/jp-potet.jpg", css="h30",
-         rights="pending", title="Jean-Paul G. Potet",
-         caption="Jean-Paul G. Potet, French scholar of Tagalog.",
-         tagalog="Si Jean-Paul G. Potet, iskolar na Pranses ng Tagalog.",
-         credit="Photo courtesy of J.-P. G. Potet."),
-    dict(chapter=3, after=6, kind="Photo", id="doctrina", src="images/archives/doctrina-christiana-1593.jpg",
+         title="Jean-Paul G. Potet",
+         caption="Jean-Paul G. Potet, a French scholar of Tagalog, at the former Langues O library in Paris.",
+         tagalog="Si Jean-Paul G. Potet, iskolar na Pranses ng Tagalog, sa dating aklatan ng Langues O sa Paris.",
+         credit="Original photograph supplied by Jean-Paul G. Potet, used with his permission."),
+    dict(chapter=3, after=6, kind="Photo", id="doctrina", css="h120", src="images/archives/doctrina-commandments-potet.jpg",
          title="Baybayin in the Doctrina Christiana, 1593",
-         caption="A page of the Doctrina Christiana printed in Manila in 1593, the first book of the "
-                 "Philippines: Tagalog prayers in baybayin script above, the Ave Maria in Spanish below.",
-         tagalog="Isang pahina ng Doctrina Christiana na inilimbag sa Maynila noong 1593, ang unang aklat ng Pilipinas: mga dasal na Tagalog sa sulat-baybayin sa itaas, at ang Ave Maria sa Espanyol sa ibaba.",
-         credit="Library of Congress, Rare Book and Special Collections, Rosenwald Collection 1302. "
-                "Public domain."),
+         caption="The opening of the Ten Commandments in Tagalog, printed in Manila in 1593. "
+                 "Compare the same passage in Latin letters and in baybayin.",
+         tagalog="Ang simula ng Sampung Utos sa Tagalog, na inilimbag sa Maynila noong 1593. "
+                 "Paghambingin ang iisang sipi sa mga titik Latin at sa baybayin.",
+         credit="Doctrina Christiana (Manila, 1593). Comparison prepared by Jean-Paul G. Potet, used with permission."),
     dict(chapter=3, after=7, kind="Illustration", id="ill-salcedo", src="images/illustrations/salcedo-galley-1571.jpg",
          title="Salcedo on the lake, 1571",
          caption="An impression of Juan de Salcedo’s galley reaching a lakeshore village in the "
@@ -653,7 +653,7 @@ FIGURES = [
     dict(chapter=4, after=9, kind="Illustration", id="ill-plaza", side=True, css="h48", src="images/illustrations/binan-plaza-1870.jpg",
          title="A town plaza around 1870",
          caption="An impression of a Laguna town plaza around 1870, with its stone church, "
-                 "bahay-na-bato houses and market. The church is not a portrait of Biñan’s.",
+                 "bahay-na-bato houses and market. The artist imagined the church shown here.",
          tagalog="Guhit-paglalarawan ng plaza ng isang bayan sa Laguna noong mga 1870, kasama ang simbahang bato, mga bahay-na-bato at palengke. Hindi larawan ng simbahan ng Biñan ang simbahang ito.", credit="Illustration created for this book (AI-generated, Figma). Artist’s impression."),
     dict(chapter=4, after=9, kind="Photo", id="church2010", side=True, css="h48", src="images/spanish/san-isidro-church-2010.jpg",
          title="The church of San Isidro Labrador",
@@ -744,9 +744,9 @@ FIGURES = [
     dict(chapter=5, after=7, kind="Photo", id="cinema", css="h55", src="images/archives/alberto-house-cinematograph-pre1918.jpg",
          title="The Alberto house as a cinema, 1910s",
          caption="“Rizal’s uncle’s home in Biñan”: in the 1910s the ground floor of the Alberto "
-                 "house served as the town’s cinematograph – a sign of the new American-era "
+                 "house served as the town’s cinema – a sign of the new American-era "
                  "leisure, from movies to baseball.",
-         tagalog="“Rizal’s uncle’s home in Biñan” (Ang bahay ng tiyo ni Rizal sa Biñan): noong dekada 1910, nagsilbing sinematograpo ng bayan ang unang palapag ng bahay ng mga Alberto – tanda ng mga bagong libangan sa panahon ng Amerikano, mula sa sine hanggang sa beysbol.",
+         tagalog="“Rizal’s uncle’s home in Biñan” (Ang bahay ng tiyo ni Rizal sa Biñan): noong dekada 1910, nagsilbing sinehan ng bayan ang unang palapag ng bahay ng mga Alberto – tanda ng mga bagong libangan sa panahon ng Amerikano, mula sa sine hanggang sa beysbol.",
          credit="Austin Craig, Rizal’s Own Story of His Life (Manila, 1918). Internet Archive. "
                 "Public domain."),
     dict(chapter=5, after=8, kind="Photo", id="southroad", rights="pending",
