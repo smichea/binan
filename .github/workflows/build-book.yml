@@ -1,0 +1,90 @@
+name: Build book PDFs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'book/raw_files/**'
+      - 'book/layout/**'
+      - 'book/maps/**'
+      - 'book/build_pdf.py'
+      - 'book/make_booklet.py'
+      - 'book/index_terms.txt'
+      - '.github/workflows/build-book.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binan-book-pdfs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc ghostscript poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
+          python -m pip install 'weasyprint==70.0' shapely beautifulsoup4 pypdf
+      - name: Build all editions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python book/maps/make_maps.py
+          python book/build_pdf.py
+          python book/build_pdf.py --print
+          gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -sColorConversionStrategy=Gray -dProcessColorModel=/DeviceGray -dCompatibilityLevel=1.7 -dAutoRotatePages=/None -sOutputFile=book/word/print/history_english_interior_bw.pdf book/word/print/history_english_interior.pdf
+      - name: Verify PDFs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from pypdf import PdfReader
+          root = Path("book/word")
+          names = ["history_english.pdf", "history_tagalog.pdf", "history_tagalog_explanation.pdf", "print/history_english_cover.pdf", "print/history_english_interior.pdf", "print/history_english_interior_bw.pdf"]
+          counts = {}
+          for name in names:
+              path = root / name
+              assert path.stat().st_size > 1000, name
+              pdf = PdfReader(path)
+              counts[name] = len(pdf.pages)
+              assert counts[name] > 0, name
+              print(name, counts[name], "pages")
+          assert counts[names[3]] == 1
+          assert counts[names[4]] % 2 == 0
+          assert counts[names[4]] == counts[names[5]]
+          assert all(counts[n] > 50 for n in names[:3])
+          PY
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: binan-pdfs
+          path: |
+            book/word/history_english.pdf
+            book/word/history_tagalog.pdf
+            book/word/history_tagalog_explanation.pdf
+            book/word/print/history_english_cover.pdf
+            book/word/print/history_english_interior.pdf
+            book/word/print/history_english_interior_bw.pdf
+          if-no-files-found: error
+      - name: Commit generated PDFs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add book/word/history_english.pdf book/word/history_tagalog.pdf book/word/history_tagalog_explanation.pdf book/word/print/history_english_cover.pdf book/word/print/history_english_interior.pdf book/word/print/history_english_interior_bw.pdf
+          if git diff --cached --quiet; then
+            echo 'No PDF changes'
+            exit 0
+          fi
+          git commit -m 'Rebuild book PDFs [skip ci]'
+          git push origin HEAD:main
