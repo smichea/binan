@@ -152,7 +152,7 @@ Mula sa talahanayan ng National Statistics Office, *Population Enumerated in Var
 | economic zone (ecozone) | An area where companies pay lower taxes, to attract factories. | Lugar kung saan mas mababa ang buwis ng mga kompanya, upang makaakit ng mga pabrika. |
 | *encomienda* | A grant of the tribute of a population to a Spaniard, in the first decades of Spanish rule. | Pagkakaloob sa isang Espanyol ng buwis ng isang pamayanan, sa mga unang dekada ng pananakop. |
 | fault | A break in the Earth’s crust along which the ground moves and earthquakes start. | Bitak sa balat ng lupa na kinagagalawan ng lupa at pinagmumulan ng lindol. |
-| friar | A member of a religious order of priests and brothers, such as the Dominicans or the Augustinians. | Kasapi ng isang orden ng mga pari at relihiyoso, gaya ng mga Dominiko o Agustino. |
+| friar | A member of a mendicant religious order, such as the Augustinians, Franciscans, Dominicans or Augustinian Recollects. | Kasapi ng isang orden ng mga relihiyosong namumuhay ayon sa tradisyon ng pagpapalimos, gaya ng mga Agustino, Pransiskano, Dominiko o Agustinong Rekoleto. |
 | garrison | Soldiers stationed in a town to hold it; also the place where they stay. | Mga sundalong nakahimpil sa isang bayan upang hawakan ito; gayundin ang kanilang himpilan. |
 | *habagat* | The southwest monsoon, which brings the rains from about June to November. | Ang hanging mula sa timog-kanluran na nagdadala ng ulan mula bandang Hunyo hanggang Nobyembre. |
 | *hacienda*, *asyenda* | A great landed estate. | Malawak na lupaing pag-aari ng iisang may-ari. |
