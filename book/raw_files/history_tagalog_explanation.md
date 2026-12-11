@@ -1894,6 +1894,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 > *Mula pa noon, bayan na ng mga mangangalakal ang Biñan.*
 
 **Vocabulary:**
+- **CALABARZON** – CA(vite), LA(guna), BA(tangas), R(izal), (Que)ZON
 - **mangangalakal** – *trader* (root: *kalakal* = goods)
 - **abala** – *busy*
 - **pamilihan** – *market* (root: *bili* = buy)
@@ -1915,6 +1916,8 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 ---
 
 **2. Hands at work · Mga kamay na gumagawa**
+
+**Word note:** *Bakyâ*: a traditional wooden clog with a thick sole and a strap across the foot. The word is recorded in Noceda and Sanlúcar (1860, supplement, p. 368). Jean-Paul Potet relates it to Malay *bakiak* and Hokkien *bák-khiáq*.
 
 > *Sa halos buong ikadalawampung siglo, bayan ng mga sapatero ang Biñan.*
 
@@ -1972,6 +1975,8 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 
 **4. San Isidro, the Queen and the saints · Si San Isidro, ang Reyna at ang mga santo**
 
+**Word note:** *Intsik*: an old Tagalog word for a Chinese person, recorded as *Insic* in Noceda and Sanlúcar (1860, p. 388). Jean-Paul Potet suggests a connection with Malay *encik*, a title of respect, and possibly Hokkien *a-tsiak*, referring to a paternal uncle. Today the word may be perceived as derogatory; many Chinese-Filipinos prefer *Tsinoy*.
+
 > *Ang patron ng Biñan ay si **San Isidro Labrador**, ang santo ng mga magsasaka, na ang kapistahan ay tuwing Mayo 15 – angkop sa isang bayang nagsimula bilang “Hacienda de San Isidro Labrador de Biñan”.*
 
 **Vocabulary:**
@@ -1995,7 +2000,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Bagama’t hindi kailanman kinilala* – *bagama’t* (“although”) + *hindi kailanman* (“never”): “although (the Church) never recognized”.
 
 **Translation:**
-> The patron of Biñan is **San Isidro Labrador**, the farmer saint, whose feast falls on 15 May – fitting for a town that began as the “Hacienda de San Isidro Labrador de Biñan”. His church, rebuilt around 1970 after the fire of 1968, keeps an old image that many believe to be miraculous, and on 6 May 2022 it became a diocesan shrine. Biñan also has a queen. *Nuestra Señora de la Paz y Buen Viaje*, venerated in the chapel of De La Paz, was proclaimed “Honorary Queen of Biñan” by a city resolution in 2018, and each May the men of the city carry her image from her chapel to the church in the *Karakol ng Reyna*. The Chinese-Filipino community holds its own thanksgiving, the *Pistang Intsik*, during the May festival, and each barangay has its fiesta: the Santo Niño in Ganado in January, hats in Platero in March, *puto* and *kakanin* in San Vicente in April, ice cream in Santo Domingo in August, *pinipig* in Canlalay in October. Popular faith has its own stories. According to a pamphlet printed in 1947, the body of Filomena Almarines, a young roadside vendor who had died in 1938 at the age of 25, was found intact when her tomb was opened; a chapel was built and pilgrims came for some years, though the Church never recognized her cult. The customs of Holy Week – the *pabasa*, the processions, the old images kept by families – have not yet been described in print; they are among the memories this book hopes to gather.
+> The patron of Biñan is **San Isidro Labrador (Saint Isidore the Farmer)**, whose feast falls on 15 May – fitting for a town that began as the “Hacienda de San Isidro Labrador de Biñan”. His church, rebuilt around 1970 after the fire of 1968, keeps an old image that many believe to be miraculous, and on 6 May 2022 it became a diocesan shrine. Biñan also has a queen. *Nuestra Señora de la Paz y Buen Viaje*, venerated in the chapel of De La Paz, was proclaimed “Honorary Queen of Biñan” by a city resolution in 2018, and each May the men of the city carry her image from her chapel to the church in the *Karakol ng Reyna*. The Chinese-Filipino community holds its own thanksgiving, the *Pistang Intsik*, during the May festival, and each barangay has its fiesta: the Santo Niño in Ganado in January, hats in Platero in March, *puto* and *kakanin* in San Vicente in April, ice cream in Santo Domingo in August, *pinipig* in Canlalay in October. Popular faith has its own stories. According to a pamphlet printed in 1947, the body of Filomena Almarines, a young roadside vendor who had died in 1938 at the age of 25, was found intact when her tomb was opened; a chapel was built and pilgrims came for some years, though the Church never recognized her cult. The customs of Holy Week – the *pabasa*, the processions, the old images kept by families – have not yet been described in print; they are among the memories this book hopes to gather.
 
 ---
 
@@ -2058,7 +2063,9 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 
 **7. Customs of 1953 · Mga kaugalian noong 1953**
 
-> *Noong 1952 at 1953, sa utos ni Pangulong Elpidio Quirino, isinulat ng mga guro ng mga pampublikong paaralan sa buong bansa ang kasaysayan at mga kaugalian ng bawat bayan at baryo.*
+**Historical context:** The answer to the second is *dalága*, a young unmarried woman. A nearly identical riddle, with its answer, was recorded in the Historical Data Papers of Tanauan, Batangas. A variant of this proverb appears in the opening paragraph of Amado V. Hernández’s novel *Mga Ibong Mandaragit* (1969), where it is applied to the Filipino people’s resistance during the Japanese occupation.
+
+> *Noong 1952 at 1953, alinsunod sa Kautusang Tagapagpaganap Blg. 486 ni Pangulong Elpidio Quirino, na nilagdaan noong Disyembre 7, 1951, tinipon at itinala ng mga guro ng mga pampublikong paaralan sa buong bansa ang kasaysayan at mga kaugalian ng kanilang mga bayan at baryo.*
 
 **Vocabulary:**
 - **kaugalian** – *custom* (root: *ugali* = habit, character)
@@ -2075,6 +2082,10 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - **ninong, ninang** – *godfather, godmother*
 - **mamanahin** – *will inherit* (root: *mana*)
 - **manliligaw** – *suitor* (root: *ligaw* = to court)
+- **magkatupád** – *betrothed couple* (root: *tupád* = fulfilment of a promise)
+- **alinsunod sa** – *pursuant to, in accordance with*
+- **kabayaran** – *payment* (root: *bayad*)
+- **biyenan** – *parent-in-law*
 - **iniigiban** – *fetches water for* (root: *igib*)
 - **baywang** – *waist*
 - **kasaganaan** – *prosperity, abundance* (root: *sagana*)
@@ -2089,9 +2100,9 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Ayon sa kanila, nagmula ang Biñan sa …* – *ayon sa* (“according to”) is the usual way to report what a source says.
 
 **Translation:**
-> In 1952 and 1953, on the orders of President Elpidio Quirino, the teachers of the public schools of the whole country wrote down the history and customs of every town and barrio. The National Library of the Philippines keeps their typewritten reports, the Historical Data Papers; for Biñan, the report on the town and those on five barrios – Canlalay, De La Paz, Malaban, Platero and San Vicente – still remain. They explain names. According to them, Biñan comes from the banian, a tree that flourished there when the Spaniards arrived, from binyagan, "the place where the first Spaniards baptized the natives", or from "Viñiang", a nickname for Virginia. Malaban means "many battles", because of the fights of the conquest; Platero recalls the goldsmiths, the plateros, who came from there; and De La Paz was named after Our Lady of Peace and Good Voyage, or after the shelter it gives the lake boats in bad weather.
+> In 1952 and 1953, pursuant to President Elpidio Quirino’s Executive Order No. 486 of 7 December 1951, public-school teachers across the country collected and compiled the history and customs of their towns and barrios. The National Library of the Philippines keeps their typewritten reports, the Historical Data Papers; for Biñan, the report on the town and those on five barrios – Canlalay, De La Paz, Malaban, Platero and San Vicente – still remain. They explain names. According to them, Biñan comes from the banian, a tree that flourished there when the Spaniards arrived, from binyagan, "the place where the first Spaniards baptized the natives", or from "Viñiang", a nickname for Virginia. Malaban means "many battles", because of the fights of the conquest; Platero recalls the goldsmiths, the plateros, who came from there; and De La Paz was named after Our Lady of Peace and Good Voyage, or after the shelter it gives the lake boats in bad weather.
 >
-> They also recorded the customs of daily life. No one should stand in the doorway while a woman is giving birth. A baby should be baptized at once so that it will not fall sick, and given a godfather or godmother of good character, because the child will inherit that character. In the old days the suitor served in the house of the girl he was courting: "He fetches water for her, he helps her father in the field, he gets wood for her." Before the bride leaves for the church, silver coins are placed at her waist for prosperity; at a burial, the children and grandchildren of the dead are carried one by one across the body, "so that the soul of the departed will not visit them." People still measured time by the shadows, the sun and the moon, the stars and "the eyes of the cat." They played tubigan, patintero and sungka, sang kundiman, "La Paloma" and "Bituin Marikit", and in Canlalay they still told the legends of Maria Makiling, Maria Banahaw and Maria Sinukuan.
+> They also recorded the customs of daily life. No one should stand in the doorway while a woman is giving birth. A baby should be baptized at once so that it will not fall sick, and given a godfather or godmother of good character, because the child will inherit that character. In the old days the suitor served in the house of the girl he was courting: "He fetches water for her, he helps her father in the field, he gets wood for her." This custom recalls an older Tagalog marriage practice described by Jean-Paul Potet. A prospective husband was expected to give presents and marriage payments to the bride’s parents. If he could not afford the payment, he could serve his future father-in-law instead. During this period, the betrothed couple were known as *magkatupád*. Before the bride leaves for the church, silver coins are placed at her waist for prosperity; at a burial, the children and grandchildren of the dead are carried one by one across the body, "so that the soul of the departed will not visit them." People still measured time by the shadows, the sun and the moon, the stars and "the eyes of the cat." They played tubigan, patintero and sungka, sang kundiman, "La Paloma" and "Bituin Marikit", and in Canlalay they still told the legends of Maria Makiling, Maria Banahaw and Maria Sinukuan.
 
 ---
 
@@ -2147,10 +2158,11 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 
 **1. The lake and the old road · Ang lawa at ang lumang daan**
 
-> *Sa loob ng tatlong siglo, nakaharap sa tubig ang Biñan.*
+> *Sa loob ng tatlong siglo, nakasentro sa lawa ang buhay pangkabuhayan ng Biñan.*
 
 **Vocabulary:**
-- **nakaharap** – *facing* (root: *harap*)
+- **nakasentro** – *centred on* (from *sentro*, centre)
+- **pangkabuhayan** – *economic, relating to livelihood* (root: *buhay*)
 - **kasko** – *casco, cargo barge*
 - **patawid** – *across* (root: *tawid*)
 - **barkong de-singaw** – *steamboat* (*singaw* = steam)
@@ -2169,7 +2181,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Upang iuwi sa Calamba ang batang si Rizal* – *upang* (“in order to”) + an *i-* verb in object focus: the boy (*ang*) is what is brought home.
 
 **Translation:**
-> For three centuries Biñan looked to the water. *Cascos* and *bancas* carried rice, sugar and cloth across Laguna de Bay and down the Pasig River to Manila, and in December 1870 the steamer *Talim* called at Biñan to take the young Rizal home to Calamba (see chapter IV). Around 1900 an English writer noted that “light draught steamers… ply daily to Binan, Calamba, and Santa Cruz”, and an American colonel found that “Binan can be approached from the lake about as easily as Calamba”. On land, paved *calzadas* linked the town to its neighbours, and the Manila South Road – the “Route 1” of the armies of 1941–1945 – became the national road, today numbered N1. No passenger boat leaves Biñan any more. The lake belongs to its fishers, who race their boats off Malaban every 31 July in the *Bangkarera sa Lawa*; a Coast Guard sub-station registers their boats, and a 325-metre lakeshore promenade opened in De La Paz in March 2024.
+> For three centuries, Biñan’s economic life was turned towards the lake. *Cascos* and *bancas* carried rice, sugar and cloth across Laguna de Bay and down the Pasig River to Manila, and in December 1870 the steamer *Talim* called at Biñan to take the young Rizal home to Calamba (see chapter IV). Around 1900 an English writer noted that “light draught steamers… ply daily to Binan, Calamba, and Santa Cruz”, and an American colonel found that “Binan can be approached from the lake about as easily as Calamba”. On land, paved *calzadas* linked the town to its neighbours, and the Manila South Road – the “Route 1” of the armies of 1941–1945 – became the national road, today numbered N1. No passenger boat leaves Biñan any more. The lake belongs to its fishers, who race their boats off Malaban every 31 July in the *Bangkarera sa Lawa*; a Coast Guard sub-station registers their boats, and a 325-metre lakeshore promenade opened in De La Paz in March 2024.
 
 ---
 
@@ -2250,7 +2262,7 @@ This companion follows the Tagalog edition of the book, *Ang Aklat ng Biñan*, s
 - *Pinakamababang pamasahe* – the superlative *pinaka-* + *mababa* + linker *-ng*: “the lowest fare”.
 
 **Translation:**
-> Most people travel by jeepney and bus. Transport has long been a business of the people of Biñan: in 1953 they ran three big companies, the Biñan Transportation Company, the Laguna Transportation Company and the Sousa Transportation Co. Today jeepneys run along the national road to San Pedro, Alabang and Balibago in Santa Rosa, and up General Malvar Street to Carmona and General Mariano Alvarez in Cavite. The national modernization programme launched in 2017 pushed their owners into cooperatives and brought new, larger vehicles: the modern jeepney line “Biñan – Balibago via Manila South Road” was among the first to run again after the lockdown, on 26 June 2020. Fares are set by the national regulator: since 28 September 2026 the minimum fare has been ₱14 on a traditional jeepney and ₱17 on a modern one. Buses leave from the terminal near the old town centre for Buendia and Ayala in Makati by the expressway; in 2022 that route was shared by JAC Liner and LLI, with 105 buses. Other buses and vans start at Southwoods, and provincial buses heading south stop on the way.
+> Most people travel by jeepney and bus. Road transport has long been an important local business. The historical report of 1953 lists three large transport companies operated by local residents: the Biñan Transportation Company, the Laguna Transportation Company and the Sousa Transportation Co. Today jeepneys run along the national road to San Pedro, Alabang and Balibago in Santa Rosa, and up General Malvar Street to Carmona and General Mariano Alvarez in Cavite. The national modernization programme launched in 2017 pushed their owners into cooperatives and brought new, larger vehicles: the modern jeepney line “Biñan – Balibago via Manila South Road” was among the first to run again after the lockdown, on 26 June 2020. Fares are set by the national regulator: since 28 September 2026 the minimum fare has been ₱14 on a traditional jeepney and ₱17 on a modern one. Buses leave from the terminal near the old town centre for Buendia and Ayala in Makati by the expressway; in 2022 that route was shared by JAC Liner and LLI, with 105 buses. Other buses and vans start at Southwoods, and provincial buses heading south stop on the way.
 
 ---
 
