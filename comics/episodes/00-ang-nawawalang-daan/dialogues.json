@@ -1,0 +1,187 @@
+{
+  "series": "Mga Bakas ng Biñan",
+  "slug": "ang-nawawalang-daan",
+  "number": "00",
+  "pages": [
+    {
+      "art": "01.png",
+      "footer": "p1",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:The_day_before_Basyang_(Cardona,_Rizal)_(4819809592).jpg",
+      "panels": [
+        {
+          "id": "a",
+          "rect": [7, 4, 1011, 582],
+          "lines": [
+            {
+              "key": "a.place",
+              "box": [29, 32, 370, 54],
+              "kind": "place"
+            },
+            {
+              "key": "a.igo",
+              "box": [657, 46, 325, 111],
+              "to": [895, 295]
+            },
+            {
+              "key": "a.lira",
+              "box": [335, 165, 351, 113],
+              "to": [680, 300]
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "rect": [7, 595, 501, 435],
+          "lines": [
+            {
+              "key": "b.lira",
+              "box": [24, 22, 171, 84],
+              "to": [5, 137]
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "rect": [516, 595, 503, 435],
+          "lines": [
+            {
+              "key": "c.igo",
+              "box": [15, 43, 222, 107],
+              "to": [271, 172]
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "rect": [7, 1037, 1011, 490],
+          "lines": [
+            {
+              "key": "d.lira",
+              "box": [348, 28, 241, 129],
+              "to": [322, 190]
+            },
+            {
+              "key": "d.igo",
+              "box": [848, 26, 156, 117],
+              "to": [855, 201]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "art": "02.png",
+      "footer": "p2",
+      "panels": [
+        {
+          "id": "e",
+          "rect": [7, 6, 1011, 521],
+          "lines": [
+            {
+              "key": "e.date",
+              "box": [24, 23, 198, 51],
+              "kind": "place"
+            },
+            {
+              "key": "e.voice",
+              "box": [24, 82, 470, 91],
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "rect": [7, 537, 502, 479],
+          "lines": [
+            {
+              "key": "f.voice",
+              "box": [18, 18, 458, 121],
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "rect": [517, 537, 501, 479],
+          "lines": [
+            {
+              "key": "g.voice",
+              "box": [14, 375, 470, 89],
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "id": "h",
+          "rect": [7, 1024, 1011, 505],
+          "lines": [
+            {
+              "key": "h.igo",
+              "box": [28, 18, 313, 107],
+              "to": [241, 145]
+            },
+            {
+              "key": "h.lira",
+              "box": [384, 18, 567, 121],
+              "to": [722, 168]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "art": "03.png",
+      "footer": "p3",
+      "panels": [
+        {
+          "id": "i",
+          "rect": [6, 5, 1012, 472],
+          "lines": [
+            {
+              "key": "i.date",
+              "box": [24, 24, 360, 51],
+              "kind": "place"
+            },
+            {
+              "key": "i.voice",
+              "box": [23, 334, 503, 100],
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "id": "j",
+          "rect": [6, 485, 502, 526],
+          "lines": [
+            {
+              "key": "j.voice",
+              "box": [21, 12, 458, 76],
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "id": "k",
+          "rect": [516, 485, 502, 526],
+          "lines": []
+        },
+        {
+          "id": "l",
+          "rect": [6, 1017, 1012, 511],
+          "lines": [
+            {
+              "key": "l.lira",
+              "box": [317, 17, 294, 110],
+              "to": [308, 209]
+            },
+            {
+              "key": "l.igo",
+              "box": [594, 377, 296, 109],
+              "to": [790, 270]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

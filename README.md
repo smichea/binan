@@ -2,6 +2,8 @@
 
 The book of Biñan: the history of the Philippines through one town, in an English and a Tagalog edition.
 
+* [Mga Bakas ng Biñan](comics/README.md) · Read the three-page comic pilot in Tagalog, English or French and explore the series roadmap.
+
 * Read the books (PDF): [The Book of Biñan](book/word/history_english.pdf) (English edition) · [Ang Aklat ng Biñan](book/word/history_tagalog.pdf) (Tagalog edition) · [Reading the Tagalog Text](book/word/history_tagalog_explanation.pdf), the companion for learners of Tagalog
 * Sources of the text: [introduction](book/raw_files/introduction.md) · [history, chapters I–XI](book/raw_files/history.md) · [appendices](book/raw_files/appendices.md) · [companion](book/raw_files/history_tagalog_explanation.md)
 * Research notes, with every source: [book/research](book/research)
