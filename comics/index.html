@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ec">
+  <title>Mga Bakas ng Biñan · Ang nawawalang daan</title>
+  <meta name="description" content="Isang komiks nina Lira at Igo sa baybayin ng Laguna de Bay. Basahin sa Tagalog, Ingles o Pranses.">
+  <link rel="icon" href="web/sun.svg">
+  <link rel="preload" href="fonts/ComicNeue-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="web/reader.css">
+  <script type="module" src="web/reader.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10m-3-3 2-2a4.25 4.25 0 0 1 6 6l-3 3a4.25 4.25 0 0 1-5 1m2 2-2 2a4.25 4.25 0 0 1-6-6l3-3a4.25 4.25 0 0 1 5-1"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-3-.5L4 21l1-5a9 8 0 1 1 16-5Z"/><path d="M8 10h8m-8 3h5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" lang="tl">
+        <img src="web/sun.svg" width="46" height="46" alt="">Mga Bakas ng Biñan
+      </a>
+      <div class="languages" role="group" aria-label="Wika">
+        <button type="button" lang="tl" aria-pressed="true">Tagalog</button>
+        <button type="button" lang="en" aria-pressed="false">English</button>
+        <button type="button" lang="fr" aria-pressed="false">Français</button>
+      </div>
+      <div class="tools">
+        <button id="speech" aria-pressed="true" aria-label="Mga salita"><svg><use href="#bubble"/></svg></button>
+        <a id="pdf" href="episodes/00-ang-nawawalang-daan/ang-nawawalang-daan-tl.pdf" download><svg><use href="#download"/></svg>PDF</a>
+        <button id="share" aria-label="Kopyahin ang link"><svg><use href="#link"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <p class="issue" id="issue"></p>
+      <h1 id="episode"></h1>
+      <p class="byline">Sébastien Michéa</p>
+      <nav id="chapters"></nav>
+      <p id="hint"></p>
+    </aside>
+    <article aria-busy="true">
+      <p id="status" role="status">…</p>
+      <noscript>Para sa bersiyong PDF · <a href="episodes/00-ang-nawawalang-daan/ang-nawawalang-daan-tl.pdf">Tagalog</a> · <a href="episodes/00-ang-nawawalang-daan/ang-nawawalang-daan-en.pdf">English</a> · <a href="episodes/00-ang-nawawalang-daan/ang-nawawalang-daan-fr.pdf">Français</a></noscript>
+      <section id="art"></section>
+      <footer id="note"></footer>
+      <div class="pager" hidden>
+        <button id="prev"><svg class="back"><use href="#arrow"/></svg><span></span></button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next"><span></span><svg><use href="#arrow"/></svg></button>
+      </div>
+    </article>
+  </main>
+  <dialog id="detail">
+    <form method="dialog"><button id="close" autofocus><svg><use href="#cross"/></svg></button></form>
+    <div id="enlarged"></div>
+    <div id="words"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
