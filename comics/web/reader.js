@@ -6,6 +6,12 @@ const episodes = {
     fr: 'Le chemin oublié',
   },
   '01': { folder: '01-ang-lawa', tl: 'Ang lawa', en: 'The Lake', fr: 'Le lac' },
+  '02': {
+    folder: '02-ang-mga-unang-tao',
+    tl: 'Ang mga unang tao',
+    en: 'The First People',
+    fr: 'Les premiers habitants',
+  },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '00';
@@ -25,6 +31,7 @@ const ui = {
     zoom: 'Palakihin ang larawan',
     hint: 'Pumili ng larawan para mabasa ang teksto sa mas malaking titik.',
     episodes: 'Mga kuwento',
+    continue: 'Susunod na kuwento',
   },
   en: {
     lang: 'Language',
@@ -40,6 +47,7 @@ const ui = {
     zoom: 'Enlarge panel',
     hint: 'Select a panel to read the dialogue in larger type.',
     episodes: 'Episodes',
+    continue: 'Next episode',
   },
   fr: {
     lang: 'Langue',
@@ -55,6 +63,7 @@ const ui = {
     zoom: 'Agrandir la case',
     hint: 'Sélectionnez une case pour lire le texte en grand.',
     episodes: 'Épisodes',
+    continue: 'Épisode suivant',
   },
 };
 
@@ -165,12 +174,12 @@ function panelButton(panel, number) {
   panel.lines.forEach((line) => drawLine(group, line));
   drawing.append(art, group);
   button.append(drawing);
-  const words = panel.lines.map(({ key }) => {
+  const words = panel.lines.map(({ key, to }) => {
     const name = key.split('.')[1];
-    const speaker = ['lira', 'igo'].includes(name) ? name[0].toUpperCase() + name.slice(1) : '';
     const p = document.createElement('p');
-    if (speaker) {
+    if (to && name) {
       const b = document.createElement('b');
+      const speaker = descriptions[language].speakers?.[name] ?? name[0].toUpperCase() + name.slice(1);
       b.textContent = speaker + ' ';
       p.append(b);
     }
@@ -256,6 +265,15 @@ function render() {
   if (current.credit_url) note.href = current.credit_url;
   note.textContent = strings[current.footer + '.note'];
   $('#note').replaceChildren(head, note);
+  const series = Object.keys(episodes).sort();
+  const following = series[series.indexOf(issue) + 1];
+  if (following && page === book.pages.length - 1) {
+    const link = document.createElement('a');
+    link.className = 'continue';
+    link.href = '?episode=' + following + '&lang=' + language;
+    link.textContent = labels.continue + ' · ' + episodes[following][language] + ' →';
+    $('#note').append(link);
+  }
   $('#prev').disabled = page === 0;
   $('#prev span').textContent = labels.prev;
   $('#next span').textContent = page === book.pages.length - 1 ? labels.first : labels.next;

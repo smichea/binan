@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 02 · Ang mga unang tao
+
+L’exposition de l’école ouvre demain. Sur le tableau de Lira, tout est prêt, sauf le visage d’un enfant. Les gravures d’Angono ou les jarres de Bay aideront-elles Igo à trouver un modèle ?
+
+Huit planches · [Ang mga unang tao en tagal](episodes/02-ang-mga-unang-tao/ang-mga-unang-tao-tl.pdf) · [The First People en anglais](episodes/02-ang-mga-unang-tao/ang-mga-unang-tao-en.pdf) · [Les premiers habitants en français](episodes/02-ang-mga-unang-tao/ang-mga-unang-tao-fr.pdf) · [Découpage et sources](episodes/02-ang-mga-unang-tao/README.md) · [Dessins sans bulles](episodes/02-ang-mga-unang-tao/panels/)
+
 ## Épisode 01 · Ang lawa
 
 Igo prétend que la mer arrivait autrefois devant sa porte. Lira lui demande une preuve. La réponse se cache dans les couches de boue du lac… et dans un bol d’eau.
@@ -39,7 +45,7 @@ imv comics/episodes/00-ang-nawawalang-daan/panels/*.png comics/bible/characters/
 | 0 · Pilote | Duo, repères graphiques, trois planches, PDF et lecteur GitHub Pages en tagal, en anglais et en français | Première version prête |
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la première planche comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
-| 3 · Première série | Épisodes 2 à 4, puis bilan des retours sur le rythme, le vocabulaire et les sources | À produire |
+| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), puis épisodes 3 et 4. Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisode 02 prêt pour relecture. Prochain récit prévu, *Ang plakang tanso*. |
 | 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | À produire |
 | 5 · Album | Assembler 96 pages de récit par langue, hors pilote, couverture et dossier documentaire | À préparer |
 
@@ -50,7 +56,7 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 | Nº | Titre de travail | Question de départ | Livre |
 |---|---|---|---|
 | 01 | Ang lawa | Comment savoir si l’eau a été salée ici ? | I.5–6 |
-| 02 | Ang mga unang tao | Comment raconter la vie des premiers habitants sans fouilles à Biñan ? | II.6–8 |
+| 02 | Ang mga unang tao | Quel visage donner aux premiers habitants de Biñan quand les indices manquent ? | II.6–8 |
 | 03 | Ang plakang tanso | Pourquoi faire graver une quittance sur du cuivre ? | III.1–2, 8 |
 | 04 | Ang batang si Pepe | À quoi ressemblait une journée d’école du jeune Rizal ? | IV.7 |
 | 05 | Ang baha | Pourquoi les marchands de 1931 allaient-ils de maison en maison en barque ? | V, encadré « Pamimili sakay ng bangka » |
@@ -79,13 +85,14 @@ uv run comics/build_comic.py
 uv run comics/build_comic.py --lang tl
 uv run comics/build_comic.py --check
 uv run comics/build_comic.py comics/episodes/01-ang-lawa --compact
+uv run comics/build_comic.py comics/episodes/02-ang-mga-unang-tao --compact
 ```
 
 Sans argument, le script compose le pilote. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
 
 ### Tester et publier le lecteur
 
-Depuis la racine du dépôt, démarrer un serveur local puis ouvrir [Ang lawa](http://127.0.0.1:8000/comics/?episode=01&lang=fr) ou [le pilote](http://127.0.0.1:8000/comics/?lang=fr&page=2). Le navigateur charge les fichiers JSON par HTTP. Le menu jaune change d’épisode et conserve la langue. Les anciens liens sans paramètre `episode` ouvrent toujours le pilote.
+Depuis la racine du dépôt, démarrer un serveur local puis ouvrir [Ang mga unang tao](http://127.0.0.1:8000/comics/?episode=02&lang=fr), [Ang lawa](http://127.0.0.1:8000/comics/?episode=01&lang=fr) ou [le pilote](http://127.0.0.1:8000/comics/?lang=fr&page=2). Le navigateur charge les fichiers JSON par HTTP. Le menu jaune et le lien en fin d’épisode conservent la langue choisie. Les anciens liens sans paramètre `episode` ouvrent toujours le pilote.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -121,7 +128,8 @@ comics/
 │   │   ├── reader.json          navigation et textes alternatifs
 │   │   ├── translations/        un fichier JSON par langue
 │   │   └── *.pdf                éditions de lecture
-│   └── 01-ang-lawa/             huit planches, trois langues et sources
+│   ├── 01-ang-lawa/             huit planches, trois langues et sources
+│   └── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
