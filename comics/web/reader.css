@@ -78,7 +78,9 @@ aside { position: sticky; top: calc(var(--head) + 35px); padding-top: 8px }
   display: inline-block; color: var(--ink); background: var(--gold);
   font-size: .74rem; font-weight: 800; letter-spacing: .11em;
   text-transform: uppercase; padding: 4px 11px; transform: rotate(-2deg);
+  border: none; cursor: pointer; max-width: 100%; field-sizing: content;
 }
+.issue option { text-transform: none; font-size: .94rem; background: var(--paper) }
 .issue:empty { display: none }
 h1 {
   margin: 18px 0 12px; font: clamp(43px, 4.4vw, 58px)/.99 Bangers, sans-serif;
@@ -87,7 +89,13 @@ h1 {
 .byline { color: #43565b; font: 700 1.1rem Comic, sans-serif }
 #hint { margin-top: 20px; font-size: .86rem; color: #43565b; max-width: 32ch }
 body.silent #hint { visibility: hidden }
-nav { border-top: 1px solid var(--rule); margin-top: 28px; padding-top: 14px; display: grid; gap: 4px }
+nav {
+  border-top: 1px solid var(--rule); margin-top: 28px; padding: 14px 5px 5px;
+  display: grid; gap: 4px; position: relative; overflow-y: auto;
+  max-height: max(265px, calc(100dvh - 415px)); scrollbar-width: thin;
+}
+nav:has(button:nth-child(5)) .thumb { width: min(25%, clamp(47px, 19dvh - 100px, 61px)) }
+nav:has(button:nth-child(5)) button { margin-block: 3px }
 nav button {
   display: flex; align-items: center; gap: 13px; font-weight: 680;
   font-size: .94rem; text-align: left; line-height: 1.2; margin-block: 5px;
@@ -121,6 +129,12 @@ footer { margin: 16px 3px; font-size: .9rem; color: #394d53 }
 footer strong { display: block; color: var(--red); margin-bottom: 3px }
 footer a { text-underline-offset: 3px; text-decoration-color: var(--rule) }
 footer a:hover { color: var(--sea) }
+footer .continue {
+  display: block; width: fit-content; margin: 15px 0 0; padding: 10px 14px;
+  background: var(--gold); color: var(--ink); font-weight: 750; text-decoration: none;
+  border-radius: 6px;
+}
+footer .continue:hover { color: white; background: var(--sea) }
 .pager:not([hidden]) {
   display: flex; align-items: center; justify-content: space-between;
   padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 650; font-size: .94rem;

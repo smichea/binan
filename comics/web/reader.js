@@ -1,4 +1,21 @@
-const folder = './episodes/00-ang-nawawalang-daan/';
+const episodes = {
+  '00': {
+    folder: '00-ang-nawawalang-daan',
+    tl: 'Ang nawawalang daan',
+    en: 'The Missing Road',
+    fr: 'Le chemin oublié',
+  },
+  '01': { folder: '01-ang-lawa', tl: 'Ang lawa', en: 'The Lake', fr: 'Le lac' },
+  '02': {
+    folder: '02-ang-mga-unang-tao',
+    tl: 'Ang mga unang tao',
+    en: 'The First People',
+    fr: 'Les premiers habitants',
+  },
+};
+const params = new URLSearchParams(location.search);
+const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '00';
+const folder = './episodes/' + episodes[issue].folder + '/';
 const ui = {
   tl: {
     lang: 'Wika',
@@ -13,21 +30,8 @@ const ui = {
     close: 'Isara',
     zoom: 'Palakihin ang larawan',
     hint: 'Pumili ng larawan para mabasa ang teksto sa mas malaking titik.',
-    scenes: ['Sa may lawa', 'Ang plaka', 'Ang bapor'],
-    images: [
-      'Nakatayo sina Lira at Igo sa tabi ng lawa.',
-      'Itinuturo ng daliri ang asul sa mapa.',
-      'Natawa si Igo.',
-      'Ipinakita ni Lira ang larawan ng isang plaka.',
-      'Lulan ng bangka ang mga sagwan, banga at basket.',
-      'Inuukitan ang isang plakang tanso.',
-      'Niyakap ng isang ina ang anak niya.',
-      'May tanong si Igo tungkol sa plaka.',
-      'Naghihintay ang batang si Rizal sa pantalan.',
-      'Kumakaway siya mula sa bapor.',
-      'Gumuguhit ng puting daan sa tubig ang bapor.',
-      'Gumuhit si Lira ng pulang linya sa lawa sa mapa.',
-    ],
+    episodes: 'Mga kuwento',
+    continue: 'Susunod na kuwento',
   },
   en: {
     lang: 'Language',
@@ -42,21 +46,8 @@ const ui = {
     close: 'Close',
     zoom: 'Enlarge panel',
     hint: 'Select a panel to read the dialogue in larger type.',
-    scenes: ['The lakeshore', 'The copper plate', 'The steamboat'],
-    images: [
-      'Lira and Igo look out over the lake.',
-      'A finger points to the blue on the map.',
-      'Igo laughs.',
-      'Lira shows him a picture of a copper plate.',
-      'Paddlers carry jars and baskets across the lake.',
-      'A hand engraves the copper.',
-      'A mother hugs her child.',
-      'Igo has a question about the plate.',
-      'Young Rizal waits at the landing.',
-      'He waves from the steamer.',
-      'The wake traces a white path over the water.',
-      'Lira draws a dashed red line across the lake on her map.',
-    ],
+    episodes: 'Episodes',
+    continue: 'Next episode',
   },
   fr: {
     lang: 'Langue',
@@ -71,21 +62,8 @@ const ui = {
     close: 'Fermer',
     zoom: 'Agrandir la case',
     hint: 'Sélectionnez une case pour lire le texte en grand.',
-    scenes: ['Au bord du lac', 'La plaque de cuivre', 'Le bateau à vapeur'],
-    images: [
-      'Lira et Igo contemplent le lac.',
-      'Un doigt montre le bleu de la carte.',
-      'Igo rit.',
-      'Lira lui montre une image de la plaque.',
-      'Des bateliers transportent des jarres et des paniers.',
-      'Une main grave le cuivre.',
-      'Une mère serre son enfant dans ses bras.',
-      'Igo interroge Lira sur la plaque.',
-      'Le jeune Rizal attend sur le ponton.',
-      'Il salue depuis le bateau.',
-      'Le sillage trace un chemin blanc sur le lac.',
-      'Lira dessine un trait rouge en pointillés sur sa carte.',
-    ],
+    episodes: 'Épisodes',
+    continue: 'Épisode suivant',
   },
 };
 
@@ -103,7 +81,7 @@ const json = async (path) => {
 const languages = Object.keys(ui);
 const measure = document.createElement('canvas').getContext('2d');
 const dialog = $('#detail');
-let book, translations, palette, page, language, labels, strings, noticeTimer;
+let book, translations, descriptions, palette, page, language, labels, strings, noticeTimer;
 
 // Follow the same four rounded sides as bubble() in build_comic.py.
 function balloonPath([x, y, w, h], [tx, ty]) {
@@ -186,7 +164,7 @@ function panelButton(panel, number) {
   const button = document.createElement('button');
   button.dataset.panel = panel.id;
   button.className = 'panel' + (w > 600 ? ' wide' : '');
-  const description = labels.images[number];
+  const description = descriptions[language].images[number];
   const drawing = svg('svg', { viewBox: '0 0 ' + w + ' ' + h, class: 'drawing', 'aria-hidden': 'true' });
   const src = panel.art ?? book.pages[page].art;
   const rect = panel.art ? { x: 0, y: 0, width: w, height: h } : { x: -x, y: -y, width: 1024, height: 1536 };
@@ -196,12 +174,12 @@ function panelButton(panel, number) {
   panel.lines.forEach((line) => drawLine(group, line));
   drawing.append(art, group);
   button.append(drawing);
-  const words = panel.lines.map(({ key }) => {
+  const words = panel.lines.map(({ key, to }) => {
     const name = key.split('.')[1];
-    const speaker = ['lira', 'igo'].includes(name) ? name[0].toUpperCase() + name.slice(1) : '';
     const p = document.createElement('p');
-    if (speaker) {
+    if (to && name) {
       const b = document.createElement('b');
+      const speaker = descriptions[language].speakers?.[name] ?? name[0].toUpperCase() + name.slice(1);
       b.textContent = speaker + ' ';
       p.append(b);
     }
@@ -230,11 +208,23 @@ function labelButton(selector, title) {
 }
 
 function render() {
+  $('#notice').textContent = '';
   labels = ui[language];
   strings = translations[language];
   document.documentElement.lang = language;
   document.title = strings.title + ' · ' + book.series;
-  $('#issue').textContent = strings.issue + ' ' + book.number;
+  const picker = $('#issue');
+  picker.setAttribute('aria-label', labels.episodes);
+  picker.replaceChildren(
+    ...Object.keys(episodes).map((id) => {
+      const option = new Option(id + ' · ' + episodes[id][language], id);
+      if (id === issue) {
+        option.textContent = strings.issue + ' ' + book.number;
+        option.selected = true;
+      }
+      return option;
+    }),
+  );
   $('#episode').textContent = strings.title;
   $('#hint').textContent = labels.hint;
   for (const picker of document.querySelectorAll('.languages')) {
@@ -254,10 +244,18 @@ function render() {
   }
   $('#chapters').setAttribute('aria-label', labels.page);
   [...$('#chapters').children].forEach((btn, i) => {
-    btn.lastElementChild.textContent = labels.scenes[i];
+    btn.lastElementChild.textContent = descriptions[language].scenes[i];
     if (page === i) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
   });
+  const currentButton = $('#chapters [aria-current]');
+  const menu = $('#chapters');
+  if (
+    currentButton.offsetTop < menu.scrollTop ||
+    currentButton.offsetTop + currentButton.offsetHeight > menu.scrollTop + menu.clientHeight
+  ) {
+    menu.scrollTop = currentButton.offsetTop - (menu.clientHeight - currentButton.offsetHeight) / 2;
+  }
   const current = book.pages[page];
   const start = book.pages.slice(0, page).reduce((n, p) => n + p.panels.length, 0);
   $('#art').replaceChildren(...current.panels.map((panel, i) => panelButton(panel, start + i)));
@@ -267,6 +265,15 @@ function render() {
   if (current.credit_url) note.href = current.credit_url;
   note.textContent = strings[current.footer + '.note'];
   $('#note').replaceChildren(head, note);
+  const series = Object.keys(episodes).sort();
+  const following = series[series.indexOf(issue) + 1];
+  if (following && page === book.pages.length - 1) {
+    const link = document.createElement('a');
+    link.className = 'continue';
+    link.href = '?episode=' + following + '&lang=' + language;
+    link.textContent = labels.continue + ' · ' + episodes[following][language] + ' →';
+    $('#note').append(link);
+  }
   $('#prev').disabled = page === 0;
   $('#prev span').textContent = labels.prev;
   $('#next span').textContent = page === book.pages.length - 1 ? labels.first : labels.next;
@@ -315,17 +322,18 @@ async function share() {
 }
 
 async function init() {
-  const [story, colors, texts] = await Promise.all([
+  const [story, colors, texts, details] = await Promise.all([
     json(folder + 'dialogues.json'),
     json('./bible/palette.json'),
     Promise.all(languages.map((lang) => json(folder + 'translations/' + lang + '.json'))),
+    json(folder + 'reader.json'),
     document.fonts.load('700 100px Comic'),
   ]);
   book = story;
+  descriptions = details;
   palette = colors;
   translations = Object.fromEntries(languages.map((lang, i) => [lang, texts[i]]));
   measure.font = '700 100px Comic';
-  const params = new URLSearchParams(location.search);
   let saved;
   try {
     saved = localStorage.getItem('binan-lang');
@@ -341,7 +349,7 @@ async function init() {
     const button = document.createElement('button');
     const preview = document.createElement('span');
     preview.className = 'thumb';
-    preview.style.backgroundImage = 'url("' + artwork(art) + '")';
+    preview.style.backgroundImage = 'url("' + artwork(art).replace(/\.webp$/, '-thumb.webp') + '")';
     const number = document.createElement('b');
     number.textContent = i + 1;
     preview.append(number);
@@ -357,6 +365,14 @@ async function init() {
     button.addEventListener('click', () => chooseLanguage(button.lang));
   }
   $('#share').addEventListener('click', share);
+  $('#issue').addEventListener('change', (event) => {
+    const url = new URL(location.href);
+    url.searchParams.set('episode', event.target.value);
+    url.searchParams.set('lang', language);
+    url.searchParams.delete('page');
+    event.target.value = issue;
+    location.assign(url);
+  });
   $('#speech').addEventListener('click', (event) => {
     const silent = document.body.classList.toggle('silent');
     event.currentTarget.setAttribute('aria-pressed', !silent);

@@ -9,6 +9,7 @@ import json
 from io import BytesIO
 from pathlib import Path
 
+from PIL import Image
 from reportlab import rl_config
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
@@ -164,7 +165,18 @@ def furniture(c, book, page, number, strings):
         c.linkURL(page["credit_url"], (55, 27, 986, 66), relative=1, thickness=0)
 
 
-def render(folder, book, language):
+def page_image(path, compact):
+    """Keep vector lettering separate from the optional JPEG stream in the PDF."""
+    if not compact:
+        return ImageReader(str(path))
+    data = BytesIO()
+    with Image.open(path) as image:
+        image.convert("RGB").save(data, format="JPEG", quality=94, subsampling=0)
+    data.seek(0)
+    return ImageReader(data)
+
+
+def render(folder, book, language, compact=False):
     strings = read(language)
     required = ["issue", "title"]
     for page in book["pages"]:
@@ -182,7 +194,8 @@ def render(folder, book, language):
         c.scale(SCALE, SCALE)
         furniture(c, book, page, number, strings)
         art = folder / "panels" / page["art"]
-        aw, ah = ImageReader(str(art)).getSize()
+        drawing = page_image(art, compact)
+        aw, ah = drawing.getSize()
         for panel in page["panels"]:
             x, y, w, h = panel["rect"]
             if min(x, y) < 0 or min(w, h) <= 0 or x + w > aw or y + h > ah:
@@ -193,10 +206,10 @@ def render(folder, book, language):
             c.clipPath(clip, stroke=0)
             if "art" in panel:
                 c.drawImage(
-                    str(folder / "panels" / panel["art"]), ART_X + x, HEIGHT - ART_Y - y - h, w, h
+                    page_image(folder / "panels" / panel["art"], compact), ART_X + x, HEIGHT - ART_Y - y - h, w, h
                 )
             else:
-                c.drawImage(str(art), ART_X, HEIGHT - ART_Y - ah, aw, ah)
+                c.drawImage(drawing, ART_X, HEIGHT - ART_Y - ah, aw, ah)
             c.restoreState()
             for item in panel["lines"]:
                 add_line(c, item, strings[item["key"]], panel["rect"])
@@ -210,6 +223,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, default=PILOT, nargs="?")
     parser.add_argument("--check", action="store_true", help="Render and validate without writing.")
+    parser.add_argument("--compact", action="store_true", help="Embed full-resolution JPEGs in reading PDFs.")
     parser.add_argument("--lang", help="Render one language by filename stem, e.g. tl.")
     args = parser.parse_args()
     for alias, filename in [(BODY, "ComicNeue-Bold.ttf"), (DISPLAY, "Bangers-Regular.ttf")]:
@@ -223,7 +237,7 @@ def main():
     results = {}
     for language in translations:
         path = args.folder / f"{book['slug']}-{language.stem}.pdf"
-        results[path] = render(args.folder, book, language)
+        results[path] = render(args.folder, book, language, args.compact)
         print(f"OK {path.name} ({len(book['pages'])} pages)")
     if not args.check:
         for path, data in results.items():
