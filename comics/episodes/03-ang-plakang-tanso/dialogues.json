@@ -6,6 +6,11 @@
     {
       "art": "01.png",
       "footer": "p1",
+      "book": {
+        "chapter": "VIII",
+        "tl": 167,
+        "en": 151
+      },
       "panels": [
         {
           "id": "p1a",
@@ -121,6 +126,11 @@
     {
       "art": "02.png",
       "footer": "p2",
+      "book": {
+        "chapter": "III",
+        "tl": 64,
+        "en": 53
+      },
       "panels": [
         {
           "id": "p2a",
@@ -249,6 +259,11 @@
     {
       "art": "03.png",
       "footer": "p3",
+      "book": {
+        "chapter": "III",
+        "tl": 62,
+        "en": 52
+      },
       "panels": [
         {
           "id": "p3a",
@@ -349,7 +364,11 @@
     {
       "art": "04.png",
       "footer": "p4",
-      "credit_url": "https://commons.wikimedia.org/wiki/File:Laguna_Copper-Plate_Inscription,_c._10th_Century_AD_(32154734813).jpg",
+      "book": {
+        "chapter": "III",
+        "tl": 62,
+        "en": 52
+      },
       "panels": [
         {
           "id": "p4a",
@@ -462,6 +481,11 @@
     {
       "art": "05.png",
       "footer": "p5",
+      "book": {
+        "chapter": "III",
+        "tl": 61,
+        "en": 51
+      },
       "panels": [
         {
           "id": "p5a",
@@ -562,6 +586,11 @@
     {
       "art": "06.png",
       "footer": "p6",
+      "book": {
+        "chapter": "III",
+        "tl": 74,
+        "en": 62
+      },
       "panels": [
         {
           "id": "p6a",
@@ -652,6 +681,11 @@
     {
       "art": "07.png",
       "footer": "p7",
+      "book": {
+        "chapter": "III",
+        "tl": 63,
+        "en": 53
+      },
       "panels": [
         {
           "id": "p7a",
@@ -764,6 +798,11 @@
     {
       "art": "08.png",
       "footer": "p8",
+      "book": {
+        "chapter": "VIII",
+        "tl": 168,
+        "en": 152
+      },
       "panels": [
         {
           "id": "p8a",

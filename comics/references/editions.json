@@ -1,0 +1,17 @@
+{
+  "tl": {
+    "edition": "tl",
+    "label": "Ang Aklat ng Biñan · Kabanata {chapter} · p. {page}",
+    "url": "https://smichea.github.io/binan/book/word/history_tagalog.pdf"
+  },
+  "en": {
+    "edition": "en",
+    "label": "The Book of Biñan · Chapter {chapter} · p. {page}",
+    "url": "https://smichea.github.io/binan/book/word/history_english.pdf"
+  },
+  "fr": {
+    "edition": "en",
+    "label": "The Book of Biñan · Édition anglaise · Chapitre {chapter} · p. {page}",
+    "url": "https://smichea.github.io/binan/book/word/history_english.pdf"
+  }
+}

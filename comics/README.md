@@ -28,6 +28,8 @@ Le sélecteur conserve la planche en cours. Sélectionner une case pour lire le 
 
 ## Feuille de route
 
+Chaque planche de la série se termine par un seul renvoi au livre. Choisir un passage, une carte ou une photo qui prolonge la scène. Donner au lecteur un détail à chercher sans lui dévoiler la réponse. Garder les sources et les crédits dans le README de l’épisode.
+
 | Étape | Livrable | État |
 |---|---|---|
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
@@ -62,6 +64,12 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 3. Dessiner avec la [bible graphique](bible/style.md), les [références documentaires](references/README.md) et les [consignes du pilote](references/prompts.md). Conserver les originaux muets dans `panels/`.
 4. Écrire les répliques en tagal, les jouer à voix haute, puis adapter les autres langues. Régler les retours à la ligne dans `translations/` et les positions communes dans `dialogues.json`. Chaque langue dispose de ses propres lignes et partage le même dessin.
 5. Générer les PDF. Contrôler les queues de bulles, les yeux, les mains et les dates. Faire relire le récit, puis terminer par une question que le lecteur peut explorer dans son quartier.
+
+### Relier une planche au livre
+
+Dans chaque page de `dialogues.json`, renseigner `book` avec le chapitre et la pagination de chacune des deux éditions publiées. Pour l’expérience du bol, par exemple, le renvoi est `{"chapter":"I","tl":28,"en":24}`. La courte invitation à lire se traduit dans la clé `p6.note` de chaque langue.
+
+Le lecteur et les PDF utilisent [la liste des éditions](references/editions.json). Le tagal ouvre *Ang Aklat ng Biñan*. L’anglais et le français ouvrent *The Book of Biñan*. Si le livre est remis en pages, vérifier les numéros dans chaque édition, corriger les renvois et régénérer les PDF des épisodes concernés.
 
 ### Refaire les PDF
 

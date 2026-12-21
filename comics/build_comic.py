@@ -130,7 +130,7 @@ def add_line(c, item, translation, bounds):
         lettering(c, translation, (x + 15, y + 5, w - 30, h - 10), 26, 22)
 
 
-def furniture(c, book, page, number, strings):
+def furniture(c, book, page, number, strings, edition):
     c.setFillColor(COLORS["paper"])
     c.rect(0, 0, WIDTH, HEIGHT, fill=1, stroke=0)
     # A sun reflected on the water, repeated as a small series mark.
@@ -156,13 +156,12 @@ def furniture(c, book, page, number, strings):
     c.setFillColor(COLORS["red"])
     c.circle(1033, 57, 32, fill=1, stroke=0)
     lettering(c, str(number), (1003, HEIGHT - 84, 60, 53), 39, 23, DISPLAY, "paper")
-    prefix = page["footer"]
-    lettering(
-        c, strings[prefix + ".head"].upper(), (55, 1654, 932, 33), 23, 18, BODY, "red", "left"
-    )
-    lettering(c, strings[prefix + ".note"], (55, 1684, 932, 39), 25, 20, BODY, "ink", "left")
-    if page.get("credit_url"):
-        c.linkURL(page["credit_url"], (55, 27, 986, 66), relative=1, thickness=0)
+    ref = page["book"]
+    target = ref[edition["edition"]]
+    label = edition["label"].format(chapter=ref["chapter"], page=target)
+    lettering(c, label.upper(), (55, 1654, 932, 33), 23, 18, BODY, "red", "left")
+    lettering(c, strings[page["footer"] + ".note"], (55, 1684, 932, 39), 25, 20, BODY, "ink", "left")
+    c.linkURL(f'{edition["url"]}#page={target}', (55, 27, 986, 96), relative=1, thickness=0)
 
 
 def page_image(path, compact):
@@ -178,9 +177,11 @@ def page_image(path, compact):
 
 def render(folder, book, language, compact=False):
     strings = read(language)
+    editions = read(ROOT / "references/editions.json")
+    edition = editions.get(language.stem, editions["en"])
     required = ["issue", "title"]
     for page in book["pages"]:
-        required.extend(page["footer"] + part for part in (".head", ".note"))
+        required.append(page["footer"] + ".note")
         required.extend(item["key"] for panel in page["panels"] for item in panel["lines"])
     if len(set(required)) != len(required):
         raise ValueError("Duplicate dialogue key")
@@ -192,7 +193,7 @@ def render(folder, book, language, compact=False):
     c.setAuthor("Sébastien Michéa")
     for number, page in enumerate(book["pages"], 1):
         c.scale(SCALE, SCALE)
-        furniture(c, book, page, number, strings)
+        furniture(c, book, page, number, strings, edition)
         art = folder / "panels" / page["art"]
         drawing = page_image(art, compact)
         aw, ah = drawing.getSize()

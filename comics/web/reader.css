@@ -126,15 +126,15 @@ article {
 #art .drawing { height: 100% }
 body.silent .lettering, body.silent #words { display: none }
 footer { margin: 16px 3px; font-size: .9rem; color: #394d53 }
-footer strong { display: block; color: var(--red); margin-bottom: 3px }
+footer strong { display: block; color: var(--red); margin-bottom: 3px; text-wrap: balance }
 footer a { text-underline-offset: 3px; text-decoration-color: var(--rule) }
 footer a:hover { color: var(--sea) }
-footer .continue {
-  display: block; width: fit-content; margin: 15px 0 0; padding: 10px 14px;
+.continue {
+  display: block; width: fit-content; margin: 0 3px 15px; padding: 10px 14px;
   background: var(--gold); color: var(--ink); font-weight: 750; text-decoration: none;
   border-radius: 6px;
 }
-footer .continue:hover { color: white; background: var(--sea) }
+.continue:hover { color: white; background: var(--sea) }
 .pager:not([hidden]) {
   display: flex; align-items: center; justify-content: space-between;
   padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 650; font-size: .94rem;

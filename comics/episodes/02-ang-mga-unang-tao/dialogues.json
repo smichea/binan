@@ -6,6 +6,11 @@
     {
       "art": "01.png",
       "footer": "p1",
+      "book": {
+        "chapter": "II",
+        "tl": 57,
+        "en": 48
+      },
       "panels": [
         {
           "id": "p1a",
@@ -134,6 +139,11 @@
     {
       "art": "02.png",
       "footer": "p2",
+      "book": {
+        "chapter": "II",
+        "tl": 54,
+        "en": 45
+      },
       "panels": [
         {
           "id": "p2a",
@@ -238,12 +248,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://www.nationalmuseum.gov.ph/2022/02/04/angono-binangonan-petroglyphs/"
+      ]
     },
     {
       "art": "03.png",
       "footer": "p3",
+      "book": {
+        "chapter": "II",
+        "tl": 52,
+        "en": 44
+      },
       "panels": [
         {
           "id": "p3a",
@@ -355,12 +369,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://newsinfo.inquirer.net/435837/shards-of-ancient-jars-found-in-laguna-town"
+      ]
     },
     {
       "art": "04.png",
       "footer": "p4",
+      "book": {
+        "chapter": "II",
+        "tl": 56,
+        "en": 47
+      },
       "panels": [
         {
           "id": "p4a",
@@ -472,12 +490,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://www.researchgate.net/publication/370583804_Archaeological_Research_in_the_Laguna_de_Bay_Area_Philippines"
+      ]
     },
     {
       "art": "05.png",
       "footer": "p5",
+      "book": {
+        "chapter": "II",
+        "tl": 56,
+        "en": 47
+      },
       "panels": [
         {
           "id": "p5a",
@@ -573,6 +595,11 @@
     {
       "art": "06.png",
       "footer": "p6",
+      "book": {
+        "chapter": "II",
+        "tl": 58,
+        "en": 49
+      },
       "panels": [
         {
           "id": "p6a",
@@ -682,6 +709,11 @@
     {
       "art": "07.png",
       "footer": "p7",
+      "book": {
+        "chapter": "II",
+        "tl": 55,
+        "en": 46
+      },
       "panels": [
         {
           "id": "p7a",
@@ -793,6 +825,11 @@
     {
       "art": "08.png",
       "footer": "p8",
+      "book": {
+        "chapter": "II",
+        "tl": 52,
+        "en": 44
+      },
       "panels": [
         {
           "id": "p8a",
