@@ -41,6 +41,6 @@ Contemporary Biñan public market. Aling Nena is a friendly round middle-aged Fi
 
 ## Retouches des expressions
 
-Les premières cases des planches 2, 7 et 8 ont été regroupées pour la retouche dans ImageGen. Conserver le sourire de bienvenue de la planche 1. Sous la pluie, Aling Nena rappelle les enfants avec inquiétude, une main près de la bouche. Au retour, elle écoute, menton dans la main. Le bruit du couvercle la fait sursauter, une main sur la poitrine.
+Les premières cases des planches 2, 7 et 8 ont été regroupées pour la retouche dans ImageGen. Conserver le sourire de bienvenue de la planche 1. Sous la pluie, Aling Nena rappelle les enfants avec inquiétude, une main près de la bouche. Au retour, elle dispose les oranges en pyramide, les yeux baissés vers son étal. Le bruit du couvercle la fait sursauter, une main sur la poitrine.
 
 Deux autres cases ont été retouchées ensemble. Planche 6, case 4, Mila ferme les yeux de soulagement après avoir appelé le marchand. Planche 8, case 3, Igo lève un doigt avec le plus grand sérieux avant de sourire à la case suivante.
