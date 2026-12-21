@@ -13,6 +13,7 @@ const episodes = {
   '07': { folder: '07-ang-orasan', tl: 'Ang orasan', en: 'The Clock', fr: 'L’horloge' },
   '08': { folder: '08-sa-palengke', tl: 'Sa palengke', en: 'At the Market', fr: 'Au marché' },
   '09': { folder: '09-ang-unang-tren', tl: 'Ang unang tren', en: 'The First Train', fr: 'Le premier train' },
+  '10': { folder: '10-sa-dating-tubuhan', tl: 'Sa dating tubuhan', en: 'In the Old Cane Fields', fr: 'Les champs de canne' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
@@ -225,7 +226,7 @@ function render() {
   const picker = $('#issue');
   picker.setAttribute('aria-label', labels.episodes);
   picker.replaceChildren(
-    ...Object.keys(episodes).map((id) => {
+    ...Object.keys(episodes).sort().map((id) => {
       const option = new Option(id + ' · ' + episodes[id][language], id);
       if (id === issue) {
         option.textContent = strings.issue + ' ' + book.number;
