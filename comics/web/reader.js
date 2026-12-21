@@ -6,6 +6,7 @@ const episodes = {
     en: 'The First People',
     fr: 'Les premiers habitants',
   },
+  '03': { folder: '03-ang-plakang-tanso', tl: 'Ang plakang tanso', en: 'The Copper Plate', fr: 'La plaque de cuivre' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';

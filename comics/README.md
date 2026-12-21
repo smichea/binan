@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 03 · Ang plakang tanso
+
+Igo a perdu le reçu des gâteaux de la fête de l’école. Comment un autre reçu a-t-il pu survivre plus de mille ans au bord du lac ?
+
+Huit planches · [Ang plakang tanso en tagal](episodes/03-ang-plakang-tanso/ang-plakang-tanso-tl.pdf) · [The Copper Plate en anglais](episodes/03-ang-plakang-tanso/ang-plakang-tanso-en.pdf) · [La plaque de cuivre en français](episodes/03-ang-plakang-tanso/ang-plakang-tanso-fr.pdf) · [Découpage et sources](episodes/03-ang-plakang-tanso/README.md) · [Dessins sans bulles](episodes/03-ang-plakang-tanso/panels/)
+
 ## Épisode 02 · Ang mga unang tao
 
 L’exposition de l’école ouvre demain. Sur le tableau de Lira, tout est prêt, sauf le visage d’un enfant. Les gravures d’Angono ou les jarres de Bay aideront-elles Igo à trouver un modèle ?
@@ -26,7 +32,7 @@ Le sélecteur conserve la planche en cours. Sélectionner une case pour lire le 
 |---|---|---|
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
-| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), puis épisodes 3 et 4. Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisode 02 prêt pour relecture. Prochain récit prévu, *Ang plakang tanso*. |
+| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md), puis épisode 4. Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 et 03 prêts pour relecture. Prochain récit prévu, *Ang batang si Pepe*. |
 | 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | À produire |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
@@ -67,6 +73,7 @@ uv run comics/build_comic.py --lang tl
 uv run comics/build_comic.py --check
 uv run comics/build_comic.py comics/episodes/01-ang-lawa --compact
 uv run comics/build_comic.py comics/episodes/02-ang-mga-unang-tao --compact
+uv run comics/build_comic.py comics/episodes/03-ang-plakang-tanso --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -108,7 +115,8 @@ comics/
 │   │   ├── reader.json          navigation et textes alternatifs
 │   │   ├── translations/        un fichier JSON par langue
 │   │   └── *.pdf                éditions de lecture
-│   └── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
+│   ├── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
+│   └── 03-ang-plakang-tanso/   huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
