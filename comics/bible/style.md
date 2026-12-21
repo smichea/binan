@@ -1,6 +1,6 @@
 # Bible graphique · Version 1
 
-Le style retenu le 20 décembre 2026 est celui des trois planches du pilote. La [fiche de Lira et Igo](characters/lira-igo.png) fixe le dessin des enfants. La [première planche](../episodes/00-ang-nawawalang-daan/panels/01.png) fixe le traitement de la lumière et des décors. Pour chaque nouvel épisode, repartir de ces originaux pour éviter qu’un petit écart ne s’amplifie d’une génération à la suivante.
+Le style retenu le 20 décembre 2026 est celui des trois planches du pilote. La [fiche de Lira et Igo](characters/lira-igo.png) fixe le dessin des enfants. La [première planche](style-reference.png) fixe le traitement de la lumière et des décors. Pour chaque nouvel épisode, repartir de ces originaux pour éviter qu’un petit écart ne s’amplifie d’une génération à la suivante.
 
 ## Dessiner Biñan
 

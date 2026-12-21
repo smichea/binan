@@ -1,10 +1,4 @@
 const episodes = {
-  '00': {
-    folder: '00-ang-nawawalang-daan',
-    tl: 'Ang nawawalang daan',
-    en: 'The Missing Road',
-    fr: 'Le chemin oublié',
-  },
   '01': { folder: '01-ang-lawa', tl: 'Ang lawa', en: 'The Lake', fr: 'Le lac' },
   '02': {
     folder: '02-ang-mga-unang-tao',
@@ -14,7 +8,12 @@ const episodes = {
   },
 };
 const params = new URLSearchParams(location.search);
-const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '00';
+const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
+if (params.has('episode') && params.get('episode') !== issue) {
+  params.set('episode', issue);
+  params.delete('page');
+  history.replaceState(null, '', '?' + params + location.hash);
+}
 const folder = './episodes/' + episodes[issue].folder + '/';
 const ui = {
   tl: {
