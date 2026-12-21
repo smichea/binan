@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 05 · Ang baha
+
+Qui est Suki ? Pour le découvrir, Igo va avoir besoin d’une cuillère en bois et de l’histoire de la crue de 1931.
+
+Huit planches · [Ang baha en tagal](episodes/05-ang-baha/ang-baha-tl.pdf) · [The Flood en anglais](episodes/05-ang-baha/ang-baha-en.pdf) · [La crue en français](episodes/05-ang-baha/ang-baha-fr.pdf) · [Découpage et sources](episodes/05-ang-baha/README.md) · [Dessins sans bulles](episodes/05-ang-baha/panels/)
+
 ## Épisode 04 · Ang batang si Pepe
 
 Igo veut vivre une journée comme José Rizal à neuf ans. Le premier défi l’attend à quatre heures du matin. Et que va-t-il faire des deux mots latins que Lira lui apprend ?
@@ -40,7 +46,7 @@ Chaque planche de la série se termine par un seul renvoi au livre. Choisir un p
 |---|---|---|
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
-| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 prêts pour relecture. Prochain récit prévu, *Ang baha*. |
+| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. [Ang baha](episodes/05-ang-baha/README.md) prêt pour relecture. Prochain récit prévu, *Ang digmaan*. |
 | 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | À produire |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
@@ -89,6 +95,7 @@ uv run comics/build_comic.py comics/episodes/01-ang-lawa --compact
 uv run comics/build_comic.py comics/episodes/02-ang-mga-unang-tao --compact
 uv run comics/build_comic.py comics/episodes/03-ang-plakang-tanso --compact
 uv run comics/build_comic.py comics/episodes/04-ang-batang-si-pepe --compact
+uv run comics/build_comic.py comics/episodes/05-ang-baha --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -132,7 +139,8 @@ comics/
 │   │   └── *.pdf                éditions de lecture
 │   ├── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
 │   ├── 03-ang-plakang-tanso/    huit planches, trois langues et sources
-│   └── 04-ang-batang-si-pepe/   huit planches, trois langues et sources
+│   ├── 04-ang-batang-si-pepe/   huit planches, trois langues et sources
+│   └── 05-ang-baha/               huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
