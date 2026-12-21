@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 08 · Sa palengke
+
+Igo se lève avant l’aube pour acheter le premier puto de la journée. Au marché, Aling Nena l’envoie chez une pâtissière de San Vicente. Qui a bien pu le devancer ?
+
+Huit planches · [Sa palengke en tagal](episodes/08-sa-palengke/sa-palengke-tl.pdf) · [At the Market en anglais](episodes/08-sa-palengke/sa-palengke-en.pdf) · [Au marché en français](episodes/08-sa-palengke/sa-palengke-fr.pdf) · [Découpage et sources](episodes/08-sa-palengke/README.md) · [Dessins sans bulles](episodes/08-sa-palengke/panels/)
+
 ## Épisode 07 · Ang orasan
 
 Pour dessiner Biñan en 1870, Igo copie le clocher qui se dresse devant lui. Pourquoi y ajoute-t-il une horloge ?
@@ -59,7 +65,7 @@ Chaque planche de la série se termine par un seul renvoi au livre. Choisir un p
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
 | 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. |
-| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) prêt pour relecture. Prochain récit prévu, *Sa palengke*. |
+| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) publié. [Sa palengke](episodes/08-sa-palengke/README.md) prêt pour relecture. Prochain récit prévu, *Ang unang tren*. |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
 ### Saison 1 · Douze enquêtes de huit pages
@@ -75,7 +81,7 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 | 05 | Ang baha | Pourquoi les marchands de 1931 allaient-ils de maison en maison en barque ? | V, encadré « Pamimili sakay ng bangka » |
 | 06 | Ang digmaan | Comment une famille se procurait-elle de quoi manger pendant l’Occupation ? | VI.2 et projet de mémoire orale, VIII.3 |
 | 07 | Ang orasan | Pourquoi l’église est-elle plus jeune que certaines maisons de la place ? | IV.7, VII.3 |
-| 08 | Sa palengke | Qui se lève le premier pour fabriquer le puto de Biñan ? | VIII.1–3 |
+| 08 | Sa palengke | Qui a réservé le premier puto de la journée ? | VIII.1–3, V.7 |
 | 09 | Ang unang tren | Quel chemin prenait-on avant le chemin de fer ? | IX.1–2 |
 | 10 | Sa dating tubuhan | Où sont passés les champs de canne à sucre ? | VII.5, X.1–3 |
 | 11 | Ang baklad | À qui appartient l’eau entre les piquets des pêcheurs ? | X.5, XI.4 |
@@ -110,6 +116,7 @@ uv run comics/build_comic.py comics/episodes/04-ang-batang-si-pepe --compact
 uv run comics/build_comic.py comics/episodes/05-ang-baha --compact
 uv run comics/build_comic.py comics/episodes/06-ang-digmaan --compact
 uv run comics/build_comic.py comics/episodes/07-ang-orasan --compact
+uv run comics/build_comic.py comics/episodes/08-sa-palengke --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -156,7 +163,8 @@ comics/
 │   ├── 04-ang-batang-si-pepe/   huit planches, trois langues et sources
 │   ├── 05-ang-baha/             huit planches, trois langues et sources
 │   ├── 06-ang-digmaan/          huit planches, trois langues et sources
-│   └── 07-ang-orasan/           huit planches, trois langues et sources
+│   ├── 07-ang-orasan/           huit planches, trois langues et sources
+│   └── 08-sa-palengke/          huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
