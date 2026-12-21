@@ -15,7 +15,7 @@ Igo découvre un billet de mille pesos. De quoi remplir combien de bols de riz ?
 | [5 · Deux patates douces](panels/05.png) | La voisine a deux patates douces et cherche du bois. | VI | 122 | 108 |
 | [6 · Trois bols](panels/06.png) | Les voisins mettent leurs provisions en commun. | VIII | 166 | 150 |
 | [7 · Qui était Tomas ?](panels/07.png) | Lira explique ce qu’elle a imaginé. | VI | 133 | 119 |
-| [8 · La première question](panels/08.png) | Igo veut savoir avec qui son invitée mangeait. | VIII | 168 | 152 |
+| [8 · La première question](panels/08.png) | Igo repense aux trois bols. Lola raconte comment sa petite sœur lui laissait la dernière cuillerée. | VIII | 168 | 152 |
 
 ## Sources et part d’invention
 
@@ -23,7 +23,7 @@ Le [chapitre VI, section 2](../../../book/raw_files/history.md#2-life-under-occu
 
 La planche 1 simplifie la [photo 38 du billet de mille pesos](../../../book/layout/images/wwii/occupation-1000-pesos-1945.jpg) conservé dans la National Numismatic Collection du National Museum of American History. Ce billet date de **1945**. Le retour en **1944** commence à la fin de la planche 2. La bourse de Tomas reste fermée et aucune somme ni ration n’est attribuée à sa famille. L’illustration 15 du livre, datée de 1943, est une reconstitution.
 
-Tomas, sa mère, le marchand, la voisine, l’arrière-grand-mère de Lira et tous les dialogues sont fictifs. L’entraide autour du *lugaw* est un choix de scénario. Le renvoi au *pospas* de Biñan permet de comparer les ingrédients de deux préparations à base de riz. La version française renvoie à l’édition anglaise du livre.
+Tomas, sa mère, le marchand, la voisine, l’arrière-grand-mère de Lira et tous les dialogues sont fictifs. Le souvenir de la dernière cuillerée est inventé. L’entraide autour du *lugaw* est un choix de scénario. Le renvoi au *pospas* de Biñan permet de comparer les ingrédients de deux préparations à base de riz. La version française renvoie à l’édition anglaise du livre.
 
 ## Lecture en classe
 
