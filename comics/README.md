@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 06 · Ang digmaan
+
+Combien de bols de riz pouvait-on acheter avec mille pesos ? Une histoire de cuisine pendant l’Occupation amène Igo à poser une autre question.
+
+Huit planches · [Ang digmaan en tagal](episodes/06-ang-digmaan/ang-digmaan-tl.pdf) · [The War en anglais](episodes/06-ang-digmaan/ang-digmaan-en.pdf) · [La guerre en français](episodes/06-ang-digmaan/ang-digmaan-fr.pdf) · [Découpage et sources](episodes/06-ang-digmaan/README.md) · [Dessins sans bulles](episodes/06-ang-digmaan/panels/)
+
 ## Épisode 05 · Ang baha
 
 Qui est Suki ? Pour le découvrir, Igo va avoir besoin d’une cuillère en bois et de l’histoire de la crue de 1931.
@@ -46,8 +52,8 @@ Chaque planche de la série se termine par un seul renvoi au livre. Choisir un p
 |---|---|---|
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
-| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. [Ang baha](episodes/05-ang-baha/README.md) prêt pour relecture. Prochain récit prévu, *Ang digmaan*. |
-| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | À produire |
+| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. |
+| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) prêt pour relecture. Prochain récit prévu, *Ang orasan*. |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
 ### Saison 1 · Douze enquêtes de huit pages
@@ -61,7 +67,7 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 | 03 | Ang plakang tanso | Pourquoi faire graver une quittance sur du cuivre ? | III.1–2, 8 |
 | 04 | Ang batang si Pepe | À quoi ressemblait une journée d’école du jeune Rizal ? | IV.7 |
 | 05 | Ang baha | Pourquoi les marchands de 1931 allaient-ils de maison en maison en barque ? | V, encadré « Pamimili sakay ng bangka » |
-| 06 | Ang digmaan | Comment une famille se procurait-elle de quoi manger pendant l’Occupation ? | VI.2–4 |
+| 06 | Ang digmaan | Comment une famille se procurait-elle de quoi manger pendant l’Occupation ? | VI.2 et projet de mémoire orale, VIII.3 |
 | 07 | Ang orasan | Pourquoi l’église est-elle plus jeune que certaines maisons de la place ? | IV.7, VII.3 |
 | 08 | Sa palengke | Qui se lève le premier pour fabriquer le puto de Biñan ? | VIII.1–3 |
 | 09 | Ang unang tren | Quel chemin prenait-on avant le chemin de fer ? | IX.1–2 |
@@ -96,6 +102,7 @@ uv run comics/build_comic.py comics/episodes/02-ang-mga-unang-tao --compact
 uv run comics/build_comic.py comics/episodes/03-ang-plakang-tanso --compact
 uv run comics/build_comic.py comics/episodes/04-ang-batang-si-pepe --compact
 uv run comics/build_comic.py comics/episodes/05-ang-baha --compact
+uv run comics/build_comic.py comics/episodes/06-ang-digmaan --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -140,7 +147,8 @@ comics/
 │   ├── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
 │   ├── 03-ang-plakang-tanso/    huit planches, trois langues et sources
 │   ├── 04-ang-batang-si-pepe/   huit planches, trois langues et sources
-│   └── 05-ang-baha/               huit planches, trois langues et sources
+│   ├── 05-ang-baha/             huit planches, trois langues et sources
+│   └── 06-ang-digmaan/          huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
