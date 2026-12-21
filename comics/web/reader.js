@@ -7,6 +7,7 @@ const episodes = {
     fr: 'Les premiers habitants',
   },
   '03': { folder: '03-ang-plakang-tanso', tl: 'Ang plakang tanso', en: 'The Copper Plate', fr: 'La plaque de cuivre' },
+  '04': { folder: '04-ang-batang-si-pepe', tl: 'Ang batang si Pepe', en: 'Pepe the Schoolboy', fr: 'Pepe, écolier à Biñan' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
@@ -117,6 +118,7 @@ function balloonPath([x, y, w, h], [tx, ty]) {
 function drawLine(group, item) {
   const value = strings[item.key];
   const { box, to, kind } = typeof value === 'string' ? item : { ...item, ...value };
+  const inscription = kind === 'inscription';
   const text = value.text ?? value;
   const [x, y, w, h] = box;
   const cx = x + w / 2,
@@ -131,7 +133,7 @@ function drawLine(group, item) {
         'stroke-linejoin': 'round',
       }),
     );
-  } else {
+  } else if (!inscription) {
     const fill = kind === 'place' ? palette.ochre : palette.paper;
     group.append(svg('rect', { x: x + 4, y: y + 4, width: w, height: h, fill: palette.ink }));
     group.append(svg('rect', { x, y, width: w, height: h, fill, stroke: palette.ink, 'stroke-width': 2.6 }));
@@ -139,9 +141,9 @@ function drawLine(group, item) {
   const lines = text.split('\n');
   const widest = Math.max(...lines.map((s) => measure.measureText(s).width)) / 100;
   const size = Math.min(
-    to ? 30 : 26,
-    (w - (to ? 42 : 30)) / widest,
-    (h - (to ? 24 : 10)) / (1.1 * lines.length),
+    inscription ? item.size : to ? 30 : 26,
+    (w - (inscription ? 0 : to ? 42 : 30)) / widest,
+    (h - (inscription ? 0 : to ? 24 : 10)) / (1.1 * lines.length),
   );
   lines.forEach((s, i) => {
     const line = svg('text', {
@@ -150,6 +152,7 @@ function drawLine(group, item) {
       'text-anchor': 'middle',
       'font-size': size,
     });
+    if (inscription) line.setAttribute('fill', palette.paper);
     line.textContent = s;
     group.append(line);
   });

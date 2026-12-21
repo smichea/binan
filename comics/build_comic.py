@@ -119,6 +119,8 @@ def add_line(c, item, translation, bounds):
             raise ValueError(f"Tail outside panel: {item['key']}")
         bubble(c, (x, y, w, h), (tx + px + ART_X, ty + py + ART_Y))
         lettering(c, translation, (x + 21, y + 12, w - 42, h - 24), 30, 22)
+    elif item["kind"] == "inscription":
+        lettering(c, translation, (x, y, w, h), item["size"], 22, color="paper")
     else:
         place = item["kind"] == "place"
         c.setFillColor(COLORS["ink"])
