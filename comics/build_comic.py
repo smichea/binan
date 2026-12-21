@@ -19,7 +19,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parent
-PILOT = ROOT / "episodes/00-ang-nawawalang-daan"
+DEFAULT_EPISODE = ROOT / "episodes/01-ang-lawa"
 COLORS = {k: HexColor(v) for k, v in json.loads((ROOT / "bible/palette.json").read_text()).items()}
 WIDTH, HEIGHT = 1120, 1750
 SCALE = 170 * mm / WIDTH
@@ -221,7 +221,7 @@ def render(folder, book, language, compact=False):
 def main():
     rl_config.useA85 = False
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, default=PILOT, nargs="?")
+    parser.add_argument("folder", type=Path, default=DEFAULT_EPISODE, nargs="?")
     parser.add_argument("--check", action="store_true", help="Render and validate without writing.")
     parser.add_argument("--compact", action="store_true", help="Embed full-resolution JPEGs in reading PDFs.")
     parser.add_argument("--lang", help="Render one language by filename stem, e.g. tl.")

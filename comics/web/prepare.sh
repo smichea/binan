@@ -1,7 +1,7 @@
 #!/bin/sh
 # Produce small, full-resolution copies for the reader, without touching the PNG masters.
 set -eu
-cd "${1:-$(dirname "$0")/../episodes/00-ang-nawawalang-daan}"
+cd "${1:-$(dirname "$0")/../episodes/01-ang-lawa}"
 mkdir -p web
 for file in panels/*.png; do
     name=$(basename "$file" .png)

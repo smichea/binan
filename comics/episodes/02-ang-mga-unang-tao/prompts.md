@@ -3,7 +3,7 @@
 Les huit dessins ont été réalisés avec l’outil intégré ImageGen. Chaque planche reprend les deux mêmes références, dans l’ordre suivant.
 
 1. [Modèle de Lira et Igo](../../bible/characters/lira-igo.png) pour les personnages.
-2. [Planche 1 du pilote](../00-ang-nawawalang-daan/panels/01.png) pour le format et le rendu des couleurs.
+2. [Planche 1 du pilote](../../bible/style-reference.png) pour le format et le rendu des couleurs.
 
 Pour reprendre une planche, joindre ces références et les éventuelles références de raccord indiquées plus bas. Utiliser la consigne commune suivie du texte propre à la planche. Le lettrage se trouve dans les fichiers de traduction.
 
