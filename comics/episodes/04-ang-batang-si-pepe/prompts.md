@@ -90,3 +90,13 @@ MIDDLE LEFT very close view of sleeping Igo's cheek squashed on his folded arms,
 MIDDLE RIGHT close up Lira's yellow sleeve and hand tapping Igo's red shoulder very gently with one finger. Side of his head on desk visible.
 BOTTOM WIDE funny punchline medium shot at desk level Lira on LEFT leaning over Igo, laughing with hand over mouth. On RIGHT Igo half asleep, cheek still on arm at desk, one eye barely open, one index finger up to ask for a moment, looking at Lira. Both faces LOW, very generous empty painted classroom background over them for later lettering. No text.
 ```
+
+### Raccord des bras en 8d
+
+En se réveillant, Igo décroise les bras. Sa joue repose sur son avant-bras gauche, la main gauche à plat sur la table. Le coude droit prend appui sur le pupitre et l’index droit se lève. Pour la retouche, ImageGen a reçu un extrait de 576 × 480 pixels à partir du point (448, 1056). Un masque limite le remplacement à la zone des bras.
+
+```text
+Local anatomy correction to this exact unlettered comic panel crop. Preserve exact composition and all details except the boy's arms. He is sleepy at a wooden school desk. The original drawing accidentally has THREE arms: a pair crossed on the desk PLUS a detached pointing hand. Make him have exactly TWO continuous, clearly connected arms. Keep his sleepy face, hair, tiny open mouth, eyes, red shirt with cream stripe completely unchanged.
+1. Keep the red sleeve at image RIGHT. From this sleeve comes his left elbow on desk at image RIGHT and ONE single horizontal bare forearm running right to left under his chin across the foreground, ending in a relaxed visible hand with natural slender fingers resting flat on the wooden desktop at image LEFT. His cheek rests on that one forearm. No crossed arms, no second forearm underneath.
+2. On the LEFT side of the picture, show his other red short sleeve extending LEFTWARDS to a clearly visible bent bare elbow touching the desk well to the LEFT of his head. From this same elbow a single continuous forearm goes UP to the existing raised fist with the one index finger pointing upward. The raised hand is his RIGHT hand. Move the pointing hand slightly further left to give enough space to show the continuous angled upper arm emerging from the left sleeve behind it. The upper arm and bent elbow must be visible connecting the raised forearm to the red sleeve. Clear natural anatomy. No detached hands. TWO hands total: one flat on desk at end of the long horizontal forearm, one pointing upwards at end of upright forearm. No extra limbs. Preserve original school desks, chairs, green wall, scene crop, scale, lighting, clear ink contours, tropical watercolor paper grain. Keep the same wide empty space above his head and thin borders. No text.
+```
