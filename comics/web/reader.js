@@ -9,6 +9,7 @@ const episodes = {
   '03': { folder: '03-ang-plakang-tanso', tl: 'Ang plakang tanso', en: 'The Copper Plate', fr: 'La plaque de cuivre' },
   '04': { folder: '04-ang-batang-si-pepe', tl: 'Ang batang si Pepe', en: 'Pepe the Schoolboy', fr: 'Pepe, écolier à Biñan' },
   '05': { folder: '05-ang-baha', tl: 'Ang baha', en: 'The Flood', fr: 'La crue' },
+  '06': { folder: '06-ang-digmaan', tl: 'Ang digmaan', en: 'The War', fr: 'La guerre' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
