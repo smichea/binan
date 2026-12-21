@@ -336,7 +336,7 @@ async function share() {
 
 async function init() {
   const [story, colors, texts, details, books] = await Promise.all([
-    json(folder + 'dialogues.json?v=4'),
+    json(folder + 'dialogues.json' + revision),
     json('./bible/palette.json'),
     Promise.all(languages.map((lang) => json(folder + 'translations/' + lang + '.json?v=4'))),
     json(folder + 'reader.json' + revision),
