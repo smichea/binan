@@ -42,3 +42,5 @@ Modern Biñan family dining room, carved wooden table beside large open window o
 ## Continuité
 
 Les retouches ImageGen des planches 3 à 6 remplacent les ruines en arrière-plan par des palmiers et des toits de chaume. La cliente derrière Tomas porte un foulard clair et une blouse bleue pour la distinguer de sa mère. La tasse ne contient que le fond de riz de la planche 3. À hauteur de table, les grains restent sous le bord.
+
+Planche 8, Lola sourit en accueillant la question de Lira. Dans la deuxième case, elle cherche ses souvenirs, la main sur le cœur. Dans la dernière, elle baisse les yeux vers le bol, la bouche fermée.
