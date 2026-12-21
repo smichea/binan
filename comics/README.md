@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 10 · Sa dating tubuhan
+
+Dans une boîte à biscuits, Igo trouve une photo de 1979. Les enfants cherchent le chemin qui traversait les champs de canne à sucre de Biñan.
+
+Huit planches · [Sa dating tubuhan en tagal](episodes/10-sa-dating-tubuhan/sa-dating-tubuhan-tl.pdf) · [In the Old Cane Fields en anglais](episodes/10-sa-dating-tubuhan/sa-dating-tubuhan-en.pdf) · [Les champs de canne en français](episodes/10-sa-dating-tubuhan/sa-dating-tubuhan-fr.pdf) · [Découpage et sources](episodes/10-sa-dating-tubuhan/README.md) · [Dessins sans bulles](episodes/10-sa-dating-tubuhan/panels/)
+
 ## Épisode 09 · Ang unang tren
 
 Qu’a pris le jeune José Rizal pour rentrer à Calamba en 1870 ? Igo dessine sa réponse. Une date dans le livre lui donne du fil à retordre.
@@ -71,7 +77,7 @@ Chaque planche de la série se termine par un seul renvoi au livre. Choisir un p
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
 | 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. |
-| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) publié. [Sa palengke](episodes/08-sa-palengke/README.md) publié. [Ang unang tren](episodes/09-ang-unang-tren/README.md) prêt pour relecture. Prochain récit prévu, *Sa dating tubuhan*. |
+| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) publié. [Sa palengke](episodes/08-sa-palengke/README.md) publié. [Ang unang tren](episodes/09-ang-unang-tren/README.md) publié. [Sa dating tubuhan](episodes/10-sa-dating-tubuhan/README.md) prêt pour relecture. Prochain récit prévu, *Ang baklad*. |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
 ### Saison 1 · Douze enquêtes de huit pages
@@ -89,7 +95,7 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 | 07 | Ang orasan | Pourquoi l’église est-elle plus jeune que certaines maisons de la place ? | IV.7, VII.3 |
 | 08 | Sa palengke | Qui a réservé le premier puto de la journée ? | VIII.1–3, V.7 |
 | 09 | Ang unang tren | Quel chemin prenait-on avant le chemin de fer ? | IV, V.7, IX.1–2 |
-| 10 | Sa dating tubuhan | Où sont passés les champs de canne à sucre ? | VII.5, X.1–3 |
+| 10 | Sa dating tubuhan | Où sont passés les champs de canne à sucre ? | VII.5, X.1–3, XI.2–3 |
 | 11 | Ang baklad | À qui appartient l’eau entre les piquets des pêcheurs ? | X.5, XI.4 |
 | 12 | Ang mapa natin | Que reste-t-il du vieux Biñan sur la carte des enfants ? | VII.7–8, XI.1–3 |
 
@@ -124,6 +130,7 @@ uv run comics/build_comic.py comics/episodes/06-ang-digmaan --compact
 uv run comics/build_comic.py comics/episodes/07-ang-orasan --compact
 uv run comics/build_comic.py comics/episodes/08-sa-palengke --compact
 uv run comics/build_comic.py comics/episodes/09-ang-unang-tren --compact
+uv run comics/build_comic.py comics/episodes/10-sa-dating-tubuhan --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -172,7 +179,8 @@ comics/
 │   ├── 06-ang-digmaan/          huit planches, trois langues et sources
 │   ├── 07-ang-orasan/           huit planches, trois langues et sources
 │   ├── 08-sa-palengke/          huit planches, trois langues et sources
-│   └── 09-ang-unang-tren/          huit planches, trois langues et sources
+│   ├── 09-ang-unang-tren/        huit planches, trois langues et sources
+│   └── 10-sa-dating-tubuhan/    huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
