@@ -34,6 +34,16 @@ MIDDLE RIGHT. Very close, side-lit view of the rough porous pale grey tuff surfa
 BOTTOM WIDE. Cut back to schoolroom, exciting close-up of Lira on LEFT and Igo RIGHT. Both peer over the top of a very large open teal hardcover book occupying foreground at bottom facing them, Igo squinting with one eye shut, Lira wryly smiling. Keep heads in lower two thirds, sky above.
 ```
 
+### Retouche du livre ouvert dans la première case
+
+La consigne d’origine ci-dessus mentionne une couverture bleu-vert. Pour redessiner cette case, préciser que le lecteur voit **deux pages intérieures**. L’abri sous roche à gauche et le détail des gravures à droite annoncent les deux cases suivantes. Seul un mince liseré de la couverture dépasse sous les pages.
+
+Pour la retouche, ImageGen a reçu un extrait de 512 × 256 pixels de la planche sans bulles, à partir du point (400, 320). Seules la page droite et la reliure ont été réintégrées dans le dessin d’origine avec un masque.
+
+```text
+Edit this exact cropped comic illustration in place. Maintain this exact 2:1 crop, angle, scale and every surrounding detail. ONE LOCAL CONTINUITY FIX to the OPEN BOOK at the center only. We see the INSIDE of a book held open towards us. Keep the left-hand cream page with its illustration of a wooded rock shelter intact. Turn the whole dark teal block on the RIGHT of the center fold into the facing INTERIOR PAGE of this same book. Remove the dark teal area on the front between the left and right pages too: we must see two pale ivory paper pages meeting in ONE narrow, slightly shadowed cream center crease, a smooth open butterfly-shaped spread. The right page must have the same warm cream paper, subtly curved page edges, number of thin stacked sheets and illustration scale as the left page. The right page should contain ONE rectangular watercolor picture inset with a broad cream border: a close detail of the pale ochre volcanic rock wall with a few small subtle linear human-shaped carvings like Angono petroglyphs etched into the stone, mottled sunlight and a few green leaves in a corner. A few faint fine horizontal line strokes beneath the illustration as on the left. No readable text, numbers, glyphs or lettering. Only a very thin teal rim of the hardcover underneath the pages along the outer edges. Preserve the EXACT outline, the original hand gripping the outer right edge, fingers in front of the page, the original left hand, the shirt, all arms, red pencil, spiral pad, tabletop, light, brushwork, grain and palette. Do not shift or crop the canvas. No other changes.
+```
+
 ## [Planche 3](panels/03.png)
 
 ```text
