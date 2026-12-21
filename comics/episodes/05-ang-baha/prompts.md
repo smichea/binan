@@ -38,3 +38,9 @@ Contemporary Biñan public market. Aling Nena is a friendly round middle-aged Fi
 ## Planche 8
 
 Contemporary Biñan public market. Aling Nena is a friendly round middle-aged Filipina with black hair bun, tiny gold studs, mint blouse and forest green apron. Her stall under a corrugated awning sells yellow bananas, orange citrus and mangoes. Ref 3 for exact cast. TOP WIDE modern market counter, Igo on left taps a silver cooking pot with wooden spoon smiling mischievously, Lira next to him watches with amusement. MIDDLE LEFT close up Nena turns to listen. MIDDLE RIGHT Igo raises a single index finger placing an order, boyish eager smile. BOTTOM WIDE sunny punchline, Nena at left hands Igo at center a SINGLE yellow banana over counter, Lira at right laughs heartily. No pot in last panel. Upper third open.
+
+## Retouches des expressions
+
+Les premières cases des planches 2, 7 et 8 ont été regroupées pour la retouche dans ImageGen. Conserver le sourire de bienvenue de la planche 1. Sous la pluie, Aling Nena rappelle les enfants avec inquiétude, une main près de la bouche. Au retour, elle écoute, menton dans la main. Le bruit du couvercle la fait sursauter, une main sur la poitrine.
+
+Deux autres cases ont été retouchées ensemble. Planche 6, case 4, Mila ferme les yeux de soulagement après avoir appelé le marchand. Planche 8, case 3, Igo lève un doigt avec le plus grand sérieux avant de sourire à la case suivante.
