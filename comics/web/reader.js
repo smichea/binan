@@ -14,6 +14,7 @@ const episodes = {
   '08': { folder: '08-sa-palengke', tl: 'Sa palengke', en: 'At the Market', fr: 'Au marché' },
   '09': { folder: '09-ang-unang-tren', tl: 'Ang unang tren', en: 'The First Train', fr: 'Le premier train' },
   '10': { folder: '10-sa-dating-tubuhan', tl: 'Sa dating tubuhan', en: 'In the Old Cane Fields', fr: 'Les champs de canne' },
+  '11': { folder: '11-ang-baklad', tl: 'Ang baklad', en: 'The Fish Pen', fr: 'L’enclos à poissons' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
