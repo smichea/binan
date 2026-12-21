@@ -12,6 +12,7 @@ const episodes = {
   '06': { folder: '06-ang-digmaan', tl: 'Ang digmaan', en: 'The War', fr: 'La guerre' },
   '07': { folder: '07-ang-orasan', tl: 'Ang orasan', en: 'The Clock', fr: 'L’horloge' },
   '08': { folder: '08-sa-palengke', tl: 'Sa palengke', en: 'At the Market', fr: 'Au marché' },
+  '09': { folder: '09-ang-unang-tren', tl: 'Ang unang tren', en: 'The First Train', fr: 'Le premier train' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
