@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 12 · Ang mapa natin
+
+Sur la Plaza Rizal, Lira et Igo voudraient faire tenir quatre époques dans une seule case de leur carte. La dernière enquête de la saison les ramène au bord du lac.
+
+Huit planches · [Ang mapa natin en tagal](episodes/12-ang-mapa-natin/ang-mapa-natin-tl.pdf) · [Our Map en anglais](episodes/12-ang-mapa-natin/ang-mapa-natin-en.pdf) · [Notre carte en français](episodes/12-ang-mapa-natin/ang-mapa-natin-fr.pdf) · [Découpage et sources](episodes/12-ang-mapa-natin/README.md) · [Dessins sans bulles](episodes/12-ang-mapa-natin/panels/)
+
 ## Épisode 11 · Ang baklad
 
 À Malaban, Igo découvre des clôtures en plein lac. Mang Nilo soulève son filet pour lui montrer ce qui passe entre les mailles.
@@ -83,7 +89,7 @@ Chaque planche de la série se termine par un seul renvoi au livre. Choisir un p
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
 | 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md) et [Ang batang si Pepe](episodes/04-ang-batang-si-pepe/README.md). Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 à 04 publiés. |
-| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) publié. [Sa palengke](episodes/08-sa-palengke/README.md) publié. [Ang unang tren](episodes/09-ang-unang-tren/README.md) publié. [Sa dating tubuhan](episodes/10-sa-dating-tubuhan/README.md) publié. [Ang baklad](episodes/11-ang-baklad/README.md) prêt pour relecture. Dernier récit prévu pour la saison, *Ang mapa natin*. |
+| 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | [Ang baha](episodes/05-ang-baha/README.md) publié. [Ang digmaan](episodes/06-ang-digmaan/README.md) publié. [Ang orasan](episodes/07-ang-orasan/README.md) publié. [Sa palengke](episodes/08-sa-palengke/README.md) publié. [Ang unang tren](episodes/09-ang-unang-tren/README.md) publié. [Sa dating tubuhan](episodes/10-sa-dating-tubuhan/README.md) publié. [Ang baklad](episodes/11-ang-baklad/README.md) publié. [Ang mapa natin](episodes/12-ang-mapa-natin/README.md), dernier épisode de la saison, prêt pour relecture. |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
 ### Saison 1 · Douze enquêtes de huit pages
@@ -138,6 +144,7 @@ uv run comics/build_comic.py comics/episodes/08-sa-palengke --compact
 uv run comics/build_comic.py comics/episodes/09-ang-unang-tren --compact
 uv run comics/build_comic.py comics/episodes/10-sa-dating-tubuhan --compact
 uv run comics/build_comic.py comics/episodes/11-ang-baklad --compact
+uv run comics/build_comic.py comics/episodes/12-ang-mapa-natin --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -188,7 +195,8 @@ comics/
 │   ├── 08-sa-palengke/          huit planches, trois langues et sources
 │   ├── 09-ang-unang-tren/        huit planches, trois langues et sources
 │   ├── 10-sa-dating-tubuhan/    huit planches, trois langues et sources
-│   └── 11-ang-baklad/           huit planches, trois langues et sources
+│   ├── 11-ang-baklad/           huit planches, trois langues et sources
+│   └── 12-ang-mapa-natin/       huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```
