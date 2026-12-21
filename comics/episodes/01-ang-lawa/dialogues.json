@@ -6,6 +6,11 @@
     {
       "art": "01.png",
       "footer": "p1",
+      "book": {
+        "chapter": "I",
+        "tl": 27,
+        "en": 24
+      },
       "panels": [
         {
           "id": "p1a",
@@ -93,6 +98,11 @@
     {
       "art": "02.png",
       "footer": "p2",
+      "book": {
+        "chapter": "I",
+        "tl": 26,
+        "en": 23
+      },
       "panels": [
         {
           "id": "p2a",
@@ -208,6 +218,11 @@
     {
       "art": "03.png",
       "footer": "p3",
+      "book": {
+        "chapter": "I",
+        "tl": 27,
+        "en": 24
+      },
       "panels": [
         {
           "id": "p3a",
@@ -319,12 +334,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://espace.curtin.edu.au/handle/20.500.11937/30255"
+      ]
     },
     {
       "art": "04.png",
       "footer": "p4",
+      "book": {
+        "chapter": "I",
+        "tl": 31,
+        "en": 27
+      },
       "panels": [
         {
           "id": "p4a",
@@ -426,12 +445,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://espace.curtin.edu.au/handle/20.500.11937/30255"
+      ]
     },
     {
       "art": "05.png",
       "footer": "p5",
+      "book": {
+        "chapter": "I",
+        "tl": 30,
+        "en": 26
+      },
       "panels": [
         {
           "id": "p5a",
@@ -519,12 +542,16 @@
             }
           ]
         }
-      ],
-      "credit_url": "https://espace.curtin.edu.au/handle/20.500.11937/30255"
+      ]
     },
     {
       "art": "06.png",
       "footer": "p6",
+      "book": {
+        "chapter": "I",
+        "tl": 28,
+        "en": 24
+      },
       "panels": [
         {
           "id": "p6a",
@@ -634,6 +661,11 @@
     {
       "art": "07.png",
       "footer": "p7",
+      "book": {
+        "chapter": "I",
+        "tl": 29,
+        "en": 25
+      },
       "panels": [
         {
           "id": "p7a",
@@ -749,6 +781,11 @@
     {
       "art": "08.png",
       "footer": "p8",
+      "book": {
+        "chapter": "I",
+        "tl": 31,
+        "en": 27
+      },
       "panels": [
         {
           "id": "p8a",

@@ -2,6 +2,12 @@
 
 **Les traces de Biñan** · Une série de bandes dessinées historiques pour les 10–16 ans, d’après *Ang Aklat ng Biñan* de Sébastien Michéa.
 
+## Épisode 03 · Ang plakang tanso
+
+Igo a perdu le reçu des gâteaux de la fête de l’école. Comment un autre reçu a-t-il pu survivre plus de mille ans au bord du lac ?
+
+Huit planches · [Ang plakang tanso en tagal](episodes/03-ang-plakang-tanso/ang-plakang-tanso-tl.pdf) · [The Copper Plate en anglais](episodes/03-ang-plakang-tanso/ang-plakang-tanso-en.pdf) · [La plaque de cuivre en français](episodes/03-ang-plakang-tanso/ang-plakang-tanso-fr.pdf) · [Découpage et sources](episodes/03-ang-plakang-tanso/README.md) · [Dessins sans bulles](episodes/03-ang-plakang-tanso/panels/)
+
 ## Épisode 02 · Ang mga unang tao
 
 L’exposition de l’école ouvre demain. Sur le tableau de Lira, tout est prêt, sauf le visage d’un enfant. Les gravures d’Angono ou les jarres de Bay aideront-elles Igo à trouver un modèle ?
@@ -22,11 +28,13 @@ Le sélecteur conserve la planche en cours. Sélectionner une case pour lire le 
 
 ## Feuille de route
 
+Chaque planche de la série se termine par un seul renvoi au livre. Choisir un passage, une carte ou une photo qui prolonge la scène. Donner au lecteur un détail à chercher sans lui dévoiler la réponse. Garder les sources et les crédits dans le README de l’épisode.
+
 | Étape | Livrable | État |
 |---|---|---|
 | 1 · Choix du style | Conserver les visages expressifs du pilote, la fiche du duo et la [planche de référence](bible/style-reference.png) comme références. | Style retenu |
 | 2 · Premier épisode | [Ang lawa](episodes/01-ang-lawa/README.md), huit pages, 32 cases, trois PDF et lecteur trilingue | Première version complète. Restent la relecture en tagal, l’épreuve papier et la lecture avec des jeunes de Biñan. |
-| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), puis épisodes 3 et 4. Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisode 02 prêt pour relecture. Prochain récit prévu, *Ang plakang tanso*. |
+| 3 · Première série | [Ang mga unang tao](episodes/02-ang-mga-unang-tao/README.md), [Ang plakang tanso](episodes/03-ang-plakang-tanso/README.md), puis épisode 4. Faire le bilan des retours sur le rythme, le vocabulaire et les sources. | Épisodes 02 et 03 prêts pour relecture. Prochain récit prévu, *Ang batang si Pepe*. |
 | 4 · Suite | Épisodes 5 à 8 puis 9 à 12. Vérifier les dates, les lieux, les crédits et les traductions à chaque livraison. | À produire |
 | 5 · Album | Assembler 96 pages de récit par langue, hors couverture et dossier documentaire | À préparer |
 
@@ -57,6 +65,12 @@ Les numéros de chapitre renvoient au [manuscrit bilingue](../book/raw_files/his
 4. Écrire les répliques en tagal, les jouer à voix haute, puis adapter les autres langues. Régler les retours à la ligne dans `translations/` et les positions communes dans `dialogues.json`. Chaque langue dispose de ses propres lignes et partage le même dessin.
 5. Générer les PDF. Contrôler les queues de bulles, les yeux, les mains et les dates. Faire relire le récit, puis terminer par une question que le lecteur peut explorer dans son quartier.
 
+### Relier une planche au livre
+
+Dans chaque page de `dialogues.json`, renseigner `book` avec le chapitre et la pagination de chacune des deux éditions publiées. Pour l’expérience du bol, par exemple, le renvoi est `{"chapter":"I","tl":28,"en":24}`. La courte invitation à lire se traduit dans la clé `p6.note` de chaque langue.
+
+Le lecteur et les PDF utilisent [la liste des éditions](references/editions.json). Le tagal ouvre *Ang Aklat ng Biñan*. L’anglais et le français ouvrent *The Book of Biñan*. Si le livre est remis en pages, vérifier les numéros dans chaque édition, corriger les renvois et régénérer les PDF des épisodes concernés.
+
 ### Refaire les PDF
 
 Depuis la racine du dépôt avec [uv](https://docs.astral.sh/uv/), les dépendances sont indiquées en tête du générateur. Les dessins et les polices sont inclus.
@@ -67,6 +81,7 @@ uv run comics/build_comic.py --lang tl
 uv run comics/build_comic.py --check
 uv run comics/build_comic.py comics/episodes/01-ang-lawa --compact
 uv run comics/build_comic.py comics/episodes/02-ang-mga-unang-tao --compact
+uv run comics/build_comic.py comics/episodes/03-ang-plakang-tanso --compact
 ```
 
 Sans argument, le script compose l’épisode 01. Pour un autre épisode, passer le chemin de son dossier contenant `dialogues.json` et `panels/`. Le mode `--check` vérifie la composition en mémoire sans écrire de PDF. L’option `--compact` incorpore les dessins en JPEG à leur définition d’origine pour alléger les PDF de lecture. Le texte reste vectoriel. Aucun appel de génération d’images n’est nécessaire.
@@ -108,7 +123,8 @@ comics/
 │   │   ├── reader.json          navigation et textes alternatifs
 │   │   ├── translations/        un fichier JSON par langue
 │   │   └── *.pdf                éditions de lecture
-│   └── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
+│   ├── 02-ang-mga-unang-tao/    huit planches, trois langues et sources
+│   └── 03-ang-plakang-tanso/   huit planches, trois langues et sources
 ├── fonts/                       polices et licences
 └── build_comic.py
 ```

@@ -6,6 +6,7 @@ const episodes = {
     en: 'The First People',
     fr: 'Les premiers habitants',
   },
+  '03': { folder: '03-ang-plakang-tanso', tl: 'Ang plakang tanso', en: 'The Copper Plate', fr: 'La plaque de cuivre' },
 };
 const params = new URLSearchParams(location.search);
 const issue = Object.hasOwn(episodes, params.get('episode')) ? params.get('episode') : '01';
@@ -80,7 +81,7 @@ const json = async (path) => {
 const languages = Object.keys(ui);
 const measure = document.createElement('canvas').getContext('2d');
 const dialog = $('#detail');
-let book, translations, descriptions, palette, page, language, labels, strings, noticeTimer;
+let book, editions, translations, descriptions, palette, page, language, labels, strings, noticeTimer;
 
 // Follow the same four rounded sides as bubble() in build_comic.py.
 function balloonPath([x, y, w, h], [tx, ty]) {
@@ -258,12 +259,17 @@ function render() {
   const current = book.pages[page];
   const start = book.pages.slice(0, page).reduce((n, p) => n + p.panels.length, 0);
   $('#art').replaceChildren(...current.panels.map((panel, i) => panelButton(panel, start + i)));
+  const edition = editions[language] ?? editions.en;
+  const target = current.book[edition.edition];
   const head = document.createElement('strong');
-  head.textContent = strings[current.footer + '.head'];
-  const note = document.createElement(current.credit_url ? 'a' : 'span');
-  if (current.credit_url) note.href = current.credit_url;
-  note.textContent = strings[current.footer + '.note'];
-  $('#note').replaceChildren(head, note);
+  head.textContent = edition.label.replace('{chapter}', current.book.chapter).replace('{page}', target);
+  const note = document.createElement('a');
+  note.href = edition.url + '#page=' + target;
+  note.target = '_blank';
+  note.rel = 'noopener';
+  note.append(head, strings[current.footer + '.note']);
+  $('#note').replaceChildren(note);
+  $('#continuation').replaceChildren();
   const series = Object.keys(episodes).sort();
   const following = series[series.indexOf(issue) + 1];
   if (following && page === book.pages.length - 1) {
@@ -271,7 +277,7 @@ function render() {
     link.className = 'continue';
     link.href = '?episode=' + following + '&lang=' + language;
     link.textContent = labels.continue + ' · ' + episodes[following][language] + ' →';
-    $('#note').append(link);
+    $('#continuation').append(link);
   }
   $('#prev').disabled = page === 0;
   $('#prev span').textContent = labels.prev;
@@ -321,14 +327,16 @@ async function share() {
 }
 
 async function init() {
-  const [story, colors, texts, details] = await Promise.all([
-    json(folder + 'dialogues.json'),
+  const [story, colors, texts, details, books] = await Promise.all([
+    json(folder + 'dialogues.json?v=4'),
     json('./bible/palette.json'),
-    Promise.all(languages.map((lang) => json(folder + 'translations/' + lang + '.json'))),
+    Promise.all(languages.map((lang) => json(folder + 'translations/' + lang + '.json?v=4'))),
     json(folder + 'reader.json'),
+    json('./references/editions.json'),
     document.fonts.load('700 100px Comic'),
   ]);
   book = story;
+  editions = books;
   descriptions = details;
   palette = colors;
   translations = Object.fromEntries(languages.map((lang, i) => [lang, texts[i]]));
