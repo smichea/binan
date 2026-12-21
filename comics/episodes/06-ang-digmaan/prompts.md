@@ -43,4 +43,4 @@ Modern Biñan family dining room, carved wooden table beside large open window o
 
 Les retouches ImageGen des planches 3 à 6 remplacent les ruines en arrière-plan par des palmiers et des toits de chaume. La cliente derrière Tomas porte un foulard clair et une blouse bleue pour la distinguer de sa mère. La tasse ne contient que le fond de riz de la planche 3. À hauteur de table, les grains restent sous le bord.
 
-Planche 8, la deuxième case est retournée en miroir sur l’axe vertical pour placer le volet à droite et diriger le regard de Lola vers la gauche. Dans la dernière case redessinée, la cuillère repose dans le bol d’Igo. Il se tourne vers Lola qui raconte son souvenir, les mains jointes. Lira écrit dans son carnet.
+Fin de la planche 7, Igo est assis à gauche, Lira au centre devant le livre ouvert. Lola pose la main sur le dossier de la chaise libre à droite de Lira. Planche 8, Lola écoute Lira avec attention. Dans les deux gros plans, Igo à gauche se tourne vers elle, puis Lola à droite baisse les yeux, la main sur le cœur. Le volet reste à sa droite. Dans la dernière case, Lira écrit le souvenir du bol partagé.

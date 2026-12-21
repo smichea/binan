@@ -44,9 +44,10 @@
   "p7d.lira": "Mon arrière-grand-mère !\nElle était enfant à l’époque.",
   "p7.note": "Retrouve le projet pour recueillir les souvenirs de guerre.",
   "p8a.lira": "Lola, je peux écrire\nton histoire ?",
-  "p8b.lola": "Oui. Que veux-tu\nsavoir ?",
-  "p8c.igo": "Tomas, sa mère, la voisine…\nTrois bols.",
-  "p8d.igo": "Et vous, Lola ? Pendant\nla guerre, vous mangiez\navec qui ?",
-  "p8d.lola": "Avec ma petite sœur.\nElle me laissait toujours\nla dernière cuillerée.",
+  "p8a.lola": "Oui, bien sûr.",
+  "p8b.igo": "Pendant la guerre, Lola,\nvous mangiez avec qui ?",
+  "p8c.lola": "Avec ma petite sœur.\nOn mangeait dans le même bol.",
+  "p8d.igo": "Un seul bol pour deux ?",
+  "p8d.lola": "Oui. Et elle me laissait\ntoujours la dernière cuillerée.",
   "p8.note": "Découvre le projet de livre de recettes du quartier."
 }

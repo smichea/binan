@@ -44,9 +44,10 @@
   "p7d.lira": "My great-grandma!\nShe was a child then.",
   "p7.note": "Find the project about preserving wartime memories.",
   "p8a.lira": "Lola, may I write down\nyour story?",
-  "p8b.lola": "Yes. What would\nyou like to know?",
-  "p8c.igo": "Tomas, his mother, their neighbour…\nThree bowls.",
-  "p8d.igo": "What about you, Lola?\nWho did you eat with\nduring the war?",
-  "p8d.lola": "My little sister.\nShe always saved the last\nspoonful for me.",
+  "p8a.lola": "Of course.",
+  "p8b.igo": "Lola, who did you eat with\nduring the war?",
+  "p8c.lola": "My little sister.\nWe ate from the same bowl.",
+  "p8d.igo": "One bowl for both of you?",
+  "p8d.lola": "Yes. And she always saved\nthe last spoonful for me.",
   "p8.note": "See how to collect recipes from your neighbourhood."
 }

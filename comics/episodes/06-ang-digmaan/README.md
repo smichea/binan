@@ -15,7 +15,7 @@ Igo découvre un billet de mille pesos. De quoi remplir combien de bols de riz ?
 | [5 · Deux patates douces](panels/05.png) | La voisine a deux patates douces et cherche du bois. | VI | 122 | 108 |
 | [6 · Trois bols](panels/06.png) | Les voisins mettent leurs provisions en commun. | VIII | 166 | 150 |
 | [7 · Qui était Tomas ?](panels/07.png) | Lira explique ce qu’elle a imaginé. | VI | 133 | 119 |
-| [8 · La première question](panels/08.png) | Igo repense aux trois bols. Lola raconte comment sa petite sœur lui laissait la dernière cuillerée. | VIII | 168 | 152 |
+| [8 · La première question](panels/08.png) | Igo repense aux trois bols. Lola se souvient du bol partagé avec sa petite sœur et de la dernière cuillerée. | VIII | 168 | 152 |
 
 ## Sources et part d’invention
 
@@ -27,6 +27,6 @@ Tomas, sa mère, le marchand, la voisine, l’arrière-grand-mère de Lira et to
 
 ## Lecture en classe
 
-Que change la dernière question d’Igo ? Le [projet sur les souvenirs de guerre](https://smichea.github.io/binan/book/word/history_english.pdf#page=119) propose de recueillir un témoignage avec l’accord écrit de la personne. Demander son accord avant de commencer et respecter les sujets qu’elle préfère éviter.
+Pourquoi Lola se souvient-elle de la dernière cuillerée ? Le [projet sur les souvenirs de guerre](https://smichea.github.io/binan/book/word/history_english.pdf#page=119) propose de recueillir un témoignage avec l’accord écrit de la personne. Demander son accord avant de commencer et respecter les sujets qu’elle préfère éviter.
 
 Les [dessins sans bulles](panels/), les [consignes de dessin](prompts.md), le [lettrage](dialogues.json) et les [traductions](translations/) restent séparés.
