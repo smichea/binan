@@ -21,6 +21,7 @@ if (params.has('episode') && params.get('episode') !== issue) {
   history.replaceState(null, '', '?' + params + location.hash);
 }
 const folder = './episodes/' + episodes[issue].folder + '/';
+const revision = new URL(import.meta.url).search;
 const ui = {
   tl: {
     lang: 'Wika',
@@ -162,8 +163,8 @@ function drawLine(group, item) {
   });
 }
 
-function artwork(name) {
-  return folder + 'web/' + name.replace(/\.png$/, '.webp');
+function artwork(name, thumbnail = false) {
+  return folder + 'web/' + name.replace(/\.png$/, thumbnail ? '-thumb.webp' : '.webp') + revision;
 }
 
 function panelButton(panel, number) {
@@ -176,7 +177,7 @@ function panelButton(panel, number) {
   const src = panel.art ?? book.pages[page].art;
   const rect = panel.art ? { x: 0, y: 0, width: w, height: h } : { x: -x, y: -y, width: 1024, height: 1536 };
   const art = svg('image', { ...rect, href: artwork(src), preserveAspectRatio: 'none' });
-  art.addEventListener('error', () => art.setAttribute('href', folder + 'panels/' + src), { once: true });
+  art.addEventListener('error', () => art.setAttribute('href', folder + 'panels/' + src + revision), { once: true });
   const group = svg('g', { class: 'lettering' });
   panel.lines.forEach((line) => drawLine(group, line));
   drawing.append(art, group);
@@ -338,7 +339,7 @@ async function init() {
     json(folder + 'dialogues.json?v=4'),
     json('./bible/palette.json'),
     Promise.all(languages.map((lang) => json(folder + 'translations/' + lang + '.json?v=4'))),
-    json(folder + 'reader.json'),
+    json(folder + 'reader.json' + revision),
     json('./references/editions.json'),
     document.fonts.load('700 100px Comic'),
   ]);
@@ -363,7 +364,7 @@ async function init() {
     const button = document.createElement('button');
     const preview = document.createElement('span');
     preview.className = 'thumb';
-    preview.style.backgroundImage = 'url("' + artwork(art).replace(/\.webp$/, '-thumb.webp') + '")';
+    preview.style.backgroundImage = 'url("' + artwork(art, true) + '")';
     const number = document.createElement('b');
     number.textContent = i + 1;
     preview.append(number);
