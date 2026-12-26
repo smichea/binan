@@ -25,6 +25,7 @@ WIDTH, HEIGHT = 1120, 1750
 SCALE = 170 * mm / WIDTH
 ART_X, ART_Y = 48, 107
 BODY, DISPLAY = "ComicNeue", "Bangers"
+JPEG_QUALITY = 94  # for --compact; the album may lower it
 
 
 def read(path):
@@ -172,12 +173,27 @@ def page_image(path, compact):
         return ImageReader(str(path))
     data = BytesIO()
     with Image.open(path) as image:
-        image.convert("RGB").save(data, format="JPEG", quality=94, subsampling=0)
+        image.convert("RGB").save(data, format="JPEG", quality=JPEG_QUALITY, subsampling=0)
     data.seek(0)
     return ImageReader(data)
 
 
 def render(folder, book, language, compact=False):
+    strings, edition = load_language(folder, book, language)
+    output = BytesIO()
+    c = Canvas(output, pagesize=(WIDTH * SCALE, HEIGHT * SCALE), invariant=1, pageCompression=1)
+    c.setTitle(f"{book['series']} • {strings['title']} ({language.stem})")
+    c.setAuthor("Sébastien Michéa")
+    for number, page in enumerate(book["pages"], 1):
+        c.scale(SCALE, SCALE)
+        draw_page(c, folder, book, page, number, strings, edition, compact)
+        c.showPage()
+    c.save()
+    return output.getvalue()
+
+
+def load_language(folder, book, language):
+    """The strings and book edition of one translation, checked against the episode."""
     strings = read(language)
     editions = read(ROOT / "references/editions.json")
     edition = editions.get(language.stem, editions["en"])
@@ -189,36 +205,32 @@ def render(folder, book, language, compact=False):
         raise ValueError("Duplicate dialogue key")
     if set(required) != set(strings):
         raise ValueError(f"{language.stem}: unmatched keys {set(required) ^ set(strings)}")
-    output = BytesIO()
-    c = Canvas(output, pagesize=(WIDTH * SCALE, HEIGHT * SCALE), invariant=1, pageCompression=1)
-    c.setTitle(f"{book['series']} • {strings['title']} ({language.stem})")
-    c.setAuthor("Sébastien Michéa")
-    for number, page in enumerate(book["pages"], 1):
-        c.scale(SCALE, SCALE)
-        furniture(c, book, page, number, strings, edition)
-        art = folder / "panels" / page["art"]
-        drawing = page_image(art, compact)
-        aw, ah = drawing.getSize()
-        for panel in page["panels"]:
-            x, y, w, h = panel["rect"]
-            if min(x, y) < 0 or min(w, h) <= 0 or x + w > aw or y + h > ah:
-                raise ValueError(f"Invalid panel {panel['id']} in {art}")
-            c.saveState()
-            clip = c.beginPath()
-            clip.rect(ART_X + x, HEIGHT - ART_Y - y - h, w, h)
-            c.clipPath(clip, stroke=0)
-            if "art" in panel:
-                c.drawImage(
-                    page_image(folder / "panels" / panel["art"], compact), ART_X + x, HEIGHT - ART_Y - y - h, w, h
-                )
-            else:
-                c.drawImage(drawing, ART_X, HEIGHT - ART_Y - ah, aw, ah)
-            c.restoreState()
-            for item in panel["lines"]:
-                add_line(c, item, strings[item["key"]], panel["rect"])
-        c.showPage()
-    c.save()
-    return output.getvalue()
+    return strings, edition
+
+
+def draw_page(c, folder, book, page, number, strings, edition, compact=False):
+    """One lettered page, in page units (WIDTH x HEIGHT), on an already scaled canvas."""
+    furniture(c, book, page, number, strings, edition)
+    art = folder / "panels" / page["art"]
+    drawing = page_image(art, compact)
+    aw, ah = drawing.getSize()
+    for panel in page["panels"]:
+        x, y, w, h = panel["rect"]
+        if min(x, y) < 0 or min(w, h) <= 0 or x + w > aw or y + h > ah:
+            raise ValueError(f"Invalid panel {panel['id']} in {art}")
+        c.saveState()
+        clip = c.beginPath()
+        clip.rect(ART_X + x, HEIGHT - ART_Y - y - h, w, h)
+        c.clipPath(clip, stroke=0)
+        if "art" in panel:
+            c.drawImage(
+                page_image(folder / "panels" / panel["art"], compact), ART_X + x, HEIGHT - ART_Y - y - h, w, h
+            )
+        else:
+            c.drawImage(drawing, ART_X, HEIGHT - ART_Y - ah, aw, ah)
+        c.restoreState()
+        for item in panel["lines"]:
+            add_line(c, item, strings[item["key"]], panel["rect"])
 
 
 def main():
